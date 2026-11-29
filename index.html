@@ -481,6 +481,18 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-11-28 · run 14 · Experimentation framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('experimentation-ab-testing')">16 Experimentation and A/B Testing for Business Decisions</a> (Part II · Analytics &amp; Metrics). Covers the five pre-test questions, just-enough statistics (power, MDE, confidence intervals, SRM, novelty), the sample-size shortcut with a Spotify checkout worked example, a diagram for choosing user-level vs switchback vs geo designs in marketplaces, break-even lift math, a hidden-answer DoorDash small-order-fee case, an SRM worked example, a readout SQL query, a common-mistakes table and three quizzes. All case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 9 terms (MDE, statistical power, sample ratio mismatch, switchback test, interference, geo test, novelty effect, break-even lift, peeking).</li>
+  <li><b>News: Uber AV fleet.</b> Uber Q3 2026 materials say about 700 fully driverless vehicles are expected on the platform by end of 2026 and over 2,000 in 2027. Reuters reported Uber launched bus booking in Cairo (Nov 1).
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://sec-api.io/insights/uber-uber-q3-2026-earnings-sec-filing-analysis-gross-bookings-20-against-revenue-10" target="_blank">sec-api.io (Uber Q3 2026 filing analysis)</a> · <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2026/q3/transcript/Uber-Q3-26-Prepared-Remarks.pdf" target="_blank">Uber Q3 2026 prepared remarks</a></div></li>
+  <li><b>Correction: Spotify Wrapped date.</b> The Dec 2 date in the previous entry is a forecast from past patterns, not an official Spotify announcement.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/" target="_blank">Official Charts</a></div></li>
+  <li><b>News check:</b> no new earnings-level news at Datadog, Google or DoorDash since the last run. Google Cloud made its API Keys remote MCP server generally available (Nov 12).
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://docs.cloud.google.com/release-notes" target="_blank">Google Cloud release notes</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-11-27 · run 13 · Google Cloud sizing case</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-google-cloud-auto-sizing')">15 Case: Size the Google Cloud Opportunity in Automotive</a> (Part VII · Case Practice), the first sizing case. It sizes the market by workload (vehicle data, in-car AI, SDV engineering, ADAS/AV, enterprise IT) with a tree diagram, a hidden model answer walking TAM to SAM to SOM (about $23B, $16B and $2B, illustrative), a reconciliation against a third-party estimate, a prioritization table, a career-bridge line that uses the Hyundai telematics background, a common-mistakes table, the sizing builder and case timer, and two quizzes.</li>
@@ -1163,6 +1175,15 @@ var GLOSS = [
 ["Right to win","The specific advantages that make a company likely to win a segment; sets the share assumption in SOM."],
 ["Pull-through revenue","Revenue in one product that follows from winning a related product, e.g. data and IT workloads following an SDV engineering win."],
 ["Reconciliation (sizing)","Cross-checking a bottom-up estimate against a top-down figure or a customer count; within about 2x is usually acceptable."],
+["Minimum detectable effect (MDE)","The smallest true effect an experiment is sized to detect at the chosen power; halving it needs about four times the sample."],
+["Statistical power","Probability that a test detects a real effect of a given size; 80% is the usual target."],
+["Sample ratio mismatch (SRM)","When the observed split between test arms differs significantly from the planned split; a sign the test is broken."],
+["Switchback test","Marketplace experiment that flips a whole region between treatment and control by time window, used when units share supply."],
+["Interference (experiments)","When treated units change outcomes for control units, e.g. discounted customers taking couriers from control; biases measured lift."],
+["Geo test","Experiment that treats whole matched markets or cities, used for price, pay and other changes with lasting or spillover effects."],
+["Novelty effect","Temporary change in behavior because a feature is new; fades over weeks, so short tests can overstate lift."],
+["Break-even lift","The volume increase needed for a lower-margin change to keep total profit flat: old margin divided by new margin, minus one."],
+["Peeking","Checking results repeatedly and stopping at the first significant reading; inflates the false-positive rate."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -2879,6 +2900,174 @@ ${TOOLS.marketSizing()}
   <button class="opt">The two are within range; explain the scope difference and move on</button>
   <button class="opt">Average them to $25.5B</button>
   <div class="exp">Within about 2x is a pass when scopes differ. Explaining the difference shows judgment; averaging hides it.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part II · Analytics & Metrics", id:"experimentation-ab-testing", num:"16", title:"Experimentation and A/B Testing for Business Decisions", mins:22, tag:"Framework · Experiments · Marketplaces", html:`
+<p>Every one of your five target companies runs thousands of experiments a year. Data scientists own the statistics, but S&amp;O operators own the <b>decision</b>: what to test, what "winning" means in dollars, how long to wait, and whether a statistically significant result is worth shipping. Interviewers at DoorDash, Uber and Spotify often hand you a test readout and ask "would you ship this?" This chapter gives you the operator version of experimentation: enough statistics to not be fooled, and a business frame to turn a lift into a decision.</p>
+
+<div class="callout tip"><span class="lbl">Your edge</span>At Samsung Austin Semiconductor you worked with process data where a change to one tool could shift yield on another. That is exactly the "interference" problem marketplaces face. Use that story when asked how you would design a test where units affect each other.</div>
+
+<h3>1 · The five questions to ask before any test</h3>
+<table>
+<tr><th>Question</th><th>What a strong answer looks like</th><th>Common failure</th></tr>
+<tr><td>What decision will this test change?</td><td>"If lift is over X, we roll out to all markets; if not, we kill it."</td><td>Testing with no pre-agreed decision rule, then arguing after</td></tr>
+<tr><td>What is the primary metric?</td><td>One metric tied to value, e.g. contribution profit per user, not clicks</td><td>Five primary metrics, so something always "wins"</td></tr>
+<tr><td>What are the guardrails?</td><td>Metrics that must not get worse: cancellations, delivery time, churn, support contacts</td><td>Shipping a revenue win that quietly hurts retention</td></tr>
+<tr><td>What is the unit of randomization?</td><td>User, session, store, region, or time window, chosen to avoid interference</td><td>Randomizing users in a shared marketplace pool</td></tr>
+<tr><td>How big an effect matters, and how long must it run?</td><td>A minimum detectable effect (MDE) set by the business case, then a sample size from it</td><td>Running "until it looks significant"</td></tr>
+</table>
+
+<h3>2 · Just enough statistics</h3>
+<table>
+<tr><th>Concept</th><th>Plain meaning</th><th>Operator rule of thumb</th></tr>
+<tr><td>Significance (alpha, usually 5%)</td><td>Chance of calling a win when there is no real effect</td><td>Running 20 metrics at 5% gives about one false win by luck alone</td></tr>
+<tr><td>Power (usually 80%)</td><td>Chance of detecting a real effect of size MDE</td><td>An underpowered "no result" is not evidence of no effect</td></tr>
+<tr><td>MDE</td><td>Smallest effect the test is sized to detect</td><td>Set it from the business case: the lift needed to pay back the cost</td></tr>
+<tr><td>Confidence interval</td><td>The range of effects consistent with the data</td><td>Decide on the interval, not just the point estimate</td></tr>
+<tr><td>Sample ratio mismatch (SRM)</td><td>The observed split differs from the planned split</td><td>If SRM fails, the test is broken; do not read the results</td></tr>
+<tr><td>Novelty / primacy effects</td><td>Early behavior differs because the change is new</td><td>Run at least one to two full weekly cycles; look at lift by week</td></tr>
+</table>
+
+<p>The sample size shortcut you should memorize (two arms, alpha 5%, power 80%):</p>
+<pre><code>n per arm  ~  16 x variance / (MDE in absolute units)^2
+
+For a conversion rate p:   variance = p x (1 - p)</code></pre>
+
+<div class="callout example"><span class="lbl">Worked example · Sample size for a Spotify checkout test</span>
+<p>Free-to-Premium trial conversion on a checkout page is 4.0% (illustrative). The team wants to detect a 5% relative lift, i.e. 4.0% to 4.2%, so the absolute MDE is 0.2 points = 0.002.</p>
+<ul>
+  <li>Variance = 0.04 x 0.96 = 0.0384</li>
+  <li>n per arm = 16 x 0.0384 / 0.002^2 = 0.6144 / 0.000004 = <b>153,600 users per arm</b>, about 307,000 total</li>
+  <li>If 40,000 eligible users hit the page per day, the test needs about 8 days. Round up to <b>14 days</b> to cover two full weekly cycles.</li>
+</ul>
+<p>Note the square: halving the MDE to 2.5% relative needs <b>4x</b> the sample. When a team asks for a test that can detect a 1% lift on a small page, the operator answer is often "we cannot; let us change the question."</p>
+</div>
+
+<h3>3 · Choosing the unit of randomization in a marketplace</h3>
+<p>User-level A/B tests assume one user's treatment does not affect another user. In a two- or three-sided marketplace that is false: if treatment customers get a discount and order more, they take couriers or drivers away from control customers. Control looks worse, and the measured lift is <b>inflated</b>.</p>
+<div class="diagwrap">
+<svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <rect x="250" y="10" width="180" height="40" rx="6" fill="#4f7cff" opacity="0.18" stroke="#4f7cff"/>
+  <text x="340" y="28" text-anchor="middle" font-weight="bold">Can treated units affect</text>
+  <text x="340" y="43" text-anchor="middle" font-weight="bold">untreated ones?</text>
+  <line x1="340" y1="50" x2="340" y2="70" stroke="#93a1b3"/>
+  <line x1="120" y1="70" x2="560" y2="70" stroke="#93a1b3"/>
+  <line x1="120" y1="70" x2="120" y2="92" stroke="#93a1b3"/>
+  <line x1="340" y1="70" x2="340" y2="92" stroke="#93a1b3"/>
+  <line x1="560" y1="70" x2="560" y2="92" stroke="#93a1b3"/>
+  <text x="130" y="85" font-size="11">No</text><text x="350" y="85" font-size="11">Yes, short-lived</text><text x="570" y="85" font-size="11">Yes, lasting</text>
+  <rect x="30" y="92" width="180" height="90" rx="6" fill="#22c55e" opacity="0.15" stroke="#22c55e"/>
+  <text x="120" y="114" text-anchor="middle" font-weight="bold">User-level A/B</text>
+  <text x="120" y="134" text-anchor="middle" font-size="11">UI, copy, checkout,</text>
+  <text x="120" y="150" text-anchor="middle" font-size="11">recommendations</text>
+  <text x="120" y="170" text-anchor="middle" font-size="11">Most power per user</text>
+  <rect x="250" y="92" width="180" height="90" rx="6" fill="#f59e0b" opacity="0.15" stroke="#f59e0b"/>
+  <text x="340" y="114" text-anchor="middle" font-weight="bold">Switchback test</text>
+  <text x="340" y="134" text-anchor="middle" font-size="11">Whole region flips A/B</text>
+  <text x="340" y="150" text-anchor="middle" font-size="11">by time window</text>
+  <text x="340" y="170" text-anchor="middle" font-size="11">Dispatch, surge, ETAs</text>
+  <rect x="470" y="92" width="180" height="90" rx="6" fill="#ef4444" opacity="0.13" stroke="#ef4444"/>
+  <text x="560" y="114" text-anchor="middle" font-weight="bold">Geo / market test</text>
+  <text x="560" y="134" text-anchor="middle" font-size="11">Matched cities, one</text>
+  <text x="560" y="150" text-anchor="middle" font-size="11">treated, one control</text>
+  <text x="560" y="170" text-anchor="middle" font-size="11">Pricing, pay, brand</text>
+</svg>
+</div>
+<table>
+<tr><th>Design</th><th>Best for</th><th>Cost</th><th>Target-company example (illustrative)</th></tr>
+<tr><td>User-level A/B</td><td>Changes with no shared supply</td><td>Low; fast</td><td>Spotify home-feed ranking, DoorDash checkout copy</td></tr>
+<tr><td>Switchback</td><td>Algorithms that act on a shared pool</td><td>Medium; needs many windows, carryover between windows</td><td>Uber or DoorDash dispatch logic flipped every 30 to 60 minutes per region</td></tr>
+<tr><td>Geo / market</td><td>Price, pay and anything with lasting effects</td><td>High; few units, so low power; needs matched markets</td><td>Spotify price rise in a set of countries; Uber driver incentive in one city</td></tr>
+<tr><td>Holdout (long-term)</td><td>Cumulative value of a program</td><td>Forgone value from the held-out group</td><td>DashPass or Uber One benefits held back from a small group for months</td></tr>
+</table>
+
+<h3>4 · From lift to decision: the business translation</h3>
+<p>A statistically significant lift on the primary metric is not a ship decision. Convert it to <b>contribution profit</b> and compare it to the break-even lift.</p>
+<pre><code>Break-even volume lift = (old unit margin / new unit margin) - 1
+
+Ship only if the lower end of the confidence interval
+clears break-even, and guardrails hold.</code></pre>
+
+<div class="callout"><span class="lbl">Practice case · Try it first</span>"You are on DoorDash Strategy &amp; Operations. A two-week geo test cut the small-order fee in 10 matched metros. Orders per customer rose 6% (95% CI: +3% to +9%). Contribution profit per order fell from $1.50 to $1.20. Delivery time and cancellations were flat. The growth team wants to launch nationally. Do you agree?"</div>
+
+<details><summary>Show the model answer</summary>
+<div class="callout example"><span class="lbl">Model answer (illustrative numbers)</span>
+<ol>
+  <li><b>Check the test is valid.</b> Matched metros, pre-period trends parallel, no SRM in eligible users, two full weeks. Assume yes, and say you checked.</li>
+  <li><b>Convert to profit.</b> Per 100 baseline orders: control = 100 x $1.50 = $150. Treatment = 106 x $1.20 = $127.20. Contribution profit falls about <b>15%</b>.</li>
+  <li><b>Break-even lift.</b> 1.50 / 1.20 - 1 = <b>25%</b>. The whole confidence interval (3% to 9%) sits far below it. On short-term profit this is a clear no.</li>
+  <li><b>Ask what the test cannot see.</b> Could the fee cut raise retention or frequency over months enough to close a 19-point gap? That needs a long-term holdout. Two weeks of data cannot justify it, and the gap is large.</li>
+  <li><b>Recommend.</b> Do not launch nationally. Instead, test a targeted version: waive the fee only for new or lapsing customers, where incremental orders are a larger share, or for DashPass members where the fee is a known conversion barrier. Keep a 5% long-term holdout in any rollout.</li>
+</ol>
+<p><b>One-line answer:</b> "The test worked statistically and failed economically. A 6% lift cannot pay for a 20% margin cut; break-even is 25%. I would target the cut, not scale it."</p>
+</div>
+</details>
+
+<h3>5 · Reading a readout: SRM and the SQL you should know</h3>
+<div class="callout example"><span class="lbl">Worked example · Sample ratio mismatch</span>
+<p>A 50/50 test shows 50,800 users in treatment and 49,200 in control (100,000 total). Expected is 50,000 each.</p>
+<ul>
+  <li>Chi-square = (800^2 / 50,000) + (800^2 / 50,000) = 12.8 + 12.8 = <b>25.6</b></li>
+  <li>The 5% critical value with one degree of freedom is 3.84. 25.6 is far above it (p below 0.001).</li>
+  <li><b>Conclusion:</b> the assignment or logging is broken, for example treatment crashes less so more sessions get logged. Do not read any lift until engineering finds the cause.</li>
+</ul>
+</div>
+<pre><code>-- Per-arm readout: users, conversion, contribution per user
+SELECT a.variant,
+       COUNT(DISTINCT a.user_id)                         AS users,
+       AVG(CASE WHEN o.user_id IS NOT NULL THEN 1 ELSE 0 END) AS conv_rate,
+       SUM(COALESCE(o.contribution, 0)) / COUNT(DISTINCT a.user_id) AS contrib_per_user
+FROM   assignments a
+LEFT JOIN (SELECT user_id, SUM(contribution) AS contribution
+           FROM orders
+           WHERE order_ts BETWEEN '2026-11-01' AND '2026-11-14'
+           GROUP BY user_id) o
+       ON o.user_id = a.user_id
+WHERE  a.experiment_id = 'small_order_fee_v1'
+GROUP BY a.variant;</code></pre>
+<p>Notice the subquery aggregates orders per user before the join. Joining raw orders would count multi-order users once per order in the conversion average, a classic readout bug.</p>
+
+<h3>6 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Why it misleads</th><th>Fix</th></tr>
+<tr><td>Peeking and stopping at first significance</td><td>Inflates false wins well above 5%</td><td>Fix duration in advance or use sequential testing</td></tr>
+<tr><td>Reporting relative lift on a tiny base</td><td>"+40%" on 0.1% conversion is small in dollars</td><td>Always state absolute change and dollars</td></tr>
+<tr><td>User-level test on shared supply</td><td>Treatment steals supply from control; lift inflated</td><td>Switchback or geo design</td></tr>
+<tr><td>Ignoring segment mix</td><td>Average lift hides losers, e.g. heavy users churn</td><td>Pre-register two or three segments to check</td></tr>
+<tr><td>Treating "not significant" as "no effect"</td><td>Underpowered tests miss real effects</td><td>Report the confidence interval and the MDE</td></tr>
+<tr><td>Shipping without a holdout</td><td>Long-term value is never measured</td><td>Keep a small long-term holdout for big programs</td></tr>
+</table>
+
+<div class="callout warn"><span class="lbl">Interview tip</span>When given a readout, use this order out loud: <b>valid?</b> (SRM, duration, design) then <b>significant?</b> (CI) then <b>worth it?</b> (dollars vs break-even, guardrails) then <b>what next?</b> (ship, target, or retest). It shows you know the statistics are a gate, not the answer.</div>
+
+<div class="quiz" data-a="2">
+  <div class="q">Uber wants to test a new dispatch algorithm that matches drivers to riders differently. Which design is most appropriate?</div>
+  <button class="opt">User-level A/B on riders</button>
+  <button class="opt">User-level A/B on drivers</button>
+  <button class="opt">Switchback by region and time window</button>
+  <button class="opt">A before/after comparison of last month vs this month</button>
+  <div class="exp">Dispatch acts on a shared pool of drivers and riders, so user-level splits interfere. A switchback flips the whole region between algorithms by time window, keeping each window clean.</div>
+</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">A promo raises orders 8% but cuts margin per order from $2.00 to $1.60. Roughly what volume lift is needed to break even?</div>
+  <button class="opt">8%</button>
+  <button class="opt">25%</button>
+  <button class="opt">20%</button>
+  <button class="opt">40%</button>
+  <div class="exp">2.00 / 1.60 - 1 = 25%. An 8% lift loses money unless long-term retention effects are large.</div>
+</div>
+
+<div class="quiz" data-a="0">
+  <div class="q">A planned 50/50 test shows a 52/48 split on 200,000 users. What do you do first?</div>
+  <button class="opt">Stop reading results and investigate assignment and logging</button>
+  <button class="opt">Reweight the arms to 50/50 and continue</button>
+  <button class="opt">Ignore it; 2 points is small</button>
+  <button class="opt">Ship if the primary metric is significant</button>
+  <div class="exp">4,000 extra users on 200,000 is a huge sample ratio mismatch (chi-square about 320). Something in assignment or logging is broken, and any lift may be an artifact.</div>
 </div>
 `});
 </script>
