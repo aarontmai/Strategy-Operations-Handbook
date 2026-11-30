@@ -481,6 +481,16 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-11-29 · run 15 · Competitive analysis framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('competitive-analysis-7-powers')">17 Competitive Analysis: Porter's Five Forces and the 7 Powers</a> (Part III · Strategy Frameworks), the first Part III chapter. It has a Five Forces diagram and question table, a worked Five Forces rating of audio streaming tied to Spotify royalty economics, a 7 Powers table with benefit, barrier and an example from each target company, a four-step method for competitive interview questions, a hidden-answer Datadog vs hyperscaler-native-monitoring practice case, a common-mistakes table and two quizzes.</li>
+  <li><b>Glossary:</b> added 8 terms (Five Forces, supplier power, buyer power, 7 Powers, counter-positioning, cornered resource, process power, benefit and barrier).</li>
+  <li><b>News: Google Gemini 4 timing (reported).</b> Tech Insider reported around Nov 9 that the Google DeepMind leadership expects Gemini 4 well before the end of 2026, with the model said to be in post-training. Secondary source; no official date from Google yet.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://tech-insider.org/gemini-4-launch-much-earlier-kavukcuoglu-post-training-2026/" target="_blank">Tech Insider</a></div></li>
+  <li><b>News check:</b> no new earnings-level news at Datadog, Spotify, DoorDash or Uber since the last run. DoorDash Q3 2026 (reported Oct 29) remains the latest: total orders up 28% to 993M, revenue $4.62B. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.earningswhispers.com/epsdetails/DASH/202609" target="_blank">Earnings Whispers (DASH Q3 2026)</a> · <a href="https://finviz.com/news/411033/doordash-announces-date-and-time-change-of-third-quarter-2026-financial-results-and-conference-call" target="_blank">Finviz (DoorDash release date)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-11-28 · run 14 · Experimentation framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('experimentation-ab-testing')">16 Experimentation and A/B Testing for Business Decisions</a> (Part II · Analytics &amp; Metrics). Covers the five pre-test questions, just-enough statistics (power, MDE, confidence intervals, SRM, novelty), the sample-size shortcut with a Spotify checkout worked example, a diagram for choosing user-level vs switchback vs geo designs in marketplaces, break-even lift math, a hidden-answer DoorDash small-order-fee case, an SRM worked example, a readout SQL query, a common-mistakes table and three quizzes. All case numbers are illustrative.</li>
@@ -1184,6 +1194,14 @@ var GLOSS = [
 ["Novelty effect","Temporary change in behavior because a feature is new; fades over weeks, so short tests can overstate lift."],
 ["Break-even lift","The volume increase needed for a lower-margin change to keep total profit flat: old margin divided by new margin, minus one."],
 ["Peeking","Checking results repeatedly and stopping at the first significant reading; inflates the false-positive rate."],
+["Five Forces","Porter framework rating industry attractiveness by rivalry, new entrants, substitutes, supplier power and buyer power."],
+["Supplier power","Ability of input providers to dictate price or terms, e.g. major music labels versus streaming services."],
+["Buyer power","Ability of customers to dictate price or terms; high when buyers are concentrated or switching is cheap."],
+["7 Powers","Hamilton Helmer framework of durable advantage: scale economies, network economies, counter-positioning, switching costs, branding, cornered resource, process power."],
+["Counter-positioning","A new business model the incumbent will not copy because copying would damage its existing business."],
+["Cornered resource","Preferential access to a scarce, valuable asset such as unique data, talent, patents or exclusive content."],
+["Process power","Advantage from embedded organizational know-how that lowers cost or raises quality and is slow to replicate."],
+["Benefit and barrier","Helmer test for a real Power: it must both improve cash flow and block competitors from copying it."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -3068,6 +3086,121 @@ GROUP BY a.variant;</code></pre>
   <button class="opt">Ignore it; 2 points is small</button>
   <button class="opt">Ship if the primary metric is significant</button>
   <div class="exp">4,000 extra users on 200,000 is a huge sample ratio mismatch (chi-square about 320). Something in assignment or logging is broken, and any lift may be an artifact.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part III · Strategy Frameworks", id:"competitive-analysis-7-powers", num:"17", title:"Competitive Analysis: Porter's Five Forces and the 7 Powers", mins:20, tag:"Framework · Strategy · Moats", html:`
+<p>"Who are the competitors?" is the weakest version of competitive analysis. Strong S&amp;O operators answer a sharper question: <b>why can this business earn returns above its cost of capital, and what would erode that?</b> Two frameworks do most of the work. <b>Porter's Five Forces</b> describes how attractive an <i>industry</i> is. <b>Hamilton Helmer's 7 Powers</b> describes what makes one <i>company</i> durably advantaged inside it. Use Five Forces for "should we enter this market?" and 7 Powers for "will our advantage last?"</p>
+
+<div class="callout tip"><span class="lbl">Your edge</span>In automotive you have watched supplier power up close: a single-source chip or ECU supplier can dictate price and schedule to an OEM. That is the "supplier power" force in a real negotiation. It is a better interview story than a textbook definition.</div>
+
+<h3>1 · Porter's Five Forces</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <rect x="250" y="100" width="180" height="60" rx="8" fill="#4f7cff" opacity="0.2" stroke="#4f7cff"/>
+  <text x="340" y="126" text-anchor="middle" font-weight="bold">Rivalry among</text>
+  <text x="340" y="142" text-anchor="middle" font-weight="bold">existing competitors</text>
+  <rect x="250" y="10" width="180" height="50" rx="8" fill="#f59e0b" opacity="0.15" stroke="#f59e0b"/>
+  <text x="340" y="40" text-anchor="middle">Threat of new entrants</text>
+  <rect x="250" y="200" width="180" height="50" rx="8" fill="#f59e0b" opacity="0.15" stroke="#f59e0b"/>
+  <text x="340" y="230" text-anchor="middle">Threat of substitutes</text>
+  <rect x="20" y="105" width="170" height="50" rx="8" fill="#ef4444" opacity="0.13" stroke="#ef4444"/>
+  <text x="105" y="135" text-anchor="middle">Supplier power</text>
+  <rect x="490" y="105" width="170" height="50" rx="8" fill="#22c55e" opacity="0.15" stroke="#22c55e"/>
+  <text x="575" y="135" text-anchor="middle">Buyer power</text>
+  <line x1="340" y1="60" x2="340" y2="100" stroke="#93a1b3" stroke-width="2"/>
+  <line x1="340" y1="160" x2="340" y2="200" stroke="#93a1b3" stroke-width="2"/>
+  <line x1="190" y1="130" x2="250" y2="130" stroke="#93a1b3" stroke-width="2"/>
+  <line x1="430" y1="130" x2="490" y2="130" stroke="#93a1b3" stroke-width="2"/>
+</svg>
+</div>
+<table>
+<tr><th>Force</th><th>Question to ask</th><th>Signals it is strong (bad for profits)</th></tr>
+<tr><td>Rivalry</td><td>How hard do players fight on price and promotions?</td><td>Similar products, high fixed costs, slow growth, frequent promos</td></tr>
+<tr><td>New entrants</td><td>How easy is it to start competing?</td><td>Low capital needs, no network effects, easy access to supply</td></tr>
+<tr><td>Substitutes</td><td>What else solves the same job?</td><td>Cheap alternatives outside the industry (cooking at home vs delivery)</td></tr>
+<tr><td>Supplier power</td><td>Can inputs dictate terms?</td><td>Few suppliers, unique inputs, high switching cost for you</td></tr>
+<tr><td>Buyer power</td><td>Can customers dictate terms?</td><td>Concentrated buyers, low switching cost, price-sensitive buyers</td></tr>
+</table>
+
+<div class="callout example"><span class="lbl">Worked example · Five Forces on audio streaming (qualitative)</span>
+<table>
+<tr><th>Force</th><th>Rating</th><th>Reasoning</th></tr>
+<tr><td>Supplier power</td><td><b>High</b></td><td>Three major labels control a large share of the catalog users expect; a service without them is not viable. This is why royalties are Spotify's largest cost line (see chapter 07).</td></tr>
+<tr><td>Buyer power</td><td>Low to medium</td><td>Consumers are fragmented, but switching is cheap and playlists can be rebuilt.</td></tr>
+<tr><td>Rivalry</td><td>Medium to high</td><td>Apple, Amazon and YouTube bundle music with other products and can price it as a loss leader.</td></tr>
+<tr><td>New entrants</td><td>Low</td><td>Licensing the full catalog across many countries is slow and costly.</td></tr>
+<tr><td>Substitutes</td><td>Medium</td><td>Short-form video, podcasts elsewhere, radio.</td></tr>
+</table>
+<p><b>So what:</b> an industry with strong supplier power and bundled rivals tends to have thin gross margins. The operator implication is to shift mix toward content where supplier power is weaker (podcasts, audiobooks, marketplace programs for labels) and to raise prices only where retention data supports it. Five Forces explains <i>why</i> Spotify's strategy looks the way it does.</p>
+</div>
+
+<h3>2 · The 7 Powers</h3>
+<p>Helmer defines a Power as a condition that creates <b>benefit</b> (higher prices or lower costs) together with a <b>barrier</b> that stops competitors from copying it. Without both, it is only an advantage for now.</p>
+<table>
+<tr><th>Power</th><th>Benefit</th><th>Barrier</th><th>Target-company example</th></tr>
+<tr><td>Scale economies</td><td>Lower unit cost as volume grows</td><td>Rivals would lose money to reach the same scale</td><td>Google data-center and TPU fleet spread over Search, YouTube and Cloud</td></tr>
+<tr><td>Network economies</td><td>Product gets more valuable with more users</td><td>Rivals cannot match value with a smaller base</td><td>Uber and DoorDash local liquidity: more drivers, shorter ETAs, more riders</td></tr>
+<tr><td>Counter-positioning</td><td>A new model the incumbent will not copy</td><td>Copying would hurt the incumbent's existing business</td><td>Datadog SaaS with usage pricing vs legacy licensed, on-premise monitoring vendors</td></tr>
+<tr><td>Switching costs</td><td>Customers pay more to avoid leaving</td><td>Cost and risk of moving</td><td>Datadog dashboards, monitors and agents across many teams</td></tr>
+<tr><td>Branding</td><td>Willingness to pay for trust or identity</td><td>Takes years to build</td><td>Spotify Wrapped and personalization as a cultural habit</td></tr>
+<tr><td>Cornered resource</td><td>Preferential access to a valuable asset</td><td>Asset is scarce or exclusive</td><td>Google's search query data and YouTube's creator base</td></tr>
+<tr><td>Process power</td><td>Lower cost or better quality from embedded know-how</td><td>Hard to see and slow to replicate</td><td>DoorDash and Uber dispatch, pricing and ops playbooks refined city by city</td></tr>
+</table>
+
+<div class="callout warn"><span class="lbl">Watch out</span>Network effects in local marketplaces are <b>local</b>. Uber's density in São Paulo does not help it in Munich. That is why rideshare and delivery stayed contestable city by city, and why chapter 13 treats liquidity as a per-market metric.</div>
+
+<h3>3 · A four-step method for any "competitive" interview question</h3>
+<ol>
+  <li><b>Define the market by the customer job</b>, not the industry label. "Get dinner tonight" includes cooking, dine-in and grocery, not just delivery apps.</li>
+  <li><b>Run Five Forces quickly</b> (one line per force) to judge industry profit potential.</li>
+  <li><b>Name the company's one or two real Powers</b>, each with benefit and barrier. If you cannot name the barrier, it is not a Power.</li>
+  <li><b>Find the threat</b>: which force or which rival could neutralize that Power? End with what you would monitor (a metric) and what you would do.</li>
+</ol>
+
+<div class="callout"><span class="lbl">Practice case · Try it first</span>"You are on Datadog Strategy. A board member asks: AWS, Azure and Google Cloud all ship native monitoring tools that are cheaper and pre-installed. Why do customers still pay for Datadog, and what could change that?" Take ten minutes. Use the four-step method.</div>
+
+<details><summary>Show the model answer</summary>
+<div class="callout example"><span class="lbl">Model answer (qualitative, illustrative)</span>
+<ol>
+  <li><b>Customer job:</b> "See and fix problems across my whole stack fast." Many customers run on more than one cloud plus on-premise systems and SaaS tools.</li>
+  <li><b>Forces:</b> rivalry high (hyperscalers, open-source stacks, other vendors); buyer power rising for the largest customers, who negotiate commits; substitutes include open-source tools run in-house; supplier power moderate, since Datadog itself runs on hyperscaler infrastructure.</li>
+  <li><b>Powers:</b> (a) <b>Counter-positioning against hyperscalers:</b> a cloud provider's tool is strongest on its own cloud, and making it equally good on rival clouds helps competitors. Datadog's neutrality is the benefit; the hyperscaler's incentive is the barrier. (b) <b>Switching costs:</b> once dozens of teams build dashboards, monitors and on-call workflows on it, migration is costly and risky.</li>
+  <li><b>Threats:</b> customers consolidating onto one cloud weakens neutrality; cost pressure pushes large customers toward open-source collection plus cheaper storage; very large AI-native customers concentrate buyer power (see chapter 14).</li>
+  <li><b>What to monitor:</b> share of revenue from multi-cloud customers, gross retention among the largest customers, and product count per customer. <b>Action:</b> keep shipping multi-cloud and AI-workload coverage the hyperscalers will not prioritize, and price observability pipelines so cost-sensitive customers stay on platform rather than rebuilding in-house.</li>
+</ol>
+<p><b>One-line answer:</b> "Customers pay for neutrality across clouds and for the switching costs they have built up. The risk is single-cloud consolidation and cost-driven DIY, so I would watch gross retention in the top accounts."</p>
+</div>
+</details>
+
+<h3>4 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Fix</th></tr>
+<tr><td>Listing competitors with no "so what"</td><td>End every analysis with an implication: price, invest, enter, exit, or monitor</td></tr>
+<tr><td>Calling first-mover advantage a moat</td><td>Ask what barrier stops a fast follower; often there is none</td></tr>
+<tr><td>Treating all network effects as global</td><td>Check whether value depends on local density</td></tr>
+<tr><td>Naming every Power</td><td>Most great businesses have one or two; pick the ones with a real barrier</td></tr>
+<tr><td>Defining the market too narrowly</td><td>Start from the customer job so substitutes show up</td></tr>
+</table>
+
+<div class="quiz" data-a="1">
+  <div class="q">A legacy software vendor sees a SaaS rival winning with usage-based pricing but refuses to switch because it would cut its license revenue for several years. Which Power does the rival hold?</div>
+  <button class="opt">Scale economies</button>
+  <button class="opt">Counter-positioning</button>
+  <button class="opt">Cornered resource</button>
+  <button class="opt">Branding</button>
+  <div class="exp">Counter-positioning: the incumbent could copy the model but chooses not to because it would damage its existing business. The incumbent's own incentive is the barrier.</div>
+</div>
+
+<div class="quiz" data-a="3">
+  <div class="q">Which Five Forces factor best explains why music streaming gross margins are structurally thinner than many software businesses?</div>
+  <button class="opt">Threat of new entrants</button>
+  <button class="opt">Buyer power</button>
+  <button class="opt">Threat of substitutes</button>
+  <button class="opt">Supplier power</button>
+  <div class="exp">A few major rights holders control catalog users expect, so they capture a large share of each subscription dollar as royalties.</div>
 </div>
 `});
 </script>
