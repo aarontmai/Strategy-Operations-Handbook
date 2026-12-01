@@ -481,6 +481,16 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-11-30 · run 16 · Uber One membership case</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-uber-one-membership')">18 Case: Is Uber One Worth It? Membership Economics, Incrementality and a Price Cut</a> (Part VII · Case Practice). It has a clarifying-questions table, a counterfactual P&amp;L diagram, a data-request table, two hidden-answer worked solutions (is the program profitable, and should a 20% price cut be approved, with breakeven member math), a holdout readout SQL query, a transfer note for DashPass, Spotify and Datadog, a common-mistakes table and two quizzes. All case numbers are illustrative; the context box uses Uber Q3 2026 figures (about 55M members, Delivery gross bookings $28.5B, +22%).</li>
+  <li><b>Glossary:</b> added 7 terms (incrementality, counterfactual, inframarginal customers, marginal joiner, long-term holdout, intent-to-treat, selection bias).</li>
+  <li><b>Correction: Google Gemini 4.</b> The previous entry said Google had no official Gemini 4 date. In fact Google announced Gemini 4 Argon on its blog on Oct 1, 2026, in a limited rollout to trusted cyber defenders through its Fairwind Program, with paid API customers and Google AI Ultra subscribers next. Introductory API price: $2 per million input tokens and $10 per million output tokens. A later report of further Gemini 4 variants is not yet confirmed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://blog.google/intl/en-mena/company-news/technology/gemini-4-argon-our-next-era-of-frontier-intelligence/" target="_blank">Google blog (Gemini 4 Argon)</a> · <a href="https://www.constellationr.com/insights/news/google-launches-gemini-4-argon" target="_blank">Constellation Research</a></div></li>
+  <li><b>News check:</b> Uber Q3 2026 call cites about 55M Uber One members; Delivery gross bookings $28.5B (+22%). Datadog presents at the UBS conference Dec 1. No new earnings at any target company since the last run; deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://s23.q4cdn.com/407969754/files/doc_events/2026/Nov/04/Uber-Q3-Earnings-Call-Transcript.pdf" target="_blank">Uber Q3 2026 call transcript</a> · <a href="https://seekingalpha.com/pr/20712391" target="_blank">Uber Q3 2026 release</a> · <a href="https://finviz.com/news/421203/datadog-to-present-at-upcoming-investor-conferences" target="_blank">Datadog investor conferences</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-11-29 · run 15 · Competitive analysis framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('competitive-analysis-7-powers')">17 Competitive Analysis: Porter's Five Forces and the 7 Powers</a> (Part III · Strategy Frameworks), the first Part III chapter. It has a Five Forces diagram and question table, a worked Five Forces rating of audio streaming tied to Spotify royalty economics, a 7 Powers table with benefit, barrier and an example from each target company, a four-step method for competitive interview questions, a hidden-answer Datadog vs hyperscaler-native-monitoring practice case, a common-mistakes table and two quizzes.</li>
@@ -1202,6 +1212,13 @@ var GLOSS = [
 ["Cornered resource","Preferential access to a scarce, valuable asset such as unique data, talent, patents or exclusive content."],
 ["Process power","Advantage from embedded organizational know-how that lowers cost or raises quality and is slow to replicate."],
 ["Benefit and barrier","Helmer test for a real Power: it must both improve cash flow and block competitors from copying it."],
+["Incrementality","The part of an outcome caused by a program, measured against what the same users would have done without it."],
+["Counterfactual","The estimated outcome in the world where the program or change did not happen; the baseline for any lift calculation."],
+["Inframarginal customers","Existing buyers who would buy anyway; a price cut or discount gives them a lower price with no extra volume."],
+["Marginal joiner","A customer who joins only because of a lower price or new offer; usually lighter and different from the existing base."],
+["Long-term holdout","A small random group kept out of a program for months so its cumulative effect can be measured cleanly."],
+["Intent-to-treat (ITT)","Comparing groups as randomly assigned, including people who never took up the offer, to avoid selection bias."],
+["Selection bias","Distortion when the people who choose a treatment differ from those who do not, e.g. heavy users joining a membership."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -3201,6 +3218,159 @@ chapter({part:"Part III · Strategy Frameworks", id:"competitive-analysis-7-powe
   <button class="opt">Threat of substitutes</button>
   <button class="opt">Supplier power</button>
   <div class="exp">A few major rights holders control catalog users expect, so they capture a large share of each subscription dollar as royalties.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-uber-one-membership", num:"18", title:"Case: Is Uber One Worth It? Membership Economics, Incrementality and a Price Cut", mins:25, tag:"Case · Uber · Membership", html:`
+<p>Membership programs (Uber One, DashPass, Spotify Premium tiers, Amazon Prime) are one of the most common S&amp;O case topics because the obvious math is wrong. The fee looks small next to the benefits given away, so the program looks unprofitable. The real question is always <b>incrementality</b>: what would these customers have done without the membership? This case teaches you to answer that with a counterfactual P&amp;L, then use it to judge a price cut.</p>
+
+<div class="callout"><span class="lbl">Context (real, as of Nov 2026)</span>Uber One is Uber's cross-product membership (free delivery on eligible orders, Uber Cash back on rides, member pricing). Uber said on its Q3 2026 call that it has about 55 million members, and Delivery gross bookings grew 22% to $28.5B in the quarter. In November 2026 Amazon began giving Prime members free Uber Eats delivery on eligible orders, so membership-style benefits are now also a partnership weapon (see chapter 12). <b>Every number inside the case below is illustrative</b>, chosen to teach the method, not Uber internal data.</div>
+
+<h3>The prompt</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You are on Uber's Strategy &amp; Planning team. Uber One member growth in the U.S. has slowed for three quarters. The membership product lead proposes cutting the monthly price by 20% to re-accelerate sign-ups. The CFO asks two questions: (1) Is Uber One actually profitable for us today? (2) Should we approve the price cut? You have 30 minutes and a whiteboard."</div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarify before you calculate</h3>
+<table>
+<tr><th>Question to ask</th><th>Why it matters</th></tr>
+<tr><td>Profitable on what basis: fee revenue vs benefit cost, or total contribution with vs without the program?</td><td>Sets up the counterfactual. The first basis is the trap.</td></tr>
+<tr><td>Is there a long-term holdout (users randomly kept out of membership offers)?</td><td>The only clean way to measure lift; member vs non-member comparisons are biased.</td></tr>
+<tr><td>What share of members pay monthly, annually, or came through a free trial or partner bundle?</td><td>Net fee per member can be well below list price.</td></tr>
+<tr><td>Is the slowdown in gross adds, or in churn going up?</td><td>A price cut helps acquisition; it does little for churn caused by a bad experience.</td></tr>
+<tr><td>Which cross-product benefits matter: Delivery only, or Mobility too?</td><td>Cross-platform frequency is often where the program earns its keep.</td></tr>
+</table>
+
+<h3>2 · Structure: the counterfactual P&amp;L</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <defs><marker id="arr18" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#93a1b3"/></marker></defs>
+  <g fill="#1b232e" stroke="#f5a524" stroke-width="1.5">
+    <rect x="260" y="10" width="240" height="46" rx="10"/>
+  </g>
+  <text x="380" y="30" fill="#e6edf3" text-anchor="middle" font-weight="bold">Value of membership per member</text>
+  <text x="380" y="47" fill="#93a1b3" text-anchor="middle" font-size="11">= contribution WITH program minus WITHOUT</text>
+  <g fill="#1b232e" stroke="#3fb950" stroke-width="1.5">
+    <rect x="10" y="110" width="170" height="70" rx="10"/><rect x="200" y="110" width="170" height="70" rx="10"/>
+  </g>
+  <g fill="#1b232e" stroke="#f85149" stroke-width="1.5">
+    <rect x="390" y="110" width="170" height="70" rx="10"/><rect x="580" y="110" width="170" height="70" rx="10"/>
+  </g>
+  <text x="95" y="135" fill="#e6edf3" text-anchor="middle">+ Membership fee</text>
+  <text x="95" y="153" fill="#93a1b3" text-anchor="middle" font-size="11">net of trials, annual</text>
+  <text x="95" y="168" fill="#93a1b3" text-anchor="middle" font-size="11">discounts, bundles</text>
+  <text x="285" y="135" fill="#e6edf3" text-anchor="middle">+ Incremental orders</text>
+  <text x="285" y="153" fill="#93a1b3" text-anchor="middle" font-size="11">and rides x contribution</text>
+  <text x="285" y="168" fill="#93a1b3" text-anchor="middle" font-size="11">(from holdout lift)</text>
+  <text x="475" y="135" fill="#e6edf3" text-anchor="middle">- Fees waived on</text>
+  <text x="475" y="153" fill="#93a1b3" text-anchor="middle" font-size="11">orders that would have</text>
+  <text x="475" y="168" fill="#93a1b3" text-anchor="middle" font-size="11">happened anyway</text>
+  <text x="665" y="135" fill="#e6edf3" text-anchor="middle">- Other benefit cost</text>
+  <text x="665" y="153" fill="#93a1b3" text-anchor="middle" font-size="11">Uber Cash, member</text>
+  <text x="665" y="168" fill="#93a1b3" text-anchor="middle" font-size="11">pricing, servicing</text>
+  <g stroke="#93a1b3" stroke-width="1.3" marker-end="url(#arr18)">
+    <line x1="95" y1="108" x2="320" y2="58"/><line x1="285" y1="108" x2="360" y2="58"/>
+    <line x1="475" y1="108" x2="400" y2="58"/><line x1="665" y1="108" x2="440" y2="58"/>
+  </g>
+</svg>
+</div>
+<p>Green boxes add value; red boxes cost value. Note what is <b>not</b> a cost: the fee you waive on an <i>incremental</i> order. That fee was never going to be collected, because without the membership the order would not exist.</p>
+
+<h3>3 · Data a strong candidate asks for</h3>
+<table>
+<tr><th>Data</th><th>Illustrative value (per U.S. member per month)</th></tr>
+<tr><td>Net membership fee collected (after trials, annual plan discount, bundles)</td><td>$8.00</td></tr>
+<tr><td>Delivery orders, members</td><td>4.0</td></tr>
+<tr><td>Delivery orders, matched non-members (naive comparison)</td><td>2.2</td></tr>
+<tr><td>Delivery orders, members' own holdout counterfactual</td><td>3.0</td></tr>
+<tr><td>Contribution per delivery order before delivery fee</td><td>$1.50</td></tr>
+<tr><td>Delivery fee a non-member pays per order</td><td>$3.00</td></tr>
+<tr><td>Incremental rides from membership (holdout)</td><td>0.5 rides at $3.00 contribution each</td></tr>
+<tr><td>Other benefit cost (Uber Cash, member pricing, support)</td><td>$1.50</td></tr>
+</table>
+
+<details><summary>Show the model answer, part 1: is it profitable?</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<p><b>The trap (naive view):</b> fee $8.00 vs benefits given away = 4.0 orders x $3.00 waived + $1.50 other = $13.50. "We lose $5.50 per member per month, kill it." This counts fees waived on orders that only exist because of the program, and ignores the contribution those orders bring.</p>
+<p><b>Second trap:</b> using members vs non-members (4.0 vs 2.2 orders) as the lift. Members self-select: heavy users join because the math works for them. The holdout says the true lift is 1.0 order, not 1.8.</p>
+<p><b>Counterfactual P&amp;L per member per month:</b></p>
+<table>
+<tr><th>Line</th><th>Without Uber One</th><th>With Uber One</th></tr>
+<tr><td>Delivery orders</td><td>3.0</td><td>4.0</td></tr>
+<tr><td>Delivery contribution</td><td>3.0 x ($1.50 + $3.00) = $13.50</td><td>4.0 x $1.50 = $6.00</td></tr>
+<tr><td>Membership fee</td><td>$0</td><td>$8.00</td></tr>
+<tr><td>Incremental rides contribution</td><td>$0</td><td>0.5 x $3.00 = $1.50</td></tr>
+<tr><td>Other benefit cost</td><td>$0</td><td>-$1.50</td></tr>
+<tr><td><b>Total</b></td><td><b>$13.50</b></td><td><b>$14.00</b></td></tr>
+</table>
+<p><b>Answer to Q1:</b> yes, modestly: about +$0.50 per member per month (+$6 a year), before counting second-order benefits such as lower platform churn and higher share of wallet vs DoorDash. Notice the decomposition: the fee ($8.00) roughly pays for the fees waived on inframarginal orders (3.0 x $3.00 = $9.00), and the profit comes from incremental frequency and cross-product rides. That tells you where the program's value lives.</p>
+</div>
+</details>
+
+<h3>4 · Part 2: the 20% price cut</h3>
+<p>A price cut has two effects. Every <b>existing</b> member pays less (certain loss), and some <b>new</b> members join (uncertain gain). Write the breakeven before debating.</p>
+<pre><code>Loss on base      = existing members x fee cut per member
+Gain from joiners = new members x value per new member
+Breakeven new members = Loss on base / value per new member</code></pre>
+
+<details><summary>Show the model answer, part 2: approve the cut?</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<p>Assume an illustrative U.S. base of 20M members. A 20% cut lowers net fee from $8.00 to $6.40, so each existing member is worth $1.60 less a month.</p>
+<ul>
+  <li>Loss on base = 20M x $1.60 = <b>$32M per month</b>.</li>
+  <li>Who joins at the lower price? Marginal joiners are lighter users. Suppose a geo test shows they go from 1.0 to 1.8 orders a month. Value per new member = fee $6.40 + 0.8 x $1.50 incremental contribution - 1.0 x $3.00 waived fees on existing orders - $1.00 other benefits (they ride less) = <b>$3.60 per month</b>.</li>
+  <li>Breakeven new members = $32M / $3.60 = about <b>8.9M</b>, i.e. the base must grow about 44% from the cut alone. That is a very large jump to expect from price alone, so a geo test should prove it before any national rollout.</li>
+</ul>
+<p><b>Recommendation:</b> do not approve a broad 20% cut. Instead (1) run targeted offers where the counterfactual is low: free or discounted trials for light Delivery users and annual-plan discounts that also cut churn; (2) add benefits with high perceived value but low marginal cost, especially ones that drive Mobility usage, since cross-product frequency is where the profit lives; (3) lean on partner bundles (the Amazon Prime arrangement is an example of distribution without cutting list price); (4) keep a long-term holdout so the CFO gets a measured answer every quarter.</p>
+<p><b>One-line answer:</b> "Uber One is modestly profitable because of incremental frequency, not the fee. A broad price cut needs about 9M extra members to break even, so I would target discounts at light users and add cross-product benefits instead, and measure it all against a holdout."</p>
+</div>
+</details>
+
+<h3>5 · Readout query (holdout lift)</h3>
+<pre><code>-- Incremental orders per user per month: offer-eligible vs long-term holdout
+SELECT  g.arm,                                  -- 'eligible' or 'holdout'
+        COUNT(DISTINCT g.user_id)               AS users,
+        SUM(o.orders) * 1.0 / COUNT(DISTINCT g.user_id) / 3 AS orders_per_user_month,
+        SUM(o.contribution) / COUNT(DISTINCT g.user_id) / 3 AS contribution_per_user_month
+FROM    membership_holdout_assignments g
+LEFT JOIN (SELECT user_id, COUNT(*) AS orders, SUM(contribution_usd) AS contribution
+           FROM   delivery_orders
+           WHERE  order_date BETWEEN DATE '2026-08-01' AND DATE '2026-10-31'
+           GROUP BY user_id) o ON o.user_id = g.user_id
+GROUP BY g.arm;</code></pre>
+<p>Compare <b>arms</b>, not members vs non-members. The eligible arm includes people who never joined; that is intended (intent-to-treat). Divide the lift by the join rate to estimate lift per actual member.</p>
+
+<div class="callout tip"><span class="lbl">Transfer to other targets</span>Same structure, different nouns: <b>DashPass</b> (DoorDash, delivery fee waivers vs frequency), <b>Spotify Premium tiers</b> (royalty cost per subscriber vs ad revenue lost on a converted free user), <b>Datadog commit discounts</b> (discount given on usage that would have happened anyway vs incremental committed spend). Always ask: what would have happened anyway?</div>
+
+<h3>6 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Fix</th></tr>
+<tr><td>Comparing fee revenue to all benefits given</td><td>Build with vs without; only inframarginal waivers are a real cost</td></tr>
+<tr><td>Using member vs non-member gaps as lift</td><td>Ask for a holdout or geo test; name selection bias out loud</td></tr>
+<tr><td>Pricing the cut only on new members</td><td>Always compute the certain loss on the existing base first</td></tr>
+<tr><td>Assuming new joiners look like current members</td><td>Marginal joiners are lighter users with a different lift</td></tr>
+<tr><td>Ignoring cross-product effects</td><td>Include Mobility rides, retention and share of wallet</td></tr>
+<tr><td>Stopping at "no"</td><td>Offer targeted alternatives and a measurement plan</td></tr>
+</table>
+
+<div class="quiz" data-a="2">
+  <div class="q">Members order 4.0 times a month, non-members 2.2, and a randomized holdout shows members would have ordered 3.0 times without the program. What is the incremental lift you should use?</div>
+  <button class="opt">1.8 orders</button>
+  <button class="opt">4.0 orders</button>
+  <button class="opt">1.0 order</button>
+  <button class="opt">2.2 orders</button>
+  <div class="exp">Lift = with minus the counterfactual for the same people (4.0 - 3.0). The 1.8 gap includes selection bias, since heavy users are the ones who join.</div>
+</div>
+
+<div class="quiz" data-a="0">
+  <div class="q">A membership price cut costs $1.60 per existing member per month on a base of 10M members, and each new joiner is worth $4.00 a month. How many new members are needed to break even?</div>
+  <button class="opt">4M</button>
+  <button class="opt">1.6M</button>
+  <button class="opt">2.5M</button>
+  <button class="opt">16M</button>
+  <div class="exp">Loss on base = 10M x $1.60 = $16M a month. Breakeven = $16M / $4.00 = 4M new members, i.e. 40% growth.</div>
 </div>
 `});
 </script>
