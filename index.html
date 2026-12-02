@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-01 · run 17 · Executive communication framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('exec-communication')">19 Executive Communication: Pyramid Principle, SCQA, Memos and the Business Case</a>, the first chapter in Part VIII · Operating &amp; Communication. It has a pyramid diagram and test table, an SCQA table with a Datadog-style example, a format chooser (chat update, WBR note, one-pager, narrative memo, deck), a business-case section-by-section template with payback and kill-criteria formulas, a hidden-answer rewrite of a weak DoorDash-style grocery update, a hidden-answer Spotify price-increase executive summary practice, a number-hygiene table, a career-bridge note on turning engineering design reviews into exec memos, a common-mistakes table and two quizzes. All case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (governing thought, SCQA, BLUF, action title, ghost deck, narrative memo, kill criteria, percentage points).</li>
+  <li><b>News check:</b> no new earnings or major strategy news found at Datadog, Spotify, Google, DoorDash or Uber since the last run; items found (Datadog Gartner Observability Pipelines Leader, Zoox on Uber in Las Vegas, Uber AV fleet targets) were already logged. DoorDash said at Dash Forward (Sep 30) that Dasher Returns, a $7.99 flat-fee retail return pickup, would roll out nationwide in November; the rollout was not confirmed in today's search. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://digitalcommerce360.com/2026/09/30/doordash-prepares-nationwide-returns-service-welcomes-new-retailers-to-marketplace" target="_blank">Digital Commerce 360 (Dasher Returns)</a> · <a href="https://freightwaves.com/news/doordash-launches-retail-returns-service-self-designed-drones" target="_blank">FreightWaves</a> · <a href="https://www.datadoghq.com/newsroom/press-releases/" target="_blank">Datadog newsroom</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-11-30 · run 16 · Uber One membership case</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-uber-one-membership')">18 Case: Is Uber One Worth It? Membership Economics, Incrementality and a Price Cut</a> (Part VII · Case Practice). It has a clarifying-questions table, a counterfactual P&amp;L diagram, a data-request table, two hidden-answer worked solutions (is the program profitable, and should a 20% price cut be approved, with breakeven member math), a holdout readout SQL query, a transfer note for DashPass, Spotify and Datadog, a common-mistakes table and two quizzes. All case numbers are illustrative; the context box uses Uber Q3 2026 figures (about 55M members, Delivery gross bookings $28.5B, +22%).</li>
@@ -1219,6 +1227,14 @@ var GLOSS = [
 ["Long-term holdout","A small random group kept out of a program for months so its cumulative effect can be measured cleanly."],
 ["Intent-to-treat (ITT)","Comparing groups as randomly assigned, including people who never took up the offer, to avoid selection bias."],
 ["Selection bias","Distortion when the people who choose a treatment differ from those who do not, e.g. heavy users joining a membership."],
+["Governing thought","The single top-line answer of a pyramid-structured document; everything below it supports it."],
+["SCQA","Situation, Complication, Question, Answer: a four-part opener that gives just enough context for the recommendation to land."],
+["BLUF","Bottom line up front: state the conclusion and the ask in the first line, then support it."],
+["Action title","A slide title written as a conclusion (for example: orders flat since the fee change) rather than a topic."],
+["Ghost deck","A deck reduced to its slide titles; if the titles alone tell the argument, the storyline works."],
+["Narrative memo","A prose decision document of a few pages, often read silently at the start of a meeting instead of slides."],
+["Kill criteria","Pre-agreed metric thresholds that trigger stopping or pivoting a project at a stage gate."],
+["Percentage points","The absolute difference between two percentages (8% to 10% is 2 points, a 25% relative increase)."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -3371,6 +3387,159 @@ GROUP BY g.arm;</code></pre>
   <button class="opt">2.5M</button>
   <button class="opt">16M</button>
   <div class="exp">Loss on base = 10M x $1.60 = $16M a month. Breakeven = $16M / $4.00 = 4M new members, i.e. 40% growth.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part VIII · Operating & Communication", id:"exec-communication", num:"19", title:"Executive Communication: Pyramid Principle, SCQA, Memos and the Business Case", mins:22, tag:"Framework", html:`
+<p>Most S&amp;O work is judged in the five minutes an executive spends reading what you wrote. A correct analysis that is hard to read loses to a decent analysis with a clear answer. This chapter turns the pyramid-principle preview from <a onclick="show('problem-structuring')">Chapter 02</a> into a working toolkit: how to lead with the answer, open with SCQA, pick the right format, write a business case, and keep numbers honest.</p>
+
+<div class="callout"><span class="lbl">The one rule</span>Write so a busy reader can stop after the first sentence and still know <b>what you recommend, why, and what you need from them</b>. Everything below is a technique for that rule.</div>
+
+<h3>1 · The pyramid principle</h3>
+<p>Barbara Minto's structure: the <b>governing thought</b> (your answer) sits on top. Under it are 2 to 4 <b>key lines</b> that each support it and together are MECE. Under each key line sits the <b>evidence</b>. Readers go top-down; you build bottom-up, then flip it.</p>
+
+<div class="diagwrap">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <defs><marker id="arr19" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#93a1b3"/></marker></defs>
+  <g fill="#1b232e" stroke="#f5a524" stroke-width="1.5"><rect x="210" y="10" width="340" height="50" rx="10"/></g>
+  <text x="380" y="31" fill="#e6edf3" text-anchor="middle" font-weight="bold">Governing thought (the answer + the ask)</text>
+  <text x="380" y="49" fill="#93a1b3" text-anchor="middle" font-size="11">"Launch grocery in Region B in Q2; approve $4M"</text>
+  <g fill="#1b232e" stroke="#58a6ff" stroke-width="1.5">
+    <rect x="20" y="100" width="220" height="50" rx="10"/><rect x="270" y="100" width="220" height="50" rx="10"/><rect x="520" y="100" width="220" height="50" rx="10"/>
+  </g>
+  <text x="130" y="122" fill="#e6edf3" text-anchor="middle">Key line 1: demand is there</text>
+  <text x="380" y="122" fill="#e6edf3" text-anchor="middle">Key line 2: economics work</text>
+  <text x="630" y="122" fill="#e6edf3" text-anchor="middle">Key line 3: risk is contained</text>
+  <text x="380" y="140" fill="#93a1b3" text-anchor="middle" font-size="11">MECE: together they fully justify the answer</text>
+  <g fill="#1b232e" stroke="#3fb950" stroke-width="1.5">
+    <rect x="20" y="190" width="220" height="46" rx="10"/><rect x="270" y="190" width="220" height="46" rx="10"/><rect x="520" y="190" width="220" height="46" rx="10"/>
+  </g>
+  <text x="130" y="217" fill="#e6edf3" text-anchor="middle" font-size="12">Search data, survey, pilot orders</text>
+  <text x="380" y="217" fill="#e6edf3" text-anchor="middle" font-size="12">Contribution/order, payback</text>
+  <text x="630" y="217" fill="#e6edf3" text-anchor="middle" font-size="12">Stage gates, kill criteria</text>
+  <g stroke="#93a1b3" stroke-width="1.3" marker-end="url(#arr19)">
+    <line x1="330" y1="60" x2="150" y2="98"/><line x1="380" y1="60" x2="380" y2="98"/><line x1="430" y1="60" x2="610" y2="98"/>
+    <line x1="130" y1="150" x2="130" y2="188"/><line x1="380" y1="150" x2="380" y2="188"/><line x1="630" y1="150" x2="630" y2="188"/>
+  </g>
+</svg>
+</div>
+
+<table>
+<tr><th>Pyramid test</th><th>Question to ask</th><th>Fix if it fails</th></tr>
+<tr><td>Answer first</td><td>Does sentence one state the recommendation?</td><td>Move the conclusion from the last slide to the first line</td></tr>
+<tr><td>Vertical logic</td><td>Does each key line answer "why?" or "how?" about the line above?</td><td>Delete key lines that are interesting but do not support the answer</td></tr>
+<tr><td>Horizontal logic</td><td>Are the key lines MECE and the same kind of thing?</td><td>Do not mix a reason, a risk and a next step at one level</td></tr>
+<tr><td>Rule of three</td><td>Are there 2 to 4 key lines?</td><td>Group seven bullets into three themes</td></tr>
+<tr><td>So what</td><td>Does every chart title state a conclusion?</td><td>"Orders by week" becomes "Orders flat since the fee change"</td></tr>
+</table>
+
+<h3>2 · SCQA: the opening paragraph</h3>
+<p>SCQA (Situation, Complication, Question, Answer) is the standard opener for a memo or the first slide. It gives just enough context to make the answer land. For executives who already know the context, compress it to <b>Answer then Complication</b> (often called BLUF, bottom line up front).</p>
+<table>
+<tr><th>Element</th><th>Job</th><th>Example (illustrative, Datadog-style)</th></tr>
+<tr><td><b>S</b>ituation</td><td>Uncontroversial context the reader agrees with</td><td>Net revenue retention has been stable around 120% for six quarters.</td></tr>
+<tr><td><b>C</b>omplication</td><td>What changed, and why it matters now</td><td>It fell two points this quarter, and the board review is in three weeks.</td></tr>
+<tr><td><b>Q</b>uestion</td><td>The question the complication raises (often implicit)</td><td>Is this a trend, and what should we do?</td></tr>
+<tr><td><b>A</b>nswer</td><td>Your recommendation, in one sentence</td><td>It is one customer optimizing usage, not a trend; hold guidance and launch a usage-commit offer for the top 50 accounts.</td></tr>
+</table>
+
+<h3>3 · Pick the right format</h3>
+<table>
+<tr><th>Format</th><th>Use when</th><th>Length</th><th>Shape</th></tr>
+<tr><td>Chat / email update</td><td>Status, small decision, FYI</td><td>3 to 6 lines</td><td>BLUF line, 2 to 3 bullets, explicit ask with a date</td></tr>
+<tr><td>Weekly business review (WBR) note</td><td>Recurring metric readout</td><td>Half a page per metric owner</td><td>Metric vs plan, the driver that moved, action and owner</td></tr>
+<tr><td>One-pager</td><td>A decision with one or two options</td><td>1 page</td><td>SCQA, options table, recommendation, risks, ask</td></tr>
+<tr><td>Narrative memo</td><td>Strategy, large investment, multi-team trade-offs</td><td>Up to about 6 pages + appendix</td><td>Full prose, read silently at the start of the meeting</td></tr>
+<tr><td>Slide deck</td><td>Large audience, visual data, external partners</td><td>5 to 10 core slides</td><td>Action titles that read as a story when skimmed alone</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Ghost deck test</span>Read only your slide titles in order. If they do not tell the whole argument, the deck is not done. Busy leaders often skim titles first, so the titles must carry the story.</div>
+
+<h3>4 · The business case / investment memo</h3>
+<p>A business case asks for resources. The reader wants to know what they get, what it costs, how sure you are, and how they will know early if it is failing.</p>
+<table>
+<tr><th>Section</th><th>Content</th><th>Common weak spot</th></tr>
+<tr><td>1. Recommendation and ask</td><td>What, how much, by when, who owns it</td><td>No specific number or date</td></tr>
+<tr><td>2. Why now</td><td>The complication: market shift, competitor move, metric trend</td><td>Missing; reader asks "why not next year?"</td></tr>
+<tr><td>3. Options considered</td><td>Do nothing, small bet, full bet (at least three)</td><td>Only one option, which looks like advocacy</td></tr>
+<tr><td>4. Economics</td><td>Base / bear / bull: investment, incremental contribution, payback, NPV</td><td>Only the base case; gross, not incremental, numbers</td></tr>
+<tr><td>5. Key assumptions</td><td>The 3 to 5 inputs that swing the answer, with sources</td><td>Assumptions buried in a spreadsheet</td></tr>
+<tr><td>6. Risks and mitigations</td><td>Operational, competitive, regulatory, execution</td><td>Risks listed with no mitigation or owner</td></tr>
+<tr><td>7. Milestones and kill criteria</td><td>Stage gates with metrics that trigger continue, pivot or stop</td><td>No exit plan, so the project never ends</td></tr>
+<tr><td>Appendix</td><td>Model, data definitions, sensitivity tables</td><td>Putting the appendix in the body</td></tr>
+</table>
+<pre><code>Payback (months)   = upfront investment / monthly incremental contribution
+Sensitivity check  = recompute payback with each key assumption at its bear value
+Kill criterion     = "If pilot contribution/order &lt; $0.50 by week 12, stop rollout"</code></pre>
+
+<h3>5 · Worked example: rewrite a weak update</h3>
+<p>Prompt (illustrative): you run a DoorDash-style grocery launch in one region. Your first draft of the weekly update to the GM reads:</p>
+<div class="callout warn"><span class="lbl">Draft (weak)</span>"Hi team, this week we looked at grocery in Region B. We pulled order data for the last 8 weeks and saw some interesting trends. Basket size was up 3% but orders were about flat. We also talked to ops and they mentioned some stores have had availability issues. Marketing ran the promo in week 6. We think there may be an opportunity to improve things. Happy to discuss!"</div>
+<p>Before opening the answer, rewrite it yourself: one BLUF line, three supporting bullets, one ask.</p>
+<details><summary>Show the model rewrite</summary>
+<div class="callout example"><span class="lbl">Rewrite (illustrative numbers)</span>
+<p><b>Subject: Region B grocery: flat orders are a stock-out problem, not demand. Need 2 ops FTEs by Friday.</b></p>
+<ul>
+  <li><b>Demand is healthy.</b> Sessions with grocery intent are up 12% over 8 weeks and basket size is up 3%.</li>
+  <li><b>Conversion is the leak.</b> Checkout conversion fell from 61% to 54%, and 70% of the drop is in carts with at least one out-of-stock item at 9 of 40 stores.</li>
+  <li><b>Fixing it is cheap and fast.</b> Restoring conversion to 61% at current sessions adds about 4,000 orders a week, roughly $6K weekly contribution at $1.50 per order, against about $3K weekly for 2 inventory-sync FTEs.</li>
+</ul>
+<p><b>Ask:</b> approve 2 ops FTEs for the 9 stores by Friday. We will report conversion by store in next week's WBR; if it is not above 58% by week 4, we revisit.</p>
+<p><b>What changed:</b> answer and ask in the subject line, three MECE key lines (demand, conversion, economics), every claim has a number, a date and a check-back metric. The promo detail is dropped because it does not support the answer.</p>
+</div>
+</details>
+
+<h3>6 · Practice: the 5-sentence executive summary</h3>
+<p>Prompt: you analyzed whether Spotify should raise the Premium Individual price by 10% in one mature market. Your illustrative findings: 6M subscribers at the equivalent of $11 a month; a past price increase in a similar market showed churn rising about 1.5 points for three months then returning to baseline; family and duo plans would rise in step; a local competitor is priced 15% below. Write an executive summary in five sentences or fewer.</p>
+<details><summary>Show a model answer</summary>
+<div class="callout example"><span class="lbl">Model summary (illustrative)</span>
+<p>"Raise Premium Individual by 10% in Market X in Q1; it adds about $40M to $79M of annual revenue net of churn, depending on win-back. Revenue gain: 6M subscribers x $1.10 x 12 = about $79M before churn. A similar past increase raised monthly churn by about 1.5 points for three months, which costs about 270K subscribers and roughly $39M a year if none return; if the past test showed most returning within a year, the net gain lands near the top of the range. The main risk is the local competitor priced 15% below us; we mitigate by keeping the ad-supported free tier as the fallback and monitoring switching to the competitor weekly. Kill criterion: if excess churn is still above 1 point at month 4, we roll back the price for new subscribers."</p>
+<p>Note how each sentence does one job: answer, upside math, downside math, risk, exit. Churn math: 6M x 1.5 points x 3 months = 270K extra cancellations; 270K x $12.10 x 12 = about $39M of lost annual revenue at the new price if none return. State the range honestly when an assumption (here, win-back) swings the answer. Figures are illustrative; in a real memo cite the past-test source.</p>
+</div>
+</details>
+
+<h3>7 · Number hygiene for executives</h3>
+<table>
+<tr><th>Rule</th><th>Bad</th><th>Good</th></tr>
+<tr><td>Round to what matters</td><td>$4,217,893.12</td><td>about $4.2M</td></tr>
+<tr><td>Always give a comparison</td><td>Orders were 993M</td><td>Orders were 993M, up 28% year over year</td></tr>
+<tr><td>Points vs percent</td><td>Margin rose 2%</td><td>Margin rose 2 points (from 10% to 12%)</td></tr>
+<tr><td>Name the unit and period</td><td>Revenue up 5</td><td>Weekly revenue up $5K vs 4-week average</td></tr>
+<tr><td>Label estimates</td><td>TAM is $40B</td><td>TAM about $40B (bottom-up estimate, see appendix)</td></tr>
+<tr><td>Incremental, not gross</td><td>Promo drove 50K orders</td><td>Promo drove 12K incremental orders vs holdout</td></tr>
+</table>
+
+<h3>8 · Career bridge: from design review to exec memo</h3>
+<p>As an engineer you already write design reviews, failure analyses and test reports. The skill transfers, but the order flips. Engineering documents usually run background, method, results, conclusion. Executive documents run conclusion, reasons, evidence, method (in an appendix). In interviews, practice ending every case with a 30-second pyramid summary: answer, three reasons, next step. Turn one past project (for example a telematics feature trade-off or a fab data-pipeline decision) into a one-page SCQA memo and keep it as a writing sample.</p>
+
+<h3>9 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Fix</th></tr>
+<tr><td>Chronological storytelling ("first we pulled data...")</td><td>Lead with the answer; method goes last or in the appendix</td></tr>
+<tr><td>No explicit ask</td><td>End with who decides what by when</td></tr>
+<tr><td>Topic slide titles ("Market overview")</td><td>Action titles that state the conclusion</td></tr>
+<tr><td>Hedging every sentence</td><td>State the answer with a confidence level and the one thing that would change it</td></tr>
+<tr><td>One option only</td><td>Show do-nothing and at least one alternative</td></tr>
+<tr><td>Data dump in the body</td><td>Three key numbers in the body, the rest in the appendix</td></tr>
+</table>
+
+<div class="quiz" data-a="1">
+  <div class="q">Which opening sentence best follows the pyramid principle for a memo to the COO?</div>
+  <button class="opt">"Over the past six weeks the team analyzed order data across all regions."</button>
+  <button class="opt">"We recommend pausing the Region C expansion until courier supply recovers; it saves about $2M this quarter."</button>
+  <button class="opt">"There are several interesting trends in Region C worth discussing."</button>
+  <button class="opt">"Background: Region C launched in 2024 with three goals."</button>
+  <div class="exp">The pyramid starts with the governing thought: the recommendation plus its value. The others are chronology, teasers or background.</div>
+</div>
+
+<div class="quiz" data-a="3">
+  <div class="q">Contribution margin moved from 8% to 10%. Which statement is correct and executive-ready?</div>
+  <button class="opt">"Margin rose 2%."</button>
+  <button class="opt">"Margin rose 25 points."</button>
+  <button class="opt">"Margin improved significantly."</button>
+  <button class="opt">"Margin rose 2 points to 10%, mainly from lower courier pay per order."</button>
+  <div class="exp">A change between two percentages is stated in points (2 points), which is a 25% relative increase. Good updates also name the driver.</div>
 </div>
 `});
 </script>
