@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-02 · run 18 · Career bridge</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('career-bridge-engineer-to-so')">20 Career Bridge: From Systems Engineer to S&amp;O Operator</a>, the first chapter in Part IX · Career Bridge. It has a skills-translation table (engineering habit to S&amp;O competency), a resume bullet formula with a weak-to-strong table, a hidden-answer rewrite of three bullets, an 8-story STAR story bank mapped to question types, a gap-closing table linked to earlier chapters, company-specific angles for all five targets, a hidden-answer "Why S&amp;O, why Uber" practice, a 6-week transition plan, a common-mistakes table and two quizzes. Example numbers are illustrative placeholders.</li>
+  <li><b>Glossary:</b> added 7 terms (STAR, story bank, skills translation, influence without authority, pull story, go / no-go review, Strategic Finance).</li>
+  <li><b>News check:</b> Uber and Nuro began driverless testing of Lucid Gravity robotaxis in the San Francisco Bay Area (Palo Alto, Mountain View, Los Altos, Sunnyvale) on Nov 24; the commercial Bay Area launch moves from 2026 to 2027. Datadog published its State of Cloud Security 2026 report (Nov 10), which found serious cloud workload vulnerabilities rose 4x in nine months. No new earnings or pricing changes at Datadog, Spotify, Google, DoorDash or Uber since the last run; deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.axios.com/2026/11/24/robotaxi-nuro-uber-lucid-testing-san-francisco" target="_blank">Axios (Uber / Nuro testing)</a> · <a href="https://thenextweb.com/news/uber-nuro-lucid-gravity-robotaxi" target="_blank">The Next Web</a> · <a href="https://www.datadoghq.com/newsroom/press-releases/" target="_blank">Datadog newsroom</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-01 · run 17 · Executive communication framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('exec-communication')">19 Executive Communication: Pyramid Principle, SCQA, Memos and the Business Case</a>, the first chapter in Part VIII · Operating &amp; Communication. It has a pyramid diagram and test table, an SCQA table with a Datadog-style example, a format chooser (chat update, WBR note, one-pager, narrative memo, deck), a business-case section-by-section template with payback and kill-criteria formulas, a hidden-answer rewrite of a weak DoorDash-style grocery update, a hidden-answer Spotify price-increase executive summary practice, a number-hygiene table, a career-bridge note on turning engineering design reviews into exec memos, a common-mistakes table and two quizzes. All case numbers are illustrative.</li>
@@ -1235,6 +1243,13 @@ var GLOSS = [
 ["Narrative memo","A prose decision document of a few pages, often read silently at the start of a meeting instead of slides."],
 ["Kill criteria","Pre-agreed metric thresholds that trigger stopping or pivoting a project at a stage gate."],
 ["Percentage points","The absolute difference between two percentages (8% to 10% is 2 points, a 25% relative increase)."],
+["STAR","Situation, Task, Action, Result: the standard structure for behavioral interview stories."],
+["Story bank","A prepared set of about 8 behavioral stories, each mapped to several likely interview questions."],
+["Skills translation","Restating an engineering task as the business competency it proves, e.g. root-cause analysis as metric diagnosis."],
+["Influence without authority","Getting teams that do not report to you to change plans; a core S&O skill tested in behavioral rounds."],
+["Pull story","A career-change reason framed around what attracts you to the new role rather than what you dislike about the old one."],
+["Go / no-go review","A decision meeting that checks readiness against pre-agreed criteria before a launch proceeds."],
+["Strategic Finance","Finance team that partners with leaders on planning, forecasting and investment decisions; often adjacent to BizOps."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -3540,6 +3555,146 @@ Kill criterion     = "If pilot contribution/order &lt; $0.50 by week 12, stop ro
   <button class="opt">"Margin improved significantly."</button>
   <button class="opt">"Margin rose 2 points to 10%, mainly from lower courier pay per order."</button>
   <div class="exp">A change between two percentages is stated in points (2 points), which is a 25% relative increase. Good updates also name the driver.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part IX · Career Bridge", id:"career-bridge-engineer-to-so", num:"20", title:"Career Bridge: From Systems Engineer to S&O Operator (Positioning, Resume, Story Bank)", mins:24, tag:"Career", html:`
+<p>Hiring managers for Strategy &amp; Operations, BizOps and Strategic Finance roles at Datadog, Spotify, Google, DoorDash and Uber see two common profiles: ex-consultants and ex-bankers. An engineer with real data work is a third profile, and a scarcer one. The job of this chapter is to make that profile read as an <b>advantage</b> rather than a gap. It covers how to position the background, how to rewrite resume bullets, which stories to prepare, and how to close the gaps an interviewer will probe.</p>
+
+<div class="callout"><span class="lbl">The one-line pitch</span>"I spent my career diagnosing why complex systems underperform and fixing them with data. I want to apply that to business systems." Every bullet and story below should support that sentence.</div>
+
+<h3>1 · Translate the skills, not the job title</h3>
+<p>Interviewers do not need to understand body electrical or telematics. They need to see the S&amp;O skill underneath. Map each engineering habit to the S&amp;O competency it proves.</p>
+<table>
+<tr><th>What you did as an engineer</th><th>S&amp;O competency it proves</th><th>How to say it</th></tr>
+<tr><td>Root-cause analysis on faults across interacting ECUs and subsystems</td><td>Metric diagnosis with issue trees (<a onclick="show('problem-structuring')">Ch 02</a>)</td><td>"Broke a fuzzy failure into MECE branches and ruled them out with data"</td></tr>
+<tr><td>Requirements and trade-offs across suppliers, cost, weight, timing</td><td>Business-case trade-offs, prioritization</td><td>"Chose between options under cost and schedule constraints, and defended the call"</td></tr>
+<tr><td>Telematics data pipelines and fleet signals</td><td>Driver trees, KPI design (<a onclick="show('driver-trees-north-star')">Ch 06</a>)</td><td>"Defined the metrics that told leadership whether a feature worked in the field"</td></tr>
+<tr><td>Data intelligence work in a semiconductor fab (yield, equipment, process data)</td><td>Operations analytics, capacity, SQL at scale</td><td>"Built analysis that moved a throughput or yield number in a capital-heavy operation"</td></tr>
+<tr><td>Cross-functional design reviews with suppliers and other teams</td><td>Stakeholder management without authority</td><td>"Got teams that did not report to me to agree on a fix and a date"</td></tr>
+<tr><td>Change management, launch readiness, validation gates</td><td>Launch playbooks, stage gates, kill criteria</td><td>"Ran go / no-go reviews against pre-agreed criteria"</td></tr>
+</table>
+
+<div class="callout tip"><span class="lbl">Why it matters for your targets</span>Uber and DoorDash S&amp;O teams run physical-world operations (drivers, Dashers, couriers, autonomous fleets), so vehicle and telematics experience is directly relevant to Uber's AV partnerships and DoorDash's robotics and drone work. Datadog sells to engineers, so an operator who has been the end user of observability tools has instant credibility. Google Cloud's automotive vertical (see <a onclick="show('case-google-cloud-auto-sizing')">Ch 15</a>) is a natural fit too.</div>
+
+<h3>2 · The resume bullet formula</h3>
+<p>S&amp;O resumes are read in about 30 seconds. Each bullet should show a <b>business outcome</b>, the <b>analytical method</b>, and the <b>scope</b>. Engineering bullets usually lead with the technology; flip that.</p>
+<pre><code>[Outcome verb] [business metric] by [number] by [method / analysis],
+[scope: teams, dollars, units, users]
+
+Weak:   "Developed Python scripts to parse CAN bus logs"
+Strong: "Cut fault triage time 40% by building a log-analysis tool that
+         ranked root causes; adopted by 3 validation teams"   (illustrative)</code></pre>
+<table>
+<tr><th>Engineering habit in bullets</th><th>S&amp;O-ready version</th></tr>
+<tr><td>Lists tools (Python, SQL, CANoe, Tableau)</td><td>Tools go in a Skills line; bullets name the decision the tool enabled</td></tr>
+<tr><td>"Responsible for..."</td><td>Start with a result verb: cut, grew, saved, launched, decided, aligned</td></tr>
+<tr><td>Technical units only (ms, defects)</td><td>Add the business unit: dollars, hours, warranty cost, launch date, units shipped</td></tr>
+<tr><td>Describes the system</td><td>Describes the problem, your choice, and what changed</td></tr>
+<tr><td>No audience</td><td>Name who acted on it: "presented to plant director", "adopted by 3 teams"</td></tr>
+</table>
+
+<div class="callout example"><span class="lbl">Worked example · rewrite three bullets</span>
+<p>Try to rewrite each bullet before opening the answer. The numbers are illustrative placeholders; use your real ones, and if you do not have a number, estimate it honestly ("about", "roughly") and be ready to explain how you got it.</p>
+<ol>
+<li>"Worked on yield analytics dashboards for fab engineering teams."</li>
+<li>"Supported validation of body control module features for new vehicle programs."</li>
+<li>"Wrote SQL queries and automated reports for telematics data."</li>
+</ol>
+<details><summary>Show model rewrites</summary>
+<ol>
+<li>"Identified a tool-level driver of a yield loss by segmenting wafer data by equipment and recipe; the fix recovered about X% yield on a line producing Y wafers a week (about $Z a quarter). Dashboard became the weekly review view for N engineers."</li>
+<li>"Led go / no-go readiness for N body electrical features on a new vehicle program; built a defect burn-down that pulled closure forward by W weeks and kept the launch date."</li>
+<li>"Built the metric layer for connected-vehicle data (SQL, automated weekly report) that showed feature usage by trim and region; findings informed a decision to [keep / drop / change] a feature for the next model year."</li>
+</ol>
+<p><b>What changed:</b> each one now has a business result, a method an S&amp;O interviewer recognizes (segmentation, burn-down, metric design), a scope, and an audience that acted on it.</p>
+</details>
+</div>
+
+<h3>3 · The story bank: 8 stories cover most behavioral questions</h3>
+<p>Behavioral rounds at all five companies recycle the same themes. Prepare 8 stories in STAR format (Situation, Task, Action, Result), each about 2 minutes, then map each to several questions. Google evaluates "Googleyness and leadership"; Uber and DoorDash interviews often probe ownership and bias for action; Datadog and Spotify stress collaboration and customer focus.</p>
+<table>
+<tr><th>#</th><th>Story theme</th><th>Prompt to mine your past</th><th>Questions it answers</th></tr>
+<tr><td>1</td><td>Diagnosed an ambiguous problem</td><td>A fault or yield issue nobody could explain</td><td>Hardest problem, ambiguity, analytical depth</td></tr>
+<tr><td>2</td><td>Influence without authority</td><td>A supplier or other team that had to change their plan</td><td>Stakeholders, persuasion, conflict</td></tr>
+<tr><td>3</td><td>Made a call with incomplete data</td><td>A launch or fix decision under time pressure</td><td>Judgment, bias for action, risk</td></tr>
+<tr><td>4</td><td>Was wrong and recovered</td><td>An analysis or design that failed in testing</td><td>Failure, learning, humility</td></tr>
+<tr><td>5</td><td>Simplified for executives</td><td>Explaining a technical issue to a director or plant manager</td><td>Communication (<a onclick="show('exec-communication')">Ch 19</a>)</td></tr>
+<tr><td>6</td><td>Pushed back on a leader</td><td>A schedule or spec you disagreed with</td><td>Disagree and commit, courage</td></tr>
+<tr><td>7</td><td>Built something others adopted</td><td>A tool, dashboard or process used beyond your team</td><td>Ownership, scale, impact</td></tr>
+<tr><td>8</td><td>Why S&amp;O, why now</td><td>The moment you realized the business question interested you more than the technical one</td><td>Motivation, career change, "why this company"</td></tr>
+</table>
+
+<div class="callout warn"><span class="lbl">The STAR trap for engineers</span>Engineers over-invest in Situation (the system architecture) and under-invest in Result. Aim for about 15% Situation and Task, 55% Action, 30% Result and reflection. If the interviewer has to ask "so what happened?", the story is too technical.</div>
+
+<h3>4 · Close the gaps before they are probed</h3>
+<table>
+<tr><th>Likely concern</th><th>What closes it</th><th>Proof you can show</th></tr>
+<tr><td>"Has not owned a P&amp;L or business metric"</td><td>Fluency in unit economics and SaaS / marketplace metrics</td><td>Talk through <a onclick="show('unit-economics')">Ch 03</a>, <a onclick="show('saas-metrics')">Ch 09</a>, <a onclick="show('marketplace-dynamics')">Ch 13</a> math without notes</td></tr>
+<tr><td>"Cannot structure a case"</td><td>Case reps under time pressure</td><td>Practice cases <a onclick="show('case-datadog-nrr')">05</a>, <a onclick="show('case-uber-driver-supply')">08</a>, <a onclick="show('case-doordash-instacart')">11</a>, <a onclick="show('case-uber-one-membership')">18</a> with the timer</td></tr>
+<tr><td>"Too deep in the weeds"</td><td>Answer-first communication</td><td>Every answer opens with the recommendation in one sentence</td></tr>
+<tr><td>"Why leave engineering?"</td><td>A pull story, not a push story</td><td>"I kept being the person who asked why the program mattered to the business" beats "I am tired of debugging"</td></tr>
+<tr><td>"Excel / modeling depth"</td><td>A small, clean model you built yourself</td><td>A one-tab driver model of a target company (for example DoorDash orders x AOV x take rate)</td></tr>
+</table>
+
+<h3>5 · Company-specific angles</h3>
+<table>
+<tr><th>Company</th><th>Your strongest angle</th><th>Deep-dive</th></tr>
+<tr><td>Uber</td><td>Vehicle systems + telematics map onto AV partnerships and fleet operations</td><td><a onclick="show('uber-deep-dive')">Ch 12</a></td></tr>
+<tr><td>DoorDash</td><td>Operations analytics in a high-volume physical system (fab throughput resembles delivery throughput)</td><td><a onclick="show('doordash-deep-dive')">Ch 04</a></td></tr>
+<tr><td>Datadog</td><td>You were the customer: engineers buying observability, usage-based cost pressure</td><td><a onclick="show('datadog-deep-dive')">Ch 14</a></td></tr>
+<tr><td>Google</td><td>Structured, data-heavy problem solving; Cloud automotive and manufacturing verticals</td><td><a onclick="show('google-deep-dive')">Ch 10</a></td></tr>
+<tr><td>Spotify</td><td>Data intelligence + experimentation mindset for pricing and product bets</td><td><a onclick="show('spotify-deep-dive')">Ch 07</a></td></tr>
+</table>
+
+<div class="callout example"><span class="lbl">Practice · answer "Why S&amp;O, and why Uber?" in 60 seconds</span>
+<p>Write your answer first, answer-first, three parts: why S&amp;O, why you are ready, why this company.</p>
+<details><summary>Show a model structure</summary>
+<p><b>Answer:</b> "I want to own business decisions, not only technical ones, and Uber's autonomous and fleet operations are where my background is most useful."</p>
+<p><b>Why S&amp;O:</b> "At Hyundai, the part of my work I enjoyed most was deciding which fault to fix first given cost and launch risk; that is a prioritization problem, not an engineering one."</p>
+<p><b>Why ready:</b> "Three years building data analysis in a semiconductor fab taught me SQL at scale and how to turn data into a weekly operating decision. I have also practiced marketplace and membership cases."</p>
+<p><b>Why Uber:</b> "Uber is integrating many AV partners into one marketplace. That needs people who understand both vehicle systems and utilization economics."</p>
+</details>
+</div>
+
+<h3>6 · A 6-week transition plan</h3>
+<table>
+<tr><th>Week</th><th>Focus</th><th>Output</th></tr>
+<tr><td>1</td><td>Positioning</td><td>One-line pitch, skills translation table filled with your own examples</td></tr>
+<tr><td>2</td><td>Resume</td><td>Every bullet rewritten with outcome, method, scope; one page</td></tr>
+<tr><td>3</td><td>Story bank</td><td>8 STAR stories written, timed at 2 minutes each</td></tr>
+<tr><td>4</td><td>Cases</td><td>4 timed cases from this handbook, scored against the model answers</td></tr>
+<tr><td>5</td><td>Company prep</td><td>A one-page driver model for each of the 5 targets</td></tr>
+<tr><td>6</td><td>Network + mocks</td><td>Informational chats with S&amp;O people at each target; 2 mock interviews</td></tr>
+</table>
+
+<h3>Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Fix</th></tr>
+<tr><td>Apologizing for the engineering background</td><td>Lead with it as the differentiator; consultants cannot read a CAN trace or a fab yield chart</td></tr>
+<tr><td>Jargon (ECU, BCM, CAN, SPC) in bullets</td><td>Translate to the business effect; keep jargon for when asked</td></tr>
+<tr><td>Numbers you cannot defend</td><td>Use estimates you can explain step by step; interviewers will ask</td></tr>
+<tr><td>Same "why this company" for all five</td><td>Tie each answer to that company's current strategic bet from its deep-dive</td></tr>
+</table>
+
+<div class="quiz" data-a="2">
+  <div class="q">Which resume bullet is strongest for an S&amp;O application?</div>
+  <button class="opt">Proficient in Python, SQL, Tableau and CANoe</button>
+  <button class="opt">Responsible for telematics data reporting for vehicle programs</button>
+  <button class="opt">Cut fault triage time 40% by building a root-cause ranking tool adopted by 3 teams</button>
+  <button class="opt">Worked closely with suppliers on body electrical modules</button>
+  <div class="exp">It has an outcome (40% faster triage), a method (root-cause ranking tool), and scope plus adoption (3 teams). Tools belong in a Skills line.</div>
+</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">In a 2-minute STAR story, where should most of the time go?</div>
+  <button class="opt">Situation: explain the system architecture so the interviewer understands</button>
+  <button class="opt">Action and Result: what you did, why, and what changed</button>
+  <button class="opt">Task: describe the team org chart</button>
+  <button class="opt">Split evenly across all four parts</button>
+  <div class="exp">Aim for roughly 15% Situation and Task, 55% Action, 30% Result and reflection. Engineers tend to overspend on Situation.</div>
 </div>
 `});
 </script>
