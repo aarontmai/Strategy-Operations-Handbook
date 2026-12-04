@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-03 · run 19 · Forecasting framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('forecasting-scenario-modeling')">21 Forecasting and Scenario Modeling: Layer Cakes, Sensitivities and Forecast Accuracy</a> in Part II · Analytics &amp; Metrics. It has a method chooser table (run-rate, seasonal, driver-based, cohort layer cake, top-down, bottom-up capacity), a layer-cake diagram with a worked delivery-orders example, a scenarios versus sensitivities table with a worked Datadog-style NRR scenario and tornado read-out, MAPE and bias formulas with a worked example, SQL for seasonality and year-over-year growth, a table of what forecasts S&amp;O teams own at each target company, a hidden-answer Spotify-style price-increase scenario practice, common mistakes and two quizzes. All case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (layer-cake forecast, run-rate, seasonality index, sensitivity analysis, scenario analysis, tornado chart, MAPE, forecast bias).</li>
+  <li><b>News check:</b> no new earnings, pricing changes or major strategy moves found at Datadog, Spotify, Google, DoorDash or Uber since the last run. Datadog is presenting at the UBS Global Technology and AI Conference (Dec 1) and the Barclays Global Technology Conference (Dec 9). Backfill: Uber agreed on Feb 23, 2026 to acquire SpotHero (parking reservations at 13,000+ facilities in 400+ US and Canadian cities, with future Uber One parking perks; terms undisclosed). This was not logged earlier; completion was not confirmed in today's search. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.nasdaq.com/press-release/uber-acquire-parking-app-spothero-2026-02-23" target="_blank">Uber press release (SpotHero)</a> · <a href="https://www.bloomberg.com/news/articles/2026-02-24/uber-buys-parking-app-spothero-to-grow-its-customer-base" target="_blank">Bloomberg</a> · <a href="https://finviz.com/news/421203/datadog-to-present-at-upcoming-investor-conferences" target="_blank">Datadog investor conferences</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-02 · run 18 · Career bridge</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('career-bridge-engineer-to-so')">20 Career Bridge: From Systems Engineer to S&amp;O Operator</a>, the first chapter in Part IX · Career Bridge. It has a skills-translation table (engineering habit to S&amp;O competency), a resume bullet formula with a weak-to-strong table, a hidden-answer rewrite of three bullets, an 8-story STAR story bank mapped to question types, a gap-closing table linked to earlier chapters, company-specific angles for all five targets, a hidden-answer "Why S&amp;O, why Uber" practice, a 6-week transition plan, a common-mistakes table and two quizzes. Example numbers are illustrative placeholders.</li>
@@ -1250,6 +1258,14 @@ var GLOSS = [
 ["Pull story","A career-change reason framed around what attracts you to the new role rather than what you dislike about the old one."],
 ["Go / no-go review","A decision meeting that checks readiness against pre-agreed criteria before a launch proceeds."],
 ["Strategic Finance","Finance team that partners with leaders on planning, forecasting and investment decisions; often adjacent to BizOps."],
+["Layer-cake forecast","Forecast that sums each customer cohort separately: the existing base decays on a retention curve and each new cohort adds a layer."],
+["Run-rate","The latest period result extended forward, e.g. this month x 12; a quick baseline, blind to seasonality and mix."],
+["Seasonality index","Ratio of a period (day, week, month) to the average period; used to scale a trend into a seasonal forecast."],
+["Sensitivity analysis","Moving one input at a time while holding others constant to see which assumption moves the output most."],
+["Scenario analysis","Moving several inputs together in a consistent story (bear, base, bull), often with probability weights."],
+["Tornado chart","Bar chart of sensitivities sorted largest to smallest, so the most important assumption sits on top."],
+["MAPE","Mean absolute percentage error: the average of the absolute forecast error divided by the actual; measures forecast size of miss."],
+["Forecast bias","Sum of forecast minus actual over sum of actual; positive means consistent over-forecasting, negative means under-forecasting."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -3695,6 +3711,167 @@ Strong: "Cut fault triage time 40% by building a log-analysis tool that
   <button class="opt">Task: describe the team org chart</button>
   <button class="opt">Split evenly across all four parts</button>
   <div class="exp">Aim for roughly 15% Situation and Task, 55% Action, 30% Result and reflection. Engineers tend to overspend on Situation.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part II · Analytics & Metrics", id:"forecasting-scenario-modeling", num:"21", title:"Forecasting and Scenario Modeling: Layer Cakes, Sensitivities and Forecast Accuracy", mins:22, tag:"Framework", html:`
+<p>Almost every S&amp;O team owns a number about the future: next quarter's orders in a region, next year's revenue for a product line, the Dasher or driver hours needed for the holiday peak, or the subscriber count after a price change. Planning cycles, headcount, capex and targets all hang on these forecasts. This chapter covers how operators build forecasts that leaders trust: pick the right method, build it from drivers, show scenarios instead of a single point, find which input matters most, and measure how wrong you were.</p>
+
+<div class="callout"><span class="lbl">The operator stance</span>A forecast is not a prediction contest. It is a <b>decision tool</b>: it should make clear which assumptions drive the answer, so leaders can argue about the assumptions instead of the output.</div>
+
+<h3>1 · Choose the method</h3>
+<table>
+<tr><th>Method</th><th>How it works</th><th>Best for</th><th>Weakness</th></tr>
+<tr><td><b>Run-rate / trend</b></td><td>Take the latest period and extend it, or apply a recent growth rate</td><td>Quick sanity checks; stable, mature businesses</td><td>Blind to seasonality, launches and mix shifts</td></tr>
+<tr><td><b>Seasonal time series</b></td><td>Trend multiplied by a seasonality index (day of week, holidays, weather)</td><td>Short-term ops planning: staffing, supply, capacity</td><td>Breaks when the business changes structurally</td></tr>
+<tr><td><b>Driver-based</b></td><td>Forecast each input of a driver tree (<a onclick="show('driver-trees-north-star')">Ch 06</a>) and multiply through</td><td>Annual plans, business cases, target setting</td><td>Only as good as the driver assumptions</td></tr>
+<tr><td><b>Cohort layer cake</b></td><td>Forecast existing cohorts with retention curves, then add a layer per new cohort</td><td>Subscription, marketplace and usage-based revenue</td><td>Needs clean cohort data and stable retention curves</td></tr>
+<tr><td><b>Top-down</b></td><td>Market size x share (<a onclick="show('case-google-cloud-auto-sizing')">Ch 15</a>)</td><td>New markets and long-range strategy</td><td>Share assumptions are easy to inflate</td></tr>
+<tr><td><b>Bottom-up capacity</b></td><td>Reps x quota x attainment, or couriers x hours x deliveries per hour</td><td>Sales plans, supply-constrained operations</td><td>Ignores demand limits</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Rule of thumb</span>Build two methods and reconcile them. A bottom-up plan that is far above the top-down market view (or the other way round) is the most useful finding in the whole exercise.</div>
+
+<h3>2 · The cohort layer cake</h3>
+<p>For businesses where customers keep buying, total volume is the sum of every cohort's activity. Each month's new customers add a new layer that starts thick and thins out as they churn or settle into a steady habit.</p>
+<div class="diagwrap">
+<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <line x1="60" y1="190" x2="620" y2="190" stroke="#93a1b3"/><line x1="60" y1="20" x2="60" y2="190" stroke="#93a1b3"/>
+  <rect x="80" y="110" width="120" height="80" fill="#2b3a4d" stroke="#93a1b3"/>
+  <rect x="220" y="112" width="120" height="78" fill="#2b3a4d" stroke="#93a1b3"/>
+  <rect x="360" y="114" width="120" height="76" fill="#2b3a4d" stroke="#93a1b3"/>
+  <rect x="80" y="80" width="120" height="30" fill="#f5a524" opacity="0.85"/>
+  <rect x="220" y="90" width="120" height="22" fill="#f5a524" opacity="0.6"/>
+  <rect x="360" y="94" width="120" height="20" fill="#f5a524" opacity="0.45"/>
+  <rect x="220" y="60" width="120" height="30" fill="#3fb6a8" opacity="0.85"/>
+  <rect x="360" y="72" width="120" height="22" fill="#3fb6a8" opacity="0.6"/>
+  <rect x="360" y="42" width="120" height="30" fill="#8f7cf0" opacity="0.85"/>
+  <g fill="#e8eef5" text-anchor="middle">
+    <text x="140" y="208">Month 1</text><text x="280" y="208">Month 2</text><text x="420" y="208">Month 3</text>
+    <text x="140" y="155">existing base</text><text x="280" y="155">existing base</text><text x="420" y="155">existing base</text>
+  </g>
+  <g fill="#e8eef5" font-size="11">
+    <text x="495" y="60">cohort C (new in M3)</text>
+    <text x="495" y="88">cohort B (new in M2)</text>
+    <text x="495" y="108">cohort A (new in M1)</text>
+    <text x="495" y="150">decays slowly</text>
+  </g>
+</svg>
+</div>
+<p>The layer cake explains things a trend line cannot: why growth slows when acquisition stays flat (old layers thin while new layers stay the same size), and why a one-time acquisition push lifts volume for many months after it ends.</p>
+
+<div class="callout example"><span class="lbl">Worked example · delivery orders in one region (illustrative numbers)</span>
+<p><b>Inputs:</b> existing customers place 1,000,000 orders this month, and that base shrinks 1.5% per month. Each month adds 40,000 new customers, who place 3.0 orders in their first month, 2.2 in their second and 2.0 in their third.</p>
+<table>
+<tr><th>Layer</th><th>Month 1</th><th>Month 2</th><th>Month 3</th></tr>
+<tr><td>Existing base (x 0.985 each month)</td><td>985,000</td><td>970,225</td><td>955,672</td></tr>
+<tr><td>Cohort A (joins M1)</td><td>120,000</td><td>88,000</td><td>80,000</td></tr>
+<tr><td>Cohort B (joins M2)</td><td>-</td><td>120,000</td><td>88,000</td></tr>
+<tr><td>Cohort C (joins M3)</td><td>-</td><td>-</td><td>120,000</td></tr>
+<tr><td><b>Total orders</b></td><td><b>1,105,000</b></td><td><b>1,178,225</b></td><td><b>1,243,672</b></td></tr>
+</table>
+<p><b>Read-out:</b> month-on-month growth slows from 6.6% (M1 to M2) to 5.6% (M2 to M3), even though acquisition is flat, because each new layer thins after month 1. A leader asking "why is growth slowing if marketing spend is the same?" gets the answer straight from the layers: hold the M3 growth rate by raising second-month order frequency (for example with a membership trial), not only by buying more new customers.</p>
+</div>
+
+<h3>3 · Scenarios versus sensitivities</h3>
+<table>
+<tr><th></th><th>Sensitivity analysis</th><th>Scenario analysis</th></tr>
+<tr><td>What moves</td><td>One input at a time, others held constant</td><td>Several inputs together, in a consistent story</td></tr>
+<tr><td>Question answered</td><td>Which assumption matters most?</td><td>What does the world look like if things go well or badly?</td></tr>
+<tr><td>Typical output</td><td>Tornado chart, data table</td><td>Bear / base / bull table with a probability-weighted view</td></tr>
+<tr><td>Common mistake</td><td>Using the same +/-10% for every input, even inputs that never move 10%</td><td>Bull case that is just base x 1.2 with no story behind it</td></tr>
+</table>
+
+<div class="callout example"><span class="lbl">Worked example · usage-based SaaS revenue scenarios (illustrative, Datadog-style)</span>
+<p>Next-year revenue = existing customer run-rate x NRR + revenue from new customers (see <a onclick="show('saas-metrics')">Ch 09</a> for NRR). Existing run-rate is $400M.</p>
+<table>
+<tr><th>Scenario</th><th>Story</th><th>NRR</th><th>New-customer revenue</th><th>Revenue</th><th>Growth</th></tr>
+<tr><td>Bear</td><td>Customers optimize cloud spend; one large AI-native customer cuts usage</td><td>108%</td><td>$30M</td><td>$462M</td><td>15.5%</td></tr>
+<tr><td>Base</td><td>Usage grows in line with recent trend</td><td>115%</td><td>$40M</td><td>$500M</td><td>25.0%</td></tr>
+<tr><td>Bull</td><td>AI workloads and security attach accelerate</td><td>120%</td><td>$50M</td><td>$530M</td><td>32.5%</td></tr>
+</table>
+<p><b>Probability-weighted</b> (25% / 50% / 25%): 0.25 x 462 + 0.50 x 500 + 0.25 x 530 = <b>$498M</b>.</p>
+<p><b>Sensitivity:</b> each 1 point of NRR moves revenue by $4M (1 point of growth). Each $10M of new-customer revenue moves growth by 2.5 points, but new-customer revenue moves far less from year to year than NRR, which swings 12 points between bear and bull. NRR is the top bar of the tornado, so it is where the planning debate (and the S&amp;O team's diagnostic work) should go.</p>
+</div>
+
+<h3>4 · Measure forecast accuracy</h3>
+<pre><code>MAPE (mean absolute percentage error) = average of |Actual - Forecast| / Actual
+Bias = sum(Forecast - Actual) / sum(Actual)     (positive = over-forecasting)
+
+Example: forecasts 100, 110, 120  vs actuals 95, 115, 110
+  abs % errors: 5/95 = 5.3%,  5/115 = 4.3%,  10/110 = 9.1%
+  MAPE = (5.3 + 4.3 + 9.1) / 3 = 6.2%
+  Bias = (5 - 5 + 10) / 320 = +3.1%   (slight over-forecast)</code></pre>
+<p>MAPE tells you how far off you are; bias tells you which way. A team with low MAPE but steady positive bias is sandbagging in reverse (optimistic plans). A team with steady negative bias may be sandbagging to beat targets. Track both every WBR or monthly review and write down why each big miss happened. That miss log is what makes next cycle's forecast better.</p>
+
+<h3>5 · SQL for operators: seasonality and year-over-year</h3>
+<pre><code>-- Day-of-week seasonality index (1.00 = average day)
+SELECT EXTRACT(DOW FROM order_date) AS dow,
+       AVG(orders) / (SELECT AVG(orders) FROM daily_orders) AS seasonality_index
+FROM daily_orders
+GROUP BY 1
+ORDER BY 1;
+
+-- Year-over-year growth by week, to strip out seasonality
+SELECT week_start,
+       orders,
+       LAG(orders, 52) OVER (ORDER BY week_start) AS orders_last_year,
+       orders * 1.0 / NULLIF(LAG(orders, 52) OVER (ORDER BY week_start), 0) - 1 AS yoy_growth
+FROM weekly_orders
+ORDER BY week_start;</code></pre>
+<div class="callout warn"><span class="lbl">Watch out</span>Week 52 of last year does not always line up with the same holiday (Thanksgiving, Black Friday and Easter move). For peak weeks, compare holiday to holiday, not week number to week number.</div>
+
+<h3>6 · Where forecasting shows up at your five targets</h3>
+<table>
+<tr><th>Company</th><th>Typical forecast an S&amp;O team owns</th><th>Key drivers</th></tr>
+<tr><td><b>Uber</b></td><td>Trips and driver supply hours by city and hour; peak-event plans</td><td>Demand seasonality, driver hours, incentives, AV fleet capacity in launch cities</td></tr>
+<tr><td><b>DoorDash</b></td><td>Orders and Dasher hours by market; new-vertical (grocery, retail) volume</td><td>Cohort frequency, DashPass penetration, merchant selection, weather</td></tr>
+<tr><td><b>Datadog</b></td><td>Usage-based revenue; commit versus on-demand consumption</td><td>NRR by segment, product attach, large-customer optimization</td></tr>
+<tr><td><b>Spotify</b></td><td>Subscribers, churn and ARPU by market, especially around price changes</td><td>Price elasticity, plan mix, market mix, free-to-paid conversion</td></tr>
+<tr><td><b>Google</b></td><td>Cloud capacity and capex needs; product or region revenue plans</td><td>AI compute demand, backlog conversion, utilization, hardware lead times</td></tr>
+</table>
+
+<h3>7 · Practice: price-increase scenarios (Spotify-style)</h3>
+<p><b>Prompt (illustrative numbers):</b> a market has 10M Premium subscribers at $11.99 per month. The team proposes $12.99. Estimates of extra churn from the increase range from 1% to 6%. Build bear / base / bull scenarios, compute breakeven churn, and recommend. Try it before opening the answer. (Background: <a onclick="show('spotify-deep-dive')">Ch 07</a>.)</p>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<table>
+<tr><th>Scenario</th><th>Extra churn</th><th>Subscribers</th><th>Monthly revenue</th><th>vs today ($119.9M)</th></tr>
+<tr><td>Bull</td><td>1%</td><td>9.9M</td><td>$128.6M</td><td>+7.3%</td></tr>
+<tr><td>Base</td><td>3%</td><td>9.7M</td><td>$126.0M</td><td>+5.1%</td></tr>
+<tr><td>Bear</td><td>6%</td><td>9.4M</td><td>$122.1M</td><td>+1.8%</td></tr>
+</table>
+<p><b>Breakeven churn</b> = 1 - 11.99 / 12.99 = <b>7.7%</b>. Even the bear case stays above breakeven, so revenue rises in all three scenarios.</p>
+<p><b>Recommendation:</b> raise the price, with a staged rollout and a kill criterion: if extra churn tracks above 6% after two billing cycles (close to breakeven once you allow for lost ad and family-plan effects), pause and revisit. Also check the second-order effects the simple model leaves out: royalty costs that scale with revenue, downgrades to cheaper plans instead of full churn, and win-back rates later.</p>
+</div>
+</details>
+
+<h3>8 · Common mistakes</h3>
+<ul>
+  <li><b>Single-point forecasts.</b> Always show a range and say what would move you to the bear or bull case.</li>
+  <li><b>Hidden assumptions.</b> Put every input on one assumptions tab with its source and owner.</li>
+  <li><b>Hockey sticks.</b> If the plan needs growth to speed up, name the specific launch or lever that does it.</li>
+  <li><b>Ignoring capacity.</b> Demand forecasts in supply-constrained businesses (couriers, drivers, GPUs) must be capped by supply.</li>
+  <li><b>Never checking accuracy.</b> Without MAPE, bias and a miss log, the same errors repeat every planning cycle.</li>
+</ul>
+
+<div class="quiz" data-a="2">
+  <div class="q">Acquisition is flat at 40,000 new customers a month, yet month-on-month order growth keeps slowing. What is the most likely explanation in a layer-cake model?</div>
+  <button class="opt">The seasonality index is wrong</button>
+  <button class="opt">MAPE is too high</button>
+  <button class="opt">Each new cohort orders most in its first month, so older layers thin while new layers stay the same size</button>
+  <button class="opt">The existing base is growing too fast</button>
+  <div class="exp">Flat acquisition plus decaying cohort frequency means each added layer adds less net growth. The fix is to raise later-month frequency or retention, not only acquisition.</div>
+</div>
+
+<div class="quiz" data-a="0">
+  <div class="q">A forecast has a MAPE of 4% but a bias of +4% for six months in a row. What does that tell you?</div>
+  <button class="opt">The team is consistently too optimistic; the errors are small but always in the same direction</button>
+  <button class="opt">The forecast is accurate and needs no change</button>
+  <button class="opt">The team is sandbagging to beat targets</button>
+  <button class="opt">Seasonality has been removed correctly</button>
+  <div class="exp">Positive bias means forecast above actual. A consistent one-direction miss is a fixable assumption problem, even when MAPE looks good.</div>
 </div>
 `});
 </script>
