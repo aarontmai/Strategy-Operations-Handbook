@@ -481,6 +481,15 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-04 · run 20 · DoorDash grocery diagnostic case</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-doordash-grocery-flat')">22 Case: DoorDash Grocery Orders Are Flat in One Region. Diagnose It.</a> (Part VII · Case Practice). It has a clarify-and-benchmark table, a diagnostic tree diagram (traffic, conversion, retention and their root causes), a data-request table with peer-region comparisons, a hidden-answer worked diagnosis (funnel identity check, mix versus rate by merchant, retention tail, gap sizing and a WBR-ready recommendation), a funnel SQL query, a common-mistakes table, a transfer note for Spotify, Datadog and Uber, and two quizzes. Case numbers are illustrative; the context box uses DoorDash Q3 2026 figures.</li>
+  <li><b>Glossary:</b> added 7 terms (item found rate, inventory feed, peer-region benchmark, mix versus rate, funnel decomposition, reorder rate, bad-order rate).</li>
+  <li><b>Backfill and Uber deep-dive update:</b> two pending Uber Delivery deals were missing from the handbook and are now in the <a onclick="show('uber-deep-dive')">Uber deep-dive</a> strategic bets table. (1) Delivery Hero: on Jul 16, 2026 Uber agreed a cash offer of EUR 41.50 per share (about $14.8B), backed by both Delivery Hero boards and with Prosus committing its shares; close expected in the second half of 2027, subject to regulators. Delivery Hero separately agreed to sell businesses in 14 markets to SSW Partners for about $1.6B. (2) ezCater: in October 2026 Uber agreed to buy the U.S. workplace catering platform for about $2.3B in cash (over $2.5B trailing gross bookings, 140,000+ restaurants); expected to close in the coming months.</li>
+  <li><b>News check:</b> no new earnings, pricing changes or reorgs found at Datadog, Spotify, Google or DoorDash since the last run. Other deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.euronews.com/2026/07/16/germanys-delivery-hero-backs-13-billion-takeover-by-uber" target="_blank">Euronews (Delivery Hero)</a> · <a href="https://thenextweb.com/news/uber-delivery-hero-agreed-takeover-41-50" target="_blank">The Next Web (Delivery Hero terms)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000041/uber-20260930.htm" target="_blank">Uber Q3 2026 10-Q (ezCater)</a> · <a href="https://www.nrn.com/restaurant-technology/uber-to-acquire-ezcater-for-2-3b" target="_blank">Nation's Restaurant News (ezCater)</a> · <a href="https://www.morningstar.com/news/business-wire/20261029344001/doordash-releases-third-quarter-2026-financial-results" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://about.doordash.com/en-us/news/doordash-leads-in-third-party-marketplace-grocery-retail-order-volume" target="_blank">DoorDash grocery leadership post</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-03 · run 19 · Forecasting framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('forecasting-scenario-modeling')">21 Forecasting and Scenario Modeling: Layer Cakes, Sensitivities and Forecast Accuracy</a> in Part II · Analytics &amp; Metrics. It has a method chooser table (run-rate, seasonal, driver-based, cohort layer cake, top-down, bottom-up capacity), a layer-cake diagram with a worked delivery-orders example, a scenarios versus sensitivities table with a worked Datadog-style NRR scenario and tornado read-out, MAPE and bias formulas with a worked example, SQL for seasonality and year-over-year growth, a table of what forecasts S&amp;O teams own at each target company, a hidden-answer Spotify-style price-increase scenario practice, common mistakes and two quizzes. All case numbers are illustrative.</li>
@@ -1266,6 +1275,13 @@ var GLOSS = [
 ["Tornado chart","Bar chart of sensitivities sorted largest to smallest, so the most important assumption sits on top."],
 ["MAPE","Mean absolute percentage error: the average of the absolute forecast error divided by the actual; measures forecast size of miss."],
 ["Forecast bias","Sum of forecast minus actual over sum of actual; positive means consistent over-forecasting, negative means under-forecasting."],
+["Item found rate","Share of ordered grocery items the shopper actually found on the shelf; the core quality metric for grocery delivery."],
+["Inventory feed","The data integration through which a retailer sends item availability and prices to a delivery marketplace; stale feeds show items that are out of stock."],
+["Peer-region benchmark","Comparing a region against similar regions over the same weeks to separate a local problem from a company-wide or seasonal one."],
+["Mix versus rate","Decomposing a change in a total into a mix effect (segments changing share) and a rate effect (performance changing within each segment)."],
+["Funnel decomposition","Splitting orders into traffic times step-by-step conversion rates to find which step broke."],
+["Reorder rate","Share of new customers who place a second order within a set window (often 30 days); the earliest read on retention."],
+["Bad-order rate","Share of orders with a missing item, wrong substitution, refund or late delivery; drives future frequency."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -2539,6 +2555,7 @@ Cash and short-term investments: $10.1B</code></pre>
 <tr><td><b>Autonomous vehicles</b></td><td>Platform for AV partners (Waymo, Zoox in Las Vegas, Pony.ai, Nvidia, Lucid and Nuro and others). CEO: about 700 fully driverless vehicles on Uber by end of 2026, over 2,000 in 2027.</td><td>Utilization per AV (trips per vehicle per day), cost per mile vs human driver, share of AV trips in launch cities</td><td>Partners go direct (own app) and Uber becomes only a demand channel with a thinner take</td></tr>
 <tr><td><b>Uber One</b></td><td>Cross-product membership (about 55M members per recent disclosures), free delivery and ride discounts</td><td>Member frequency, multi-product rate, retention vs non-members, net cost of benefits</td><td>Benefits subsidize trips members would have taken anyway</td></tr>
 <tr><td><b>Delivery beyond restaurants</b></td><td>Grocery and retail, plus ads on Uber Eats</td><td>Grocery GB share, ads revenue as % of Delivery GB, basket size</td><td>Competition with DoorDash (which is buying Instacart) and Amazon</td></tr>
+<tr><td><b>Delivery M&amp;A</b></td><td>Agreed (Jul 16, 2026) to buy Delivery Hero at EUR 41.50 per share in cash (about $14.8B; boards back it; close expected 2H 2027, subject to regulators). Agreed (Oct 2026) to buy U.S. workplace catering platform ezCater for about $2.3B cash (over $2.5B trailing gross bookings). Both pending as of Dec 2026.</td><td>Integration synergies, international Delivery GB mix, catering basket size and B2B frequency</td><td>Antitrust remedies, integration cost, debt load from the bridge financing</td></tr>
 <tr><td><b>Supply growth</b></td><td>Shifting incentives from rider discounts to driver pay after Q3 international undersupply</td><td>Supply hours, unfulfilled requests, cost per incremental hour</td><td>Incentive spend erodes the margin gains above</td></tr>
 <tr><td><b>Freight</b></td><td>Digital freight brokerage, now loss-narrowing</td><td>GB per load, gross margin per load, breakeven timing</td><td>Freight cycle; small relative to the core</td></tr>
 </table>
@@ -3872,6 +3889,155 @@ ORDER BY week_start;</code></pre>
   <button class="opt">The team is sandbagging to beat targets</button>
   <button class="opt">Seasonality has been removed correctly</button>
   <div class="exp">Positive bias means forecast above actual. A consistent one-direction miss is a fixable assumption problem, even when MAPE looks good.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-doordash-grocery-flat", num:"22", title:"Case: DoorDash Grocery Orders Are Flat in One Region. Diagnose It.", mins:24, tag:"Case · DoorDash · Diagnosis", html:`
+<p>"Metric X is flat or down, find out why" is the single most common S&amp;O case, and the most common real task in a BizOps job. It tests whether you can break a number into drivers, compare against the right benchmark, find the broken step with data instead of guessing, and size the fix. This case uses DoorDash grocery, but the method transfers directly to a Spotify subscriber dip, a Datadog NRR drop (see <a onclick="show('case-datadog-nrr')">Chapter 05</a>) or an Uber trip slowdown.</p>
+
+<div class="callout"><span class="lbl">Context (real, as of Dec 2026)</span>DoorDash says it became the leading third-party marketplace in U.S. grocery and retail order volume in 2025. In Q3 2026 total orders grew 28% to 993M and revenue grew 34% to about $4.6B, and DoorDash has agreed to acquire Instacart (pending). Grocery is a priority category, so a region where grocery stalls gets attention fast. Everything below the prompt uses <b>illustrative</b> numbers.</div>
+
+<h3>The prompt</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You are on DoorDash Strategy &amp; Operations for the new-verticals team. Grocery orders in the Pacific Northwest region have been flat year over year for the last eight weeks, while grocery orders nationally are growing. The regional GM wants to know what is going on and what to do about it by Friday WBR."</div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarify and benchmark first</h3>
+<table>
+<tr><th>Question to ask</th><th>Why it matters</th></tr>
+<tr><td>Flat versus what: last year, last quarter, plan, or peer regions?</td><td>"Flat" against a plan of +20% is a 20-point gap; flat against a peer group that is also flat is not a regional problem.</td></tr>
+<tr><td>Sudden step or gradual slowdown? When did it start?</td><td>A step change points to an event (launch, integration, competitor promo, store closure). A gradual fade points to retention or market saturation.</td></tr>
+<tr><td>Grocery only, or restaurant orders too?</td><td>If restaurants are also flat, look at region-wide causes: Dasher supply, fees, app changes, macro.</td></tr>
+<tr><td>Any changes in measurement: order definitions, a store moving to a different category, a data pipeline change?</td><td>Always rule out a reporting artifact before you diagnose the business.</td></tr>
+<tr><td>Which merchants make up the region? How concentrated?</td><td>Grocery is often concentrated in a few chains, so one partner can move the whole region.</td></tr>
+</table>
+
+<h3>2 · Structure: the diagnostic tree</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <defs><marker id="arr22" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#93a1b3"/></marker></defs>
+  <g fill="#1b232e" stroke="#f5a524" stroke-width="1.5"><rect x="270" y="8" width="220" height="44" rx="10"/></g>
+  <text x="380" y="28" fill="#e6edf3" text-anchor="middle" font-weight="bold">Regional grocery orders</text>
+  <text x="380" y="44" fill="#93a1b3" text-anchor="middle" font-size="11">flat Y/Y vs peers +20%</text>
+  <g fill="#1b232e" stroke="#58a6ff" stroke-width="1.5">
+    <rect x="10" y="90" width="230" height="44" rx="10"/><rect x="265" y="90" width="230" height="44" rx="10"/><rect x="520" y="90" width="230" height="44" rx="10"/>
+  </g>
+  <text x="125" y="110" fill="#e6edf3" text-anchor="middle">Demand: traffic</text>
+  <text x="125" y="126" fill="#93a1b3" text-anchor="middle" font-size="11">sessions, new vs returning users</text>
+  <text x="380" y="110" fill="#e6edf3" text-anchor="middle">Conversion funnel</text>
+  <text x="380" y="126" fill="#93a1b3" text-anchor="middle" font-size="11">search, cart, checkout</text>
+  <text x="635" y="110" fill="#e6edf3" text-anchor="middle">Retention / frequency</text>
+  <text x="635" y="126" fill="#93a1b3" text-anchor="middle" font-size="11">reorder rate, orders per user</text>
+  <g fill="#1b232e" stroke="#93a1b3" stroke-width="1.2">
+    <rect x="10" y="175" width="175" height="62" rx="10"/><rect x="200" y="175" width="175" height="62" rx="10"/><rect x="390" y="175" width="175" height="62" rx="10"/><rect x="580" y="175" width="170" height="62" rx="10"/>
+  </g>
+  <text x="97" y="198" fill="#e6edf3" text-anchor="middle">Selection</text>
+  <text x="97" y="216" fill="#93a1b3" text-anchor="middle" font-size="11">stores live, hours,</text>
+  <text x="97" y="230" fill="#93a1b3" text-anchor="middle" font-size="11">catalog coverage</text>
+  <text x="287" y="198" fill="#e6edf3" text-anchor="middle">Quality</text>
+  <text x="287" y="216" fill="#93a1b3" text-anchor="middle" font-size="11">item found rate,</text>
+  <text x="287" y="230" fill="#93a1b3" text-anchor="middle" font-size="11">substitutions, refunds</text>
+  <text x="477" y="198" fill="#e6edf3" text-anchor="middle">Speed and price</text>
+  <text x="477" y="216" fill="#93a1b3" text-anchor="middle" font-size="11">ETA, Dasher supply,</text>
+  <text x="477" y="230" fill="#93a1b3" text-anchor="middle" font-size="11">fees, item markups</text>
+  <text x="665" y="198" fill="#e6edf3" text-anchor="middle">External</text>
+  <text x="665" y="216" fill="#93a1b3" text-anchor="middle" font-size="11">competitor promos,</text>
+  <text x="665" y="230" fill="#93a1b3" text-anchor="middle" font-size="11">weather, store closures</text>
+  <g stroke="#93a1b3" stroke-width="1.3" marker-end="url(#arr22)">
+    <line x1="330" y1="54" x2="125" y2="88"/><line x1="380" y1="54" x2="380" y2="88"/><line x1="430" y1="54" x2="635" y2="88"/>
+    <line x1="380" y1="136" x2="97" y2="173"/><line x1="380" y1="136" x2="287" y2="173"/><line x1="380" y1="136" x2="477" y2="173"/><line x1="635" y1="136" x2="665" y2="173"/>
+  </g>
+</svg>
+</div>
+<p>The top split is an identity: <b>orders = sessions x conversion</b>, and over time, <b>orders = active customers x frequency</b>. The bottom row lists the root causes that can move those drivers. Work top-down: find which driver broke, then which root cause explains it. Do not start by brainstorming causes.</p>
+
+<h3>3 · Data a strong candidate asks for</h3>
+<table>
+<tr><th>Metric (region, last 8 weeks vs same weeks last year)</th><th>Illustrative value</th><th>Peer regions</th></tr>
+<tr><td>Grocery orders per week</td><td>200k, 0%</td><td>+20%</td></tr>
+<tr><td>Grocery store-page sessions</td><td>+18%</td><td>+19%</td></tr>
+<tr><td>Session to checkout conversion</td><td>9.0% to 7.6%</td><td>9.1% to 9.2%</td></tr>
+<tr><td>Add-to-cart rate (sessions with an item added)</td><td>flat</td><td>flat</td></tr>
+<tr><td>"Item unavailable" message at checkout (share of carts)</td><td>6% to 14%</td><td>6% to 6%</td></tr>
+<tr><td>Item found rate on delivered orders</td><td>93% to 86%</td><td>93% to 94%</td></tr>
+<tr><td>30-day reorder rate, new grocery customers</td><td>38% to 29%</td><td>38% to 39%</td></tr>
+<tr><td>Delivery ETA, fees, DashPass penetration</td><td>roughly unchanged</td><td>roughly unchanged</td></tr>
+<tr><td>Restaurant orders in the region</td><td>+17%</td><td>+18%</td></tr>
+<tr><td>Orders by merchant: Chain A (50% of last year grocery orders)</td><td>-15%</td><td>n/a</td></tr>
+<tr><td>Orders by merchant: all other grocery stores</td><td>+15%</td><td>n/a</td></tr>
+<tr><td>Ops log</td><td colspan="2">Chain A moved to a new inventory feed integration 10 weeks ago</td></tr>
+</table>
+
+<details><summary>Show the model answer: diagnosis, sizing and recommendation</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<p><b>Step 1 · Rule out the region-wide stuff.</b> Restaurant orders are growing in line with peers, and ETA, fees and DashPass are unchanged. So Dasher supply, pricing and macro are not the story. It is grocery-specific.</p>
+<p><b>Step 2 · Funnel decomposition.</b> Traffic is healthy (+18%, close to peers). Conversion fell from 9.0% to 7.6%. Check the identity: 1.18 x (7.6 / 9.0) = 1.18 x 0.844 = 0.997, so the conversion drop fully explains flat orders. Add-to-cart is flat, so customers still find what they want to buy; they drop off at checkout, exactly where the "item unavailable" message doubled from 6% to 14%.</p>
+<p><b>Step 3 · Find where it is concentrated (mix versus rate).</b> Chain A fell 15% while everyone else grew 15%. With Chain A at 50% of the base: 0.5 x 0.85 + 0.5 x 1.15 = 1.00, flat. The timing lines up with the new inventory feed going live ten weeks ago, two weeks before the flat period began. Stale feeds show items as in stock that are not, so carts fail at checkout and delivered orders arrive with missing items (found rate 93% to 86%).</p>
+<p><b>Step 4 · Check the second-order effect.</b> New-customer reorder rate fell from 38% to 29%. Customers who get a bad first order do not come back, so this will keep dragging even after the feed is fixed. That is the retention leak behind the next quarter.</p>
+<p><b>Step 5 · Size the gap.</b></p>
+<table>
+<tr><th>Item</th><th>Calculation</th><th>Result</th></tr>
+<tr><td>Gap vs peers</td><td>200k x 20%</td><td>40k orders/week</td></tr>
+<tr><td>Explained by Chain A</td><td>If Chain A had grown +15% like other stores instead of -15%: 30 points x 100k</td><td>30k orders/week (75% of gap)</td></tr>
+<tr><td>Remainder</td><td>Weaker retention of new customers who hit bad orders at all stores, plus noise</td><td>about 10k orders/week</td></tr>
+<tr><td>Annual value of the Chain A fix</td><td>30k x 52 weeks x $55 basket</td><td>about $86M GOV a year</td></tr>
+<tr><td>Contribution at an assumed $2.50 per order</td><td>30k x 52 x $2.50</td><td>about $3.9M a year</td></tr>
+</table>
+<p><b>Recommendation for the WBR.</b> "Grocery is flat because Chain A's new inventory feed is showing out-of-stock items as available; checkout conversion fell 1.4 points and explains the whole gap. Fixing it is worth about 30k orders a week. Three actions: (1) with Chain A and our integrations team, restore feed freshness to the old standard (target unavailable-at-checkout back to 6% within four weeks); (2) as a stopgap, hide items whose availability confidence is low and default to shopper-chosen substitutions at Chain A; (3) run a win-back offer to the customers whose first or second order had a missing item, measured against a holdout. We will track checkout conversion, item found rate and new-customer reorder rate weekly."</p>
+</div>
+</details>
+
+<h3>4 · SQL you would actually run</h3>
+<pre><code>-- Weekly grocery funnel by merchant group, region vs peers
+SELECT
+  DATE_TRUNC('week', s.session_ts)              AS wk,
+  CASE WHEN m.chain = 'Chain A' THEN 'Chain A' ELSE 'Other' END AS merchant_grp,
+  COUNT(DISTINCT s.session_id)                  AS sessions,
+  COUNT(DISTINCT s.cart_id)                     AS carts,
+  COUNT(DISTINCT o.order_id)                    AS orders,
+  COUNT(DISTINCT o.order_id) * 1.0
+    / NULLIF(COUNT(DISTINCT s.session_id), 0)   AS conv_rate,
+  AVG(CASE WHEN s.unavailable_msg THEN 1.0 ELSE 0 END) AS unavailable_share
+FROM grocery_sessions s
+JOIN merchants m       ON m.store_id = s.store_id
+LEFT JOIN orders o     ON o.session_id = s.session_id
+WHERE s.region = 'PNW'
+  AND s.session_ts &gt;= CURRENT_DATE - INTERVAL '20 weeks'
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre>
+<p>Plot conv_rate and unavailable_share by week with a line at the integration date. A clean break at that date is far more convincing in a WBR than any narrative.</p>
+
+<h3>5 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Listing ten possible causes before looking at any data</td><td>Write the identity (sessions x conversion), find the broken driver, then explain it.</td></tr>
+<tr><td>Comparing to last year only</td><td>Compare to peer regions over the same weeks to strip out seasonality and company-wide changes.</td></tr>
+<tr><td>Stopping at "conversion fell"</td><td>Keep cutting (by funnel step, by merchant, by date) until you reach something a team can fix.</td></tr>
+<tr><td>Ignoring the retention tail</td><td>Bad orders lower future frequency; size the reorder-rate damage and add a win-back.</td></tr>
+<tr><td>Recommending without a metric to watch</td><td>Name the leading indicator (unavailable-at-checkout share) and the target date.</td></tr>
+<tr><td>Blaming the partner in front of the GM</td><td>Frame it as a joint integration issue; Chain A is half the region and a relationship to protect.</td></tr>
+</table>
+
+<div class="callout tip"><span class="lbl">Transfer</span>Same method, other companies: a Spotify country where subscriber adds are flat (traffic = trial starts, conversion = trial to paid, check a payment-provider change); a Datadog segment where NRR fell (customers x expansion rate, check a pricing or packaging change); an Uber city where trips are flat (requests x completion rate, check driver supply and ETA).</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">Sessions are up 10% and orders are flat. What happened to session-to-order conversion?</div>
+  <button class="opt">It is flat</button>
+  <button class="opt">It fell about 9%</button>
+  <button class="opt">It fell 10 points</button>
+  <button class="opt">It rose about 9%</button>
+  <div class="exp">Orders = sessions x conversion, so conversion = 1.00 / 1.10 = 0.909 of its old value, a drop of about 9% (relative, not percentage points).</div>
+</div>
+
+<div class="quiz" data-a="3">
+  <div class="q">One merchant is 40% of a region's orders and fell 10%; the rest grew 20%. What is total regional growth?</div>
+  <button class="opt">+10%</button>
+  <button class="opt">+5%</button>
+  <button class="opt">+20%</button>
+  <button class="opt">+8%</button>
+  <div class="exp">0.4 x 0.90 + 0.6 x 1.20 = 0.36 + 0.72 = 1.08, so +8%. Weighted growth depends on each segment share of the base.</div>
 </div>
 `});
 </script>
