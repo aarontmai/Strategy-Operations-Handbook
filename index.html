@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-05 · run 21 · Operating cadence framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('operating-cadence-okrs')">23 Operating Cadence: WBRs, QBRs, OKRs and the Annual Planning Cycle</a> (Part VIII · Operating &amp; Communication). It has a cadence-stack table (daily to annual), an annual planning cycle diagram, a WBR good-practice table, a worked weak-versus-strong WBR variance note, an OKR section with committed versus aspirational goals and a weak-to-strong key results table, a hidden-answer planning-gap practice (top-down versus bottom-up reconciliation with a lever menu), company angles for all five targets, a common-mistakes table and two quizzes. All case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 9 terms (operating cadence, annual operating plan, top-down target, bottom-up plan, planning gap, committed OKR, aspirational OKR, variance commentary, reforecast).</li>
+  <li><b>News check:</b> Datadog launched new Bits AI capabilities and an AI Control Plane aimed at autonomous operations (Nov 30), was named a Leader in the 2026 Gartner Magic Quadrant for Cloud and AI Financial Management Tools (Dec 1), and was named a Challenger in the 2026 Gartner Magic Quadrant for SIEM (Nov 23). Google announced a $17B data center campus in Columbia County, Georgia, with about 450 long-term jobs (Dec 2); this adds to its AI infrastructure spending. No new earnings, pricing changes or reorgs found at Spotify, DoorDash or Uber. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://finviz.com/news/428027/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane" target="_blank">Datadog Bits AI and AI Control Plane</a> · <a href="https://finviz.com/news/428712/datadog-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-and-ai-financial-management-tools" target="_blank">Datadog Gartner Cloud and AI FinOps</a> · <a href="https://www.datadoghq.com/newsroom/press-releases/" target="_blank">Datadog newsroom</a> · <a href="https://thenextweb.com/news/google-17b-georgia-data-centre-columbia-county" target="_blank">The Next Web (Google Georgia)</a> · <a href="https://www.wrdw.com/2026/12/02/google-announces-new-investments-columbia-county-tied-17b-data-center/" target="_blank">WRDW (Google Georgia)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-04 · run 20 · DoorDash grocery diagnostic case</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-doordash-grocery-flat')">22 Case: DoorDash Grocery Orders Are Flat in One Region. Diagnose It.</a> (Part VII · Case Practice). It has a clarify-and-benchmark table, a diagnostic tree diagram (traffic, conversion, retention and their root causes), a data-request table with peer-region comparisons, a hidden-answer worked diagnosis (funnel identity check, mix versus rate by merchant, retention tail, gap sizing and a WBR-ready recommendation), a funnel SQL query, a common-mistakes table, a transfer note for Spotify, Datadog and Uber, and two quizzes. Case numbers are illustrative; the context box uses DoorDash Q3 2026 figures.</li>
@@ -1282,6 +1290,15 @@ var GLOSS = [
 ["Funnel decomposition","Splitting orders into traffic times step-by-step conversion rates to find which step broke."],
 ["Reorder rate","Share of new customers who place a second order within a set window (often 30 days); the earliest read on retention."],
 ["Bad-order rate","Share of orders with a missing item, wrong substitution, refund or late delivery; drives future frequency."],
+["Operating cadence","The fixed rhythm of reviews (daily, weekly, monthly, quarterly, annual) through which a business tracks metrics and makes decisions."],
+["Annual operating plan (AOP)","The approved yearly plan of targets, budget and headcount by team; the baseline that WBRs and QBRs measure against."],
+["Top-down target","A goal set by leadership from strategy or investor expectations, before teams build their own plans."],
+["Bottom-up plan","A plan built by teams from their own drivers and capacity; compared with the top-down target to find the planning gap."],
+["Planning gap","The difference between the top-down target and the sum of bottom-up plans; closed with funded levers or a reset target."],
+["Committed OKR","An OKR the team is expected to hit in full; missing it requires an explanation."],
+["Aspirational OKR","A stretch OKR where hitting roughly 60 to 70 percent counts as success."],
+["Variance commentary","The written explanation of why a metric differs from plan, with each cause sized and given an owner or action."],
+["Reforecast","An update to the full-period forecast during the year using actuals to date, without changing the approved plan."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -4038,6 +4055,139 @@ ORDER BY 1, 2;</code></pre>
   <button class="opt">+20%</button>
   <button class="opt">+8%</button>
   <div class="exp">0.4 x 0.90 + 0.6 x 1.20 = 0.36 + 0.72 = 1.08, so +8%. Weighted growth depends on each segment share of the base.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part VIII · Operating & Communication", id:"operating-cadence-okrs", num:"23", title:"Operating Cadence: WBRs, QBRs, OKRs and the Annual Planning Cycle", mins:22, tag:"Framework · Operating", html:`
+<p>Most S&amp;O teams own the company's operating rhythm: the weekly review where metrics get explained, the quarterly review where priorities get reset, and the annual plan where targets and headcount get decided. Interviewers rarely ask "describe a WBR" directly, but they constantly probe whether you have run one: "How would you track this launch?", "What would you put in front of the GM every week?", "Your team's bottom-up plan is below the company target. What do you do?" This chapter gives you the machinery.</p>
+
+<h3>1 · The cadence stack</h3>
+<table>
+<tr><th>Rhythm</th><th>Forum</th><th>Question it answers</th><th>What S&amp;O produces</th></tr>
+<tr><td>Daily</td><td>Dashboards, alerts, ops standups</td><td>Is anything broken right now?</td><td>Alert thresholds, a dashboard with an owner per metric</td></tr>
+<tr><td>Weekly</td><td>WBR</td><td>What moved, why, and are we on track to plan?</td><td>Metric deck, variance commentary, action-item tracker</td></tr>
+<tr><td>Monthly</td><td>Business review, monthly close with Finance</td><td>Is the forecast still right?</td><td>Updated forecast, deep-dive on one problem</td></tr>
+<tr><td>Quarterly</td><td>QBR, OKR grading</td><td>Did we hit our goals, and what changes next quarter?</td><td>OKR scores, plan-versus-actual, next-quarter priorities</td></tr>
+<tr><td>Annual</td><td>Strategy offsite, annual operating plan (AOP)</td><td>Where do we invest, and what do we commit to?</td><td>Targets, headcount and budget by team, the planning model</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Rule of thumb</span>Each layer should feed the next. Weekly inputs explain monthly forecasts, monthly forecasts roll into quarterly reviews, and quarterly results recalibrate the annual plan. If a metric shows up in the QBR that nobody looked at weekly, the cadence is broken.</div>
+
+<h3>2 · The annual planning cycle</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <defs><marker id="arr23" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#93a1b3"/></marker></defs>
+  <g fill="#1b232e" stroke="#58a6ff" stroke-width="1.5">
+    <rect x="10" y="30" width="165" height="70" rx="10"/><rect x="200" y="30" width="165" height="70" rx="10"/><rect x="390" y="30" width="165" height="70" rx="10"/><rect x="580" y="30" width="170" height="70" rx="10"/>
+  </g>
+  <text x="92" y="56" fill="#e6edf3" text-anchor="middle" font-weight="bold">1 · Guidance</text>
+  <text x="92" y="74" fill="#93a1b3" text-anchor="middle" font-size="11">top-down targets,</text>
+  <text x="92" y="88" fill="#93a1b3" text-anchor="middle" font-size="11">strategic themes</text>
+  <text x="282" y="56" fill="#e6edf3" text-anchor="middle" font-weight="bold">2 · Bottom-up</text>
+  <text x="282" y="74" fill="#93a1b3" text-anchor="middle" font-size="11">teams build driver</text>
+  <text x="282" y="88" fill="#93a1b3" text-anchor="middle" font-size="11">plans and asks</text>
+  <text x="472" y="56" fill="#e6edf3" text-anchor="middle" font-weight="bold">3 · Reconcile</text>
+  <text x="472" y="74" fill="#93a1b3" text-anchor="middle" font-size="11">close the gap, trade</text>
+  <text x="472" y="88" fill="#93a1b3" text-anchor="middle" font-size="11">off asks, approve AOP</text>
+  <text x="665" y="56" fill="#e6edf3" text-anchor="middle" font-weight="bold">4 · Execute</text>
+  <text x="665" y="74" fill="#93a1b3" text-anchor="middle" font-size="11">WBR, QBR, OKRs,</text>
+  <text x="665" y="88" fill="#93a1b3" text-anchor="middle" font-size="11">reforecasts</text>
+  <g stroke="#93a1b3" stroke-width="1.3" marker-end="url(#arr23)">
+    <line x1="177" y1="65" x2="198" y2="65"/><line x1="367" y1="65" x2="388" y2="65"/><line x1="557" y1="65" x2="578" y2="65"/>
+  </g>
+  <path d="M665,102 C665,190 92,190 92,104" fill="none" stroke="#f5a524" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr23)"/>
+  <text x="380" y="180" fill="#f5a524" text-anchor="middle" font-size="12">actuals and learnings feed next year's guidance</text>
+</svg>
+</div>
+<p>For calendar-year companies (Datadog, Spotify, Google, DoorDash and Uber all report on calendar fiscal years), guidance usually goes out in late summer or early fall and the plan locks before January. S&amp;O typically owns the planning model, the templates teams fill in, and the reconciliation between what leadership wants and what teams say they can deliver.</p>
+
+<h3>3 · Anatomy of a good WBR</h3>
+<table>
+<tr><th>Element</th><th>Good practice</th><th>Anti-pattern</th></tr>
+<tr><td>Metric set</td><td>A fixed set of input and output metrics, same order every week</td><td>New charts every week; nobody builds intuition</td></tr>
+<tr><td>Comparisons</td><td>Week over week, year over year, versus plan, trailing 4-week average</td><td>Only week over week, which is noisy and seasonal</td></tr>
+<tr><td>Ownership</td><td>Every metric has a named owner who explains variance</td><td>"The data team" owns everything</td></tr>
+<tr><td>Commentary</td><td>Variance above a threshold gets a cause, a size and an action</td><td>"Orders were down due to various factors"</td></tr>
+<tr><td>Actions</td><td>A tracker with owner and due date, reviewed at the top of next week</td><td>Actions discussed, never revisited</td></tr>
+<tr><td>Time</td><td>Pre-read sent before; meeting spent on exceptions only</td><td>Reading every chart aloud</td></tr>
+</table>
+
+<div class="callout example"><span class="lbl">Worked example · WBR variance note (illustrative numbers)</span>
+<p><b>Weak:</b> "Orders were 18.2M this week, slightly below plan. Weather and some app issues contributed. Team is monitoring."</p>
+<p><b>Strong:</b> "Orders 18.2M, -2.2% vs plan (-0.4M), +24% Y/Y. Two drivers explain 85% of the miss: (1) storms in the Northeast cut sessions 9% for two days, about -0.2M, expected to recover next week, no action; (2) a checkout bug on Android 14 lowered conversion 0.6 points from Tuesday to Thursday, about -0.14M, fixed Thursday, Eng owns a post-mortem due Friday. Unexplained remainder -0.06M, within normal noise. Full-quarter forecast unchanged at 238M."</p>
+<p>The strong version sizes each cause, separates one-offs from trends, names owners, and says whether the forecast changes. That last line is what leadership most wants.</p>
+</div>
+
+<h3>4 · OKRs that actually work</h3>
+<p>OKRs (Objectives and Key Results) were brought to Google by John Doerr in 1999 and remain central there. An <b>objective</b> is qualitative and directional; <b>key results</b> are measurable outcomes that prove the objective was met. Google distinguishes <b>committed</b> OKRs (expected to hit 100%) from <b>aspirational</b> OKRs (stretch goals where roughly 0.6 to 0.7 is a good score).</p>
+<table>
+<tr><th>Weak key result</th><th>Why it fails</th><th>Stronger key result</th></tr>
+<tr><td>Launch grocery in 3 new cities</td><td>An output (activity), not an outcome</td><td>Reach 50k weekly grocery orders across the 3 new cities by end of Q2</td></tr>
+<tr><td>Improve driver retention</td><td>No number, no date</td><td>Raise 90-day new-driver retention from 38% to 45% by Sep 30</td></tr>
+<tr><td>Grow NRR</td><td>An output team cannot move alone</td><td>Lift attach rate of a second product in new logos from 40% to 50% within 6 months of land</td></tr>
+<tr><td>Ship 12 features</td><td>Rewards volume, not impact</td><td>Cut time-to-first-dashboard for new trials from 3 days to 1 day</td></tr>
+<tr><td>Hit 100% of everything</td><td>Sandbagging; nothing stretched</td><td>Mark which KRs are committed and which are aspirational</td></tr>
+</table>
+<div class="callout warn"><span class="lbl">Watch out</span>Three to five objectives per team, two to four KRs each, is plenty. Every KR also needs a guardrail so it cannot be gamed: a retention KR paired with a cost-per-driver ceiling, a growth KR paired with a margin floor.</div>
+
+<h3>5 · Practice: the planning gap</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You run S&amp;O for a delivery marketplace. Leadership guidance for next year is +25% orders on a base of 1,000M. The bottom-up plans are in: Restaurants 800M base growing +15%, Grocery 150M growing +40%, Retail and other 50M growing +50%. What is the gap, and how do you close it before the plan locks?"</div>
+
+<details><summary>Show the model answer: gap sizing and reconciliation</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<table>
+<tr><th>Line</th><th>Calculation</th><th>Next year</th></tr>
+<tr><td>Restaurants</td><td>800 x 1.15</td><td>920M</td></tr>
+<tr><td>Grocery</td><td>150 x 1.40</td><td>210M</td></tr>
+<tr><td>Retail and other</td><td>50 x 1.50</td><td>75M</td></tr>
+<tr><td><b>Bottom-up total</b></td><td>920 + 210 + 75</td><td><b>1,205M (+20.5%)</b></td></tr>
+<tr><td>Top-down target</td><td>1,000 x 1.25</td><td>1,250M</td></tr>
+<tr><td><b>Gap</b></td><td>1,250 - 1,205</td><td><b>45M orders (4.5 points)</b></td></tr>
+</table>
+<p><b>Step 1 · Pressure-test the bottom-up.</b> Check each team's drivers against history: is +15% restaurants consistent with last year's cohort retention and new-user adds? Teams pad; teams also miss upside they have not been asked to look for.</p>
+<p><b>Step 2 · Build a lever menu with cost.</b> For example: a membership acquisition push (+15M orders, $40M incentive spend), two new metro launches (+20M, $25M plus 30 heads), a merchant selection program in grocery (+10M, 15 heads). Rank by orders per dollar and by confidence.</p>
+<p><b>Step 3 · Give leadership a real choice.</b> Option A: fund all three levers and commit to 1,250M at higher cost. Option B: fund the two highest-return levers, commit to 1,230M, and carry 1,250M as an aspirational target. Recommend one, with the margin impact of each.</p>
+<p><b>Step 4 · Lock and instrument.</b> Turn each funded lever into an owned KR with a quarterly phasing, so the WBR can tell by March whether the gap is closing.</p>
+</div>
+</details>
+
+<h3>6 · How this shows up at the target companies</h3>
+<table>
+<tr><th>Company</th><th>Operating angle to prepare</th></tr>
+<tr><td>Google</td><td>OKR culture with committed versus aspirational goals; very large, multi-layer planning across Search, Cloud and YouTube; capacity and capex planning tied to AI infrastructure.</td></tr>
+<tr><td>Datadog</td><td>Usage-based revenue makes forecasting and weekly consumption tracking central; expect questions on how to set and track expansion targets by segment.</td></tr>
+<tr><td>DoorDash</td><td>City and vertical level operating metrics; be ready to design the weekly metric set for a new vertical or market launch.</td></tr>
+<tr><td>Uber</td><td>Marketplace health metrics reviewed by city and product line; ready an answer on balancing growth targets with efficiency guardrails.</td></tr>
+<tr><td>Spotify</td><td>Planning across markets, tiers and content types; expect questions on setting subscriber and margin targets by region.</td></tr>
+</table>
+
+<h3>7 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Treating the WBR as a reporting ritual</td><td>Use it to make decisions; every red metric ends with an action or an explicit "no action".</td></tr>
+<tr><td>Reporting only outputs</td><td>Pair each output with the input metrics a team can move this week.</td></tr>
+<tr><td>Splitting the planning gap evenly across teams</td><td>Close it with funded levers ranked by return and confidence.</td></tr>
+<tr><td>Writing KRs as task lists</td><td>Write outcomes with a baseline, target and date.</td></tr>
+<tr><td>Never reforecasting</td><td>Update the forecast monthly so the plan stays a useful guide, not a fiction.</td></tr>
+</table>
+
+<div class="quiz" data-a="2">
+  <div class="q">Which is the best key result for the objective "Make grocery a habit for new customers"?</div>
+  <button class="opt">Launch a grocery onboarding email series</button>
+  <button class="opt">Improve grocery retention</button>
+  <button class="opt">Raise 30-day grocery reorder rate for new customers from 30% to 38% by June 30</button>
+  <button class="opt">Ship 5 grocery features this quarter</button>
+  <div class="exp">A good KR is an outcome with a baseline, a target and a date. The others are activities or have no number.</div>
+</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">A bottom-up plan sums to 1,180 against a top-down target of 1,250 on a base of 1,000. How many growth points is the gap?</div>
+  <button class="opt">5 points</button>
+  <button class="opt">7 points</button>
+  <button class="opt">25 points</button>
+  <button class="opt">18 points</button>
+  <div class="exp">Bottom-up growth is 18% and the target is 25%, so the gap is 70 units on a base of 1,000, or 7 growth points.</div>
 </div>
 `});
 </script>
