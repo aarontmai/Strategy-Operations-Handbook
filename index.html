@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-06 · run 22 · Pricing strategy framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('pricing-strategy')">24 Pricing Strategy: Value Metrics, Tiers, Elasticity and the Price Waterfall</a> (Part III · Strategy Frameworks). It has a cost-plus versus competitive versus value-based table, a value-metric table tied to all five target companies, tier and price-fence design checks, breakeven formulas for fixed-per-unit versus revenue-linked costs with a worked example, an elasticity measurement table, a hidden-answer price-test read-out (revenue per visitor over 12 and 24 months), a price waterfall diagram with a deal-desk discount SQL query, company angles, a common-mistakes table and two quizzes.</li>
+  <li><b>Glossary:</b> added 9 terms (value-based pricing, cost-plus pricing, value metric, good-better-best, price fence, Van Westendorp, price waterfall, pocket price, deal desk).</li>
+  <li><b>News check:</b> Uber President and Chief Corporate Affairs Officer Jill Hazelbaker, at Uber since 2015, is leaving to become chief corporate affairs officer at OpenAI (announced Nov 3; reported last day at Uber Nov 30). Other recent Uber items (Zoox in Las Vegas, McDonald&#39;s preferred partner, Uber Eats as a Prime benefit) were already logged. No new earnings, pricing changes or reorgs found at Datadog, Spotify, Google or DoorDash since the last run. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://axios.com/2026/11/03/jill-hazelbaker-openai-uber" target="_blank">Axios (Hazelbaker)</a> · <a href="https://www.ttnews.com/articles/hazelbaker-leaves-uber-openai" target="_blank">Transport Topics (Hazelbaker)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-05 · run 21 · Operating cadence framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('operating-cadence-okrs')">23 Operating Cadence: WBRs, QBRs, OKRs and the Annual Planning Cycle</a> (Part VIII · Operating &amp; Communication). It has a cadence-stack table (daily to annual), an annual planning cycle diagram, a WBR good-practice table, a worked weak-versus-strong WBR variance note, an OKR section with committed versus aspirational goals and a weak-to-strong key results table, a hidden-answer planning-gap practice (top-down versus bottom-up reconciliation with a lever menu), company angles for all five targets, a common-mistakes table and two quizzes. All case numbers are illustrative.</li>
@@ -1299,6 +1307,15 @@ var GLOSS = [
 ["Aspirational OKR","A stretch OKR where hitting roughly 60 to 70 percent counts as success."],
 ["Variance commentary","The written explanation of why a metric differs from plan, with each cause sized and given an owner or action."],
 ["Reforecast","An update to the full-period forecast during the year using actuals to date, without changing the approved plan."],
+["Value-based pricing","Setting price from the economic value a customer gets, then capturing a share of that value."],
+["Cost-plus pricing","Setting price as unit cost plus a target markup; a floor, not a strategy."],
+["Value metric","The unit a price scales with, such as seats, hosts, GB ingested, orders or members."],
+["Good-better-best","A tier structure with an entry, a default middle and a premium version so each segment pays close to its value."],
+["Price fence","A rule that stops high-value customers from buying a cheaper tier, such as student verification, ads or a feature gate."],
+["Van Westendorp","A survey method that asks at what prices a product feels too cheap, a bargain, expensive and too expensive, to find an acceptable price range."],
+["Price waterfall","The step-down from list price through each discount and concession to the pocket price actually collected."],
+["Pocket price","The net price a company keeps after all discounts, credits, promotions and payment-term costs."],
+["Deal desk","The team that approves non-standard enterprise pricing and terms against discount guardrails."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -4188,6 +4205,164 @@ chapter({part:"Part VIII · Operating & Communication", id:"operating-cadence-ok
   <button class="opt">25 points</button>
   <button class="opt">18 points</button>
   <div class="exp">Bottom-up growth is 18% and the target is 25%, so the gap is 70 units on a base of 1,000, or 7 growth points.</div>
+</div>
+`});
+</script>
+
+<script>
+chapter({part:"Part III · Strategy Frameworks", id:"pricing-strategy", num:"24", title:"Pricing Strategy: Value Metrics, Tiers, Elasticity and the Price Waterfall", mins:24, tag:"Framework · Pricing", html:`
+<p>Pricing is the fastest profit lever most companies have, and it is a recurring S&amp;O topic at all five target companies: Spotify plan prices by market, Datadog per-product pricing and enterprise discounts, Google Cloud commitments, Uber and DoorDash fees and memberships. Interviewers use pricing questions to see whether you can connect a price change to volume, mix, churn and margin at the same time, instead of stopping at "revenue goes up 10%". This chapter gives you four tools: a way to choose the pricing approach, the value metric, the breakeven math, and the price waterfall.</p>
+
+<h3>1 · Three ways to set a price</h3>
+<table>
+<tr><th>Approach</th><th>How it works</th><th>Strength</th><th>Trap</th></tr>
+<tr><td><b>Cost-plus</b></td><td>Unit cost plus a target markup</td><td>Simple; protects margin floor</td><td>Ignores what customers would pay; leaves money on the table for high-value products</td></tr>
+<tr><td><b>Competitive</b></td><td>Anchor to the closest alternative, then adjust for differences</td><td>Fast; reflects the market the buyer sees</td><td>Can start price wars; assumes your product equals theirs</td></tr>
+<tr><td><b>Value-based</b></td><td>Estimate the economic value to the customer, then capture a share of it</td><td>Highest long-run profit; aligns price with outcomes</td><td>Needs real customer research; harder to explain internally</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Rule of thumb</span>Use all three as boundaries. Cost sets the floor, the customer's value sets the ceiling, and competitors tell you where inside that range the buyer will compare. A good pricing answer names all three before choosing a number.</div>
+
+<h3>2 · The value metric: what you charge for</h3>
+<p>The <b>value metric</b> (or price metric) is the unit the price scales with. Picking it is often more important than picking the price level, because it decides how revenue grows as customers grow.</p>
+<table>
+<tr><th>Value metric</th><th>Example</th><th>Grows with</th><th>Risk</th></tr>
+<tr><td>Per seat or per user</td><td>Many SaaS tools; Spotify Family and Duo are fixed bundles of seats</td><td>Headcount</td><td>Seat sharing; revenue stalls if customer headcount shrinks</td></tr>
+<tr><td>Per unit of infrastructure or usage</td><td>Datadog infrastructure monitoring priced per host; logs priced by volume ingested and indexed</td><td>Customer workload</td><td>Bill shock and cost-optimization waves cut revenue</td></tr>
+<tr><td>Per transaction</td><td>Uber and DoorDash service and delivery fees, take rate on each order</td><td>Order volume</td><td>Fee sensitivity; every order shows the price</td></tr>
+<tr><td>Subscription with commitment</td><td>Google Cloud committed-use discounts; annual SaaS contracts</td><td>Committed spend</td><td>Underused commitments hurt renewals</td></tr>
+<tr><td>Membership fee</td><td>DashPass and Uber One, about 10 dollars a month in the US</td><td>Members, then orders per member</td><td>Subsidizing orders that would have happened anyway</td></tr>
+</table>
+<div class="callout"><span class="lbl">Test for a good value metric</span>(1) The customer agrees it tracks value they get. (2) It grows as they succeed. (3) They can predict their bill. (4) You can measure it reliably. Usage pricing usually wins on 1 and 2 and loses on 3, which is why usage-based companies add commitments, budgets and alerts.</div>
+
+<h3>3 · Tiers and fences</h3>
+<p>Most companies sell several versions at different prices so each segment pays close to what it values. This is <b>good-better-best</b> tiering. A <b>price fence</b> is the rule that keeps a high-value customer from buying the cheap version: student verification, ads in the free tier, a seat cap, a feature gate, or a regional price that only works with a local payment method.</p>
+<table>
+<tr><th>Tier design question</th><th>What to check</th></tr>
+<tr><td>Is the entry tier a door or a cannibal?</td><td>Share of new users who start there and later upgrade, versus share of paying users who downgrade into it</td></tr>
+<tr><td>Is the middle tier the default?</td><td>Most buyers should land in the middle; the top tier anchors it</td></tr>
+<tr><td>Are the fences hard to cross?</td><td>Rate of fence abuse (shared accounts, out-of-region payments)</td></tr>
+<tr><td>Does each step-up have one clear reason?</td><td>Interview churned and upgraded users; one sentence per tier</td></tr>
+</table>
+
+<h3>4 · The breakeven math for a price change</h3>
+<p>Every price increase loses some customers or volume. The question is how much volume you can lose before profit falls. The answer depends on how variable costs behave.</p>
+<pre><code>Case A: variable cost is fixed per unit
+  breakeven volume change = - dP / (CM% + dP)
+  (dP = price change as % of old price, CM% = old contribution margin %)
+
+Case B: variable cost scales with revenue (royalties, revenue share)
+  contribution margin % stays the same, so
+  breakeven volume change = - dP / (1 + dP)</code></pre>
+<div class="callout example"><span class="lbl">Worked example (illustrative numbers)</span>
+<p><b>Case A, a delivery fee.</b> Fee 10 dollars, variable cost 6 dollars, so contribution 4 dollars (40%). Raise the fee 10% to 11 dollars; contribution becomes 5 dollars. Breakeven volume = 4 / 5 = 80% of old volume. You can lose up to <b>20%</b> of orders before profit falls: -0.10 / (0.40 + 0.10) = -20%.</p>
+<p><b>Case B, a music subscription.</b> Price 10 dollars with royalties and other costs that scale with revenue, leaving a 33% margin. Raise to 11 dollars: contribution goes from 3.30 to 3.63 dollars, also +10%. Breakeven volume = 1 / 1.10 = 90.9%. You can lose only about <b>9%</b> of subscribers.</p>
+<p><b>So what:</b> the same 10% increase has twice the room for error when costs are fixed per unit. When costs scale with revenue, price increases are worth much less than they look, which is why subscription businesses that pay revenue-linked royalties watch churn so closely after every increase (see the <a onclick="show('spotify-deep-dive')">Spotify deep-dive</a>).</p>
+</div>
+
+<h3>5 · Elasticity and how to measure it</h3>
+<p><b>Price elasticity</b> is the percent change in volume divided by the percent change in price. Elasticity of -0.5 means a 10% price rise loses 5% of volume. For subscriptions, measure it in two places: <b>acquisition</b> (does conversion fall?) and <b>retention</b> (does churn rise?). The second is slower to show up and usually decides the answer.</p>
+<table>
+<tr><th>Method</th><th>When to use</th><th>Watch out for</th></tr>
+<tr><td>Randomized price test (A/B)</td><td>Digital products where you can show different prices to new users</td><td>Fairness and press risk; test on new users only; run long enough to see churn</td></tr>
+<tr><td>Market or geo test</td><td>Regional pricing (Spotify markets, a city for Uber or DoorDash fees)</td><td>Markets differ; use matched control markets and difference-in-differences</td></tr>
+<tr><td>Historical price changes</td><td>You already raised prices before</td><td>Other things changed at the same time (launches, seasonality, FX)</td></tr>
+<tr><td>Survey methods (Van Westendorp, conjoint)</td><td>New products with no price history</td><td>Stated willingness to pay is higher than real behavior; use as a range, not a point</td></tr>
+</table>
+<p>See <a onclick="show('experimentation-ab-testing')">Chapter 16</a> for test design and sample sizes.</p>
+
+<h3>6 · Practice: read out a price test</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"A subscription audio app tested a price of 11 versus 10 (local currency) for new users in one market. Per 1,000 trial visitors: control converted 5.0% with 3.0% monthly churn; the test arm converted 4.6% with 3.3% monthly churn. Gross margin is 33% and costs scale with revenue. Should we roll out the new price?"</div>
+<details><summary>Show the model answer: lifetime revenue per visitor</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<p><b>Step 1 · Pick the right unit.</b> Compare revenue per visitor over a fixed horizon, not price or conversion alone. Expected paid months in N months with monthly churn c = (1 - (1 - c)^N) / c.</p>
+<table>
+<tr><th>Metric</th><th>Control (10)</th><th>Test (11)</th><th>Change</th></tr>
+<tr><td>Subscribers per 1,000 visitors</td><td>50</td><td>46</td><td>-8%</td></tr>
+<tr><td>Paid months per sub, 12 months</td><td>10.21</td><td>10.04</td><td>-1.6%</td></tr>
+<tr><td>Revenue per 1,000 visitors, 12 months</td><td>5,103</td><td>5,082</td><td><b>-0.4%</b></td></tr>
+<tr><td>Paid months per sub, 24 months</td><td>17.29</td><td>16.76</td><td>-3.1%</td></tr>
+<tr><td>Revenue per 1,000 visitors, 24 months</td><td>8,643</td><td>8,480</td><td><b>-1.9%</b></td></tr>
+</table>
+<p><b>Step 2 · Read it.</b> Acquisition elasticity is about -0.8 (conversion -8% for price +10%). The higher churn compounds, so the gap widens with time. Because costs scale with revenue, gross profit moves the same way as revenue: the increase does not pay.</p>
+<p><b>Step 3 · Recommend.</b> Do not roll out a flat increase. Options worth testing next: raise the price only for the Family or Duo tier, where willingness to pay is often higher; keep the entry price and add an annual plan at a discount to cut churn; or raise the price for existing subscribers with grandfathering, where churn response is usually lower than for new users. Also check the confidence intervals: a 0.4 point conversion gap on a small sample may not be significant.</p>
+</div>
+</details>
+
+<h3>7 · The price waterfall: list price is not what you get</h3>
+<p>In enterprise sales (Datadog, Google Cloud), the price on the website is the start. Discounts and concessions are stacked on top, and S&amp;O or the <b>deal desk</b> owns the rules for them. The <b>pocket price</b> is what is left after all of them.</p>
+<div class="diagwrap">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <g fill="#58a6ff"><rect x="20" y="30" width="90" height="170"/></g>
+  <g fill="#f5a524">
+    <rect x="130" y="30" width="90" height="25"/>
+    <rect x="240" y="55" width="90" height="9"/>
+    <rect x="350" y="64" width="90" height="14"/>
+    <rect x="460" y="78" width="90" height="3"/>
+  </g>
+  <g fill="#3fb950"><rect x="570" y="81" width="90" height="119"/></g>
+  <line x1="10" y1="200" x2="680" y2="200" stroke="#93a1b3"/>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="65" y="22">100</text><text x="175" y="22">-15</text><text x="285" y="47">-5</text><text x="395" y="56">-8</text><text x="505" y="72">-2</text><text x="615" y="73">70</text>
+  </g>
+  <g fill="#93a1b3" text-anchor="middle" font-size="11">
+    <text x="65" y="218">List price</text>
+    <text x="175" y="218">Volume</text><text x="175" y="232">discount</text>
+    <text x="285" y="218">Multi-year</text><text x="285" y="232">discount</text>
+    <text x="395" y="218">Free credits</text><text x="395" y="232">and promos</text>
+    <text x="505" y="218">Payment</text><text x="505" y="232">terms</text>
+    <text x="615" y="218">Pocket price</text>
+  </g>
+</svg>
+</div>
+<p>Illustrative numbers. A 30-point leak from list to pocket is common in enterprise software. The S&amp;O job is to find where the leak is not buying anything: discounts given at quarter-end with no bigger commitment, credits that never convert to paid usage, or reps who discount the same amount on every deal.</p>
+<pre><code>-- Discount by rep and quarter week: is end-of-quarter discounting buying bigger deals?
+SELECT rep_id,
+       CASE WHEN week_of_quarter >= 12 THEN 'last 2 weeks' ELSE 'earlier' END AS timing,
+       COUNT(*)                                   AS deals,
+       AVG(1 - net_price / list_price)            AS avg_discount,
+       AVG(contract_months)                       AS avg_term,
+       AVG(committed_annual_spend)                AS avg_commit
+FROM closed_won_deals
+WHERE close_date >= DATE '2026-01-01'
+GROUP BY 1, 2
+ORDER BY rep_id, timing;</code></pre>
+
+<h3>8 · How pricing shows up at the target companies</h3>
+<table>
+<tr><th>Company</th><th>Pricing questions to prepare</th></tr>
+<tr><td>Spotify</td><td>Plan prices by market and tier, timing of increases, effect on churn and ARPU, revenue-linked royalties (Case B math).</td></tr>
+<tr><td>Datadog</td><td>Per-product value metrics, bill predictability versus usage growth, commitments and discounts, multi-product bundles that drive NRR.</td></tr>
+<tr><td>Google</td><td>Cloud committed-use discounts and enterprise deal structure; consumer subscription tiers such as Google One and AI plans.</td></tr>
+<tr><td>DoorDash</td><td>Delivery and service fees, small-order fees, DashPass price and benefits, merchant commission tiers.</td></tr>
+<tr><td>Uber</td><td>Dynamic (surge) pricing to balance supply and demand, upfront fares, Uber One price and benefits, membership bundles with partners.</td></tr>
+</table>
+
+<h3>9 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>"Raise price 10%, revenue grows 10%"</td><td>Model volume, churn and mix response; compute breakeven volume first.</td></tr>
+<tr><td>Measuring a price test only on conversion</td><td>Include retention and use revenue or gross profit per visitor over a fixed horizon.</td></tr>
+<tr><td>Same breakeven math for every business</td><td>Check whether costs are fixed per unit or scale with revenue.</td></tr>
+<tr><td>Arguing about the price level before the value metric</td><td>Agree what you charge for, then how much.</td></tr>
+<tr><td>Ignoring the waterfall</td><td>Track pocket price, not list price, and give every discount a reason and an owner.</td></tr>
+</table>
+
+<div class="quiz" data-a="1">
+  <div class="q">A product has a 25% contribution margin with variable cost fixed per unit. Price goes up 5%. Roughly how much volume can you lose before contribution profit falls?</div>
+  <button class="opt">5%</button>
+  <button class="opt">About 17%</button>
+  <button class="opt">25%</button>
+  <button class="opt">About 4.8%</button>
+  <div class="exp">Breakeven volume change = -dP / (CM% + dP) = -0.05 / (0.25 + 0.05) = about -16.7%. About 4.8% would be the answer if costs scaled with revenue.</div>
+</div>
+
+<div class="quiz" data-a="3">
+  <div class="q">Which is the best evidence that a subscription price increase worked?</div>
+  <button class="opt">ARPU rose 9% in the quarter after the increase</button>
+  <button class="opt">Conversion fell less than 10%</button>
+  <button class="opt">Survey respondents said the new price is fair</button>
+  <button class="opt">Gross profit per new visitor over 24 months is higher in the test arm than in control</button>
+  <div class="exp">ARPU and conversion each show one side of the trade-off, and surveys overstate willingness to pay. Profit per visitor over a long enough horizon captures acquisition, retention and margin together.</div>
 </div>
 `});
 </script>
