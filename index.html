@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-07 · run 23 · Spotify ad yield case</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-spotify-ad-yield')">25 Case: Spotify Ad Impressions Grow Faster Than Ad Revenue. Diagnose the Yield Gap.</a> (Part VII · Case Practice). It is anchored on the real Q3 2026 context (ad revenue EUR 482M, +9% constant currency, impressions up and pricing softer, growth led by the Ad Exchange and self-serve). It has clarifying questions, an ad revenue driver tree diagram, a data-request table, a worked price-volume-mix bridge (volume, mix and rate effects), an incremental-versus-cannibalization signal table, a hidden model answer, a rate-effect SQL query, an ads-versus-Premium trade-off table, common mistakes and two quizzes. Case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 9 terms (CPM, eCPM, fill rate, ad load, programmatic advertising, direct-sold advertising, floor price, private marketplace, price-volume-mix analysis).</li>
+  <li><b>News check:</b> no new earnings, pricing changes or reorgs found at Datadog, Spotify, Google, DoorDash or Uber since the last run. Datadog items (Bits AI and AI Control Plane, Gartner recognitions) were already logged. Uber hotel booking via Expedia for U.S. users, with Uber One discounts and 10% back in credits, dates from its April 2026 GO-GET event and is noted here for completeness. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm" target="_blank">Spotify Q3 2026 shareholder update</a> · <a href="https://ppc.land/spotifys-direct-ad-sales-drop-eur53m-as-biddable-channels-drive-9-growth/" target="_blank">PPC Land (Spotify ad channels)</a> · <a href="https://www.digitalmusicnews.com/2026/10/22/spotify-stock-q3-2026-earnings/" target="_blank">Digital Music News (Spotify Q3)</a> · <a href="https://skift.com/2026/04/29/uber-to-add-hotels-via-expedia-deal-with-vrbo-rentals-to-come/" target="_blank">Skift (Uber hotels)</a> · <a href="https://www.datadoghq.com/about/latest-news/press-releases/" target="_blank">Datadog newsroom</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-06 · run 22 · Pricing strategy framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('pricing-strategy')">24 Pricing Strategy: Value Metrics, Tiers, Elasticity and the Price Waterfall</a> (Part III · Strategy Frameworks). It has a cost-plus versus competitive versus value-based table, a value-metric table tied to all five target companies, tier and price-fence design checks, breakeven formulas for fixed-per-unit versus revenue-linked costs with a worked example, an elasticity measurement table, a hidden-answer price-test read-out (revenue per visitor over 12 and 24 months), a price waterfall diagram with a deal-desk discount SQL query, company angles, a common-mistakes table and two quizzes.</li>
@@ -1316,6 +1324,15 @@ var GLOSS = [
 ["Price waterfall","The step-down from list price through each discount and concession to the pocket price actually collected."],
 ["Pocket price","The net price a company keeps after all discounts, credits, promotions and payment-term costs."],
 ["Deal desk","The team that approves non-standard enterprise pricing and terms against discount guardrails."],
+["CPM","Cost per mille: the price an advertiser pays per 1,000 ad impressions."],
+["eCPM","Effective CPM: ad revenue divided by impressions, times 1,000. A blended eCPM mixes channels and formats, so it moves with mix as well as price."],
+["Fill rate","Share of available ad slots that are actually sold. Rising fill rate means new demand is using inventory that used to go unsold."],
+["Ad load","Number of ads (or ad minutes) per hour of listening or viewing. More ad load adds impressions but can hurt engagement."],
+["Programmatic advertising","Ad buying through automated systems and auctions (ad exchanges, demand-side platforms) instead of negotiated direct deals."],
+["Direct-sold advertising","Ad inventory sold by a sales team through negotiated deals, usually at higher CPMs with premium formats and guarantees."],
+["Floor price","Minimum bid an ad auction will accept for an impression; used to stop inventory from clearing too cheaply."],
+["Private marketplace (PMP)","An invite-only programmatic auction where selected buyers bid on premium inventory, often at negotiated floors."],
+["Price-volume-mix analysis","Splitting a revenue change into volume (how much more was sold), mix (what was sold) and rate (what each unit sold for)."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
  + GLOSS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).map(function(g){return '<div class="gterm" data-t="'+(g[0]+' '+g[1]).toLowerCase().replace(/"/g,'')+'"><b>'+g[0]+'</b> — '+g[1]+'</div>';}).join('') + '</div>';
@@ -4367,6 +4384,170 @@ ORDER BY rep_id, timing;</code></pre>
 `});
 </script>
 
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-spotify-ad-yield", num:"25", title:"Case: Spotify Ad Impressions Grow Faster Than Ad Revenue. Diagnose the Yield Gap.", mins:24, tag:"Case · Spotify · Price-Volume-Mix", html:`
+<p>Many S&amp;O problems look like "volume is up, but revenue is not keeping pace." The skill being tested is <b>price-volume-mix analysis</b>: split a revenue change into how much more you sold, what you sold, and what each unit sold for. Then decide whether the gap is a problem or a healthy side effect of a strategy. This case uses Spotify, where advertising is the smaller revenue line but the free tier is the main funnel into Premium.</p>
+
+<div class="callout"><span class="lbl">Context (real, as of Dec 2026)</span>In Q3 2026 Spotify reported ad-supported revenue of EUR 482M, up 10% (about 9% constant currency), after about 3% constant-currency growth in each of the first two quarters. Management said music ad growth came from more impressions sold, partly offset by lower pricing. Automated channels (the Spotify Ad Exchange and self-serve) drove most of the growth, while direct-sold revenue was reported to have declined. Ad-supported gross margin was 18.7%, against 34.5% for Premium. Management said it expects continued progress toward double-digit ad growth in Q4. See the Spotify deep-dive (chapter 07) for the full quarter.</div>
+
+<h3>The prompt</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You are on Spotify Strategy &amp; Operations supporting the Ads business. In one large market, ad impressions sold grew 18% year over year last quarter, but ad revenue grew only 9%. The head of Ads sales says programmatic is cheapening our inventory and wants to cap it. The head of Ad Exchange says direct sales is losing advertisers. Find out what is happening and recommend what to do." All numbers below are illustrative.</div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarify before you analyze</h3>
+<table>
+<tr><th>Question to ask</th><th>Why it matters</th></tr>
+<tr><td>Is revenue reported in local currency or euros?</td><td>FX can open a gap with no operational cause. Use constant currency.</td></tr>
+<tr><td>Impressions sold or impressions served?</td><td>Served includes house ads and unsold slots. The gap could be fill rate, not price.</td></tr>
+<tr><td>Which formats: audio, video, display, podcast?</td><td>Formats carry very different CPMs; a format shift looks like a price drop.</td></tr>
+<tr><td>Any change in ad load or frequency caps?</td><td>More ads per listening hour raises volume but can lower engagement and the value of each slot.</td></tr>
+<tr><td>What is the goal: ad revenue, ad gross profit, or total Spotify gross profit?</td><td>The free tier also feeds Premium. An ad tactic that slows Premium conversion can lose more than it gains.</td></tr>
+</table>
+
+<h3>2 · Build the driver tree</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 700 250" width="100%" style="max-width:700px;font-family:inherit;font-size:12px">
+  <g fill="none" stroke="#93a1b3" stroke-width="1.2">
+    <path d="M350 48 V70 H120 V92"/><path d="M350 70 H580 V92"/>
+    <path d="M120 128 V150 H50 V172"/><path d="M120 150 H190 V172"/>
+    <path d="M580 128 V150 H490 V172"/><path d="M580 150 H638 V172"/>
+  </g>
+  <g fill="#1f2a37" stroke="#58a6ff">
+    <rect x="260" y="12" width="180" height="36" rx="6"/>
+    <rect x="30" y="92" width="180" height="36" rx="6"/>
+    <rect x="490" y="92" width="180" height="36" rx="6"/>
+    <rect x="2" y="172" width="96" height="58" rx="6"/>
+    <rect x="132" y="172" width="116" height="58" rx="6"/>
+    <rect x="430" y="172" width="120" height="58" rx="6"/>
+    <rect x="580" y="172" width="116" height="58" rx="6"/>
+  </g>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="350" y="35">Ad revenue</text>
+    <text x="120" y="115">Impressions sold</text>
+    <text x="580" y="115">Blended eCPM / 1000</text>
+    <text x="50" y="192">Ad MAU x</text><text x="50" y="207">hours per MAU</text><text x="50" y="222">x ad load</text>
+    <text x="190" y="192">Fill rate</text><text x="190" y="207">(sold / available</text><text x="190" y="222">slots)</text>
+    <text x="490" y="192">Mix</text><text x="490" y="207">(channel, format,</text><text x="490" y="222">market)</text>
+    <text x="638" y="192">Like-for-like</text><text x="638" y="207">rate per channel</text><text x="638" y="222">(price)</text>
+  </g>
+</svg>
+</div>
+<p>Revenue up 9% on impressions up 18% means blended eCPM fell about 7.6% (1.09 / 1.18 = 0.924). The question is whether that drop is <b>mix</b> (selling more of a cheaper channel) or <b>rate</b> (each channel selling for less). The two have opposite fixes.</p>
+
+<h3>3 · The data you would ask for</h3>
+<table>
+<tr><th>Data</th><th>What it answers</th></tr>
+<tr><td>Impressions sold and revenue by channel (direct, programmatic guaranteed, open auction, self-serve), this year and last</td><td>Mix versus rate split</td></tr>
+<tr><td>Available slots and fill rate by channel</td><td>Is programmatic filling slots that would otherwise go unsold?</td></tr>
+<tr><td>Advertiser-level spend by channel, both years</td><td>Cannibalization: did direct advertisers move budget to cheaper programmatic buys?</td></tr>
+<tr><td>Floor prices and auction clearing prices</td><td>Are floors too low, letting bids clear below what direct buyers pay?</td></tr>
+<tr><td>Ad load, listening hours per ad MAU, free-to-Premium conversion</td><td>Did more ads per hour cost engagement or help conversion?</td></tr>
+<tr><td>Take rates and selling costs by channel</td><td>Ad gross profit, not just revenue, by channel</td></tr>
+</table>
+
+<h3>4 · Worked numbers (illustrative)</h3>
+<table>
+<tr><th>Channel</th><th>LY impressions</th><th>LY eCPM</th><th>LY revenue</th><th>TY impressions</th><th>TY eCPM</th><th>TY revenue</th></tr>
+<tr><td>Direct-sold</td><td>7.00B</td><td>$20.00</td><td>$140.0M</td><td>7.08B</td><td>$19.80</td><td>$140.2M</td></tr>
+<tr><td>Programmatic and self-serve</td><td>3.00B</td><td>$9.00</td><td>$27.0M</td><td>4.72B</td><td>$9.00</td><td>$42.5M</td></tr>
+<tr><td><b>Total</b></td><td>10.00B</td><td>$16.70</td><td>$167.0M</td><td>11.80B (+18%)</td><td>$15.48 (-7.3%)</td><td>$182.7M (+9.4%)</td></tr>
+</table>
+<p>Direct went from 70% to 60% of impressions. Now split the $15.7M revenue increase into three effects.</p>
+<pre><code>Volume effect = (TY impressions - LY impressions) x LY blended eCPM
+              = 1.80B x $16.70 / 1000                     = +$30.1M
+Mix effect    = TY impressions x (TY eCPM at LY rates - LY blended eCPM)
+   TY eCPM at LY rates = 0.60 x $20.00 + 0.40 x $9.00     = $15.60
+              = 11.80B x ($15.60 - $16.70) / 1000         = -$13.0M
+Rate effect   = TY impressions x (TY actual eCPM - TY eCPM at LY rates)
+              = 11.80B x ($15.48 - $15.60) / 1000         = -$1.4M
+Check: 167.0 + 30.1 - 13.0 - 1.4 = 182.7</code></pre>
+<div class="callout example"><span class="lbl">Worked read-out</span>Of the 7.3% drop in blended eCPM, about 90% is mix and only about 10% is rate. Direct prices are down 1% and programmatic prices are flat. So "programmatic is cheapening our inventory" is mostly wrong as stated: each channel holds its price. What changed is that nearly all the growth came through the cheaper channel. The real question is whether those 1.72B extra programmatic impressions were <b>incremental</b> (slots that would have gone unsold) or <b>cannibalized</b> (direct buyers moving budget to cheaper buys).</div>
+
+<h3>5 · Incremental or cannibalized?</h3>
+<p>Suppose the advertiser-level data shows: 75% of new programmatic spend came from advertisers who never bought direct in this market, and fill rate on available slots rose from 62% to 71%. The other 25% (about $3.9M) came from direct advertisers who cut direct spend by a similar number of impressions.</p>
+<table>
+<tr><th>Signal</th><th>Points to incremental</th><th>Points to cannibalization</th></tr>
+<tr><td>Fill rate</td><td>Rising: new demand fills empty slots</td><td>Flat: same slots, cheaper buyer</td></tr>
+<tr><td>Advertiser overlap</td><td>New advertisers, long-tail and SMB</td><td>Same brands, shifting budget</td></tr>
+<tr><td>Direct volume</td><td>Stable</td><td>Falling as programmatic rises</td></tr>
+<tr><td>Clearing price versus direct rate</td><td>Far below; different buyer type</td><td>Close to direct; buyers arbitraging</td></tr>
+</table>
+
+<details><summary>Show model answer</summary>
+<p><b>Diagnosis:</b> the yield gap is mostly healthy mix. Programmatic and self-serve are selling inventory that used to go unsold (fill rate up 9 points) to advertisers the direct team never reached. Each channel holds its price. About a quarter of the programmatic growth is budget leaving direct: about $3.9M a quarter at programmatic rates for impressions that would have earned about $8.7M at direct rates. That leak, about $4.8M a quarter, is the part worth fixing.</p>
+<p><b>Do not:</b> cap programmatic. That gives up about $11.6M a quarter of incremental revenue (75% of the $15.5M programmatic growth) to protect a $4.8M leak.</p>
+<p><b>Recommend:</b></p>
+<ul>
+  <li><b>Set floor prices by segment</b> so auction bids for premium audiences and formats cannot clear far below the direct rate.</li>
+  <li><b>Move overlapping brands to private marketplaces or programmatic guaranteed deals</b> at negotiated rates, so they buy the way they want without getting open-auction prices.</li>
+  <li><b>Give direct sales a reason to exist:</b> premium formats (video, podcast host-read, sponsorships), first-party audience targeting and measurement that open auction cannot match.</li>
+  <li><b>Change the scorecard:</b> track revenue per ad MAU and revenue per available slot (yield), not blended eCPM, which drops whenever a cheaper channel grows.</li>
+  <li><b>Guardrails:</b> hold ad load and frequency caps flat while testing floors, and watch listening hours per ad MAU and free-to-Premium conversion.</li>
+</ul>
+<p><b>Next 30 days:</b> floor-price test in two matched markets, a weekly advertiser-level cannibalization report in the WBR, and a direct-sales comp pilot that credits private-marketplace deals to the direct team.</p>
+</details>
+
+<h3>6 · SQL: rate effect by channel</h3>
+<pre><code>WITH q AS (
+  SELECT channel,
+         SUM(CASE WHEN fiscal_year = 2025 THEN impressions END) AS ly_imp,
+         SUM(CASE WHEN fiscal_year = 2025 THEN revenue END)     AS ly_rev,
+         SUM(CASE WHEN fiscal_year = 2026 THEN impressions END) AS ty_imp,
+         SUM(CASE WHEN fiscal_year = 2026 THEN revenue END)     AS ty_rev
+  FROM ad_delivery_daily
+  WHERE market = 'XX' AND fiscal_quarter = 3
+  GROUP BY channel
+)
+SELECT channel,
+       ly_rev / ly_imp * 1000                        AS ly_ecpm,
+       ty_rev / ty_imp * 1000                        AS ty_ecpm,
+       ly_imp / SUM(ly_imp) OVER ()                  AS ly_share,
+       ty_imp / SUM(ty_imp) OVER ()                  AS ty_share,
+       ty_imp * (ty_rev / ty_imp - ly_rev / ly_imp)  AS rate_effect
+FROM q;</code></pre>
+<p>Sum the per-channel rate effects for the total rate effect. Volume and mix then come from the totals, as in the worked numbers.</p>
+
+<h3>7 · The bigger trade-off: ads versus Premium</h3>
+<table>
+<tr><th>Lever</th><th>Ad revenue effect</th><th>Premium effect</th></tr>
+<tr><td>Raise ad load</td><td>More impressions, lower value per slot</td><td>Can raise conversion (more reason to pay) or lower engagement and the long-run funnel</td></tr>
+<tr><td>Better targeting and measurement</td><td>Higher CPM on the same impressions</td><td>Neutral</td></tr>
+<tr><td>Grow ad MAU in emerging markets</td><td>Volume at low CPMs</td><td>Larger future Premium funnel</td></tr>
+<tr><td>Fewer ads for highly engaged free users</td><td>Fewer impressions</td><td>Can lift conversion; test it</td></tr>
+</table>
+<p>At 18.7% ad-supported gross margin versus 34.5% Premium, one extra Premium conversion is often worth more than many extra impressions. Read any ad-load change on total gross profit per free user, with Premium conversion as a guardrail.</p>
+
+<h3>8 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Calling a blended CPM drop a price drop</td><td>Split mix and rate before blaming anyone.</td></tr>
+<tr><td>Capping the cheap channel</td><td>Test whether its volume is incremental first; fill rate is the tell.</td></tr>
+<tr><td>Using served instead of sold impressions</td><td>Agree the definition before comparing years.</td></tr>
+<tr><td>Ignoring currency</td><td>Use constant currency for the diagnosis.</td></tr>
+<tr><td>Optimizing ad revenue alone</td><td>Use total gross profit per free user, with Premium conversion as a guardrail.</td></tr>
+</table>
+
+<div class="quiz" data-a="2">
+  <div class="q">Impressions sold grew 18% and revenue grew 9%. Each channel kept its price, but the cheaper channel grew fastest. What explains most of the gap?</div>
+  <button class="opt">Rate effect</button>
+  <button class="opt">Volume effect</button>
+  <button class="opt">Mix effect</button>
+  <button class="opt">Currency effect</button>
+  <div class="exp">When like-for-like prices hold but share shifts to a lower-priced channel, blended eCPM falls through mix. The volume effect is positive and adds revenue.</div>
+</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">Which single data point best tells you programmatic growth is incremental rather than cannibalizing direct?</div>
+  <button class="opt">Programmatic eCPM is below direct eCPM</button>
+  <button class="opt">Fill rate on available slots rose while direct volume held steady</button>
+  <button class="opt">Programmatic revenue grew faster than direct</button>
+  <button class="opt">Total ad revenue grew</button>
+  <div class="exp">Rising fill rate with stable direct volume means programmatic sold slots that used to go unsold. The other three are true in both the incremental and the cannibalization story.</div>
+</div>
+<p style="font-size:12.5px;color:var(--muted)">Sources for the real context: Spotify Q3 2026 shareholder update (see chapter 07), PPC Land and Digital Music News coverage. Links in the Changelog entry for 2026-12-07. All case numbers are illustrative.</p>
+`});
+</script>
 <script id="boot-script">
 /* boot: order chapters by Part then num, build nav, measure, show */
 window.addEventListener('load',()=>{ sortChapters(); buildNav(); measurePages();
