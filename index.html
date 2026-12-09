@@ -481,6 +481,15 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-08 · run 24 · Spotify 2030 plan deep-dive</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('spotify-2030-plan')">26 Spotify&#39;s 2030 Plan: Reading an Investor Day Like an S&amp;O Operator</a> (Part VI · Company Deep-Dives). It covers the real May 2026 Investor Day targets (mid-teens revenue CAGR, 35% to 40% gross margin, operating margin above 20% by 2030), a growth-multiple formula, a worked 2025 to 2030 margin bridge on an illustrative base, an opex sensitivity table, a subscribers x ARPU decomposition, a target-tree diagram, a gross margin lever table, a hidden-answer practice prompt, a glide-path SQL query and two quizzes.</li>
+  <li><b>Freshened:</b> chapter 07 (Spotify deep-dive) now has a callout with the 2030 targets next to the Q3 2026 numbers.</li>
+  <li><b>Glossary:</b> added 8 terms (Investor Day, CAGR, long-range plan, margin bridge, glide path, add-on tier, re-plan trigger, Large Taste Model).</li>
+  <li><b>News check:</b> no new earnings, pricing changes or reorgs found at Datadog, Spotify, Google, DoorDash or Uber since the last run. The Spotify Investor Day (May 21, 2026) had not been logged before and is now covered. Note the user goal is reported two ways: press says 1 billion active users by 2030, while the company release says it has conviction in one day reaching 1 billion subscribers.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://newsroom.spotify.com/2026-05-21/investor-day-recap/" target="_blank">Spotify newsroom (Investor Day recap)</a> · <a href="https://fortune.com/2026/05/26/spotify-aim-1-billion-users-20-percent-operating-margins-2030-cfo/" target="_blank">Fortune (Spotify CFO)</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/spotify-sets-2030-financial-targets-163600177.html" target="_blank">Proactive via Yahoo Finance</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-07 · run 23 · Spotify ad yield case</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-spotify-ad-yield')">25 Case: Spotify Ad Impressions Grow Faster Than Ad Revenue. Diagnose the Yield Gap.</a> (Part VII · Case Practice). It is anchored on the real Q3 2026 context (ad revenue EUR 482M, +9% constant currency, impressions up and pricing softer, growth led by the Ad Exchange and self-serve). It has clarifying questions, an ad revenue driver tree diagram, a data-request table, a worked price-volume-mix bridge (volume, mix and rate effects), an incremental-versus-cannibalization signal table, a hidden model answer, a rate-effect SQL query, an ads-versus-Premium trade-off table, common mistakes and two quizzes. Case numbers are illustrative.</li>
@@ -1092,6 +1101,14 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Investor Day","An event where a public company states long-range financial targets and strategy to investors; Spotify held its third on May 21, 2026."],
+["CAGR","Compound annual growth rate: the steady yearly rate that turns a start value into an end value, equal to (end / start) ^ (1 / years) - 1."],
+["Long-range plan (LRP)","A multi-year financial plan, often three to five years, that annual budgets and OKRs are cascaded from."],
+["Margin bridge","A walk from one margin to another that attributes the change to drivers such as gross margin, opex leverage and mix."],
+["Glide path","Yearly or quarterly checkpoints between today and a long-range target, so a miss is visible early."],
+["Add-on tier","A paid extra sold on top of a base subscription, such as Audiobooks+ on Spotify Premium; it raises ARPU without a headline price increase."],
+["Re-plan trigger","A threshold agreed in advance that forces a plan to be revisited, for example two quarters of growth below a floor."],
+["Large Taste Model","The name Spotify uses for its proprietary AI model of listener taste, trained on behavioral signals across music, podcasts and audiobooks."],
 ["Freemium","Model where a free tier (often ad-supported) acquires users who are later converted to a paid tier; Spotify runs this."],
 ["Ad-supported MAU","Monthly active users on a free, ad-funded tier; Spotify reports these separately from Premium subscribers."],
 ["Price elasticity","Percent change in quantity demanded (or subscribers retained) per percent change in price."],
@@ -1850,6 +1867,8 @@ chapter({part:"Part VI · Company Deep-Dives", id:"spotify-deep-dive", num:"07",
 <tr><td>Q4 2026 guide</td><td>818M MAU; 316M subs; revenue EUR 5.2B; gross margin 33.8%; operating income EUR 820M</td><td></td></tr>
 </table>
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm" target="_blank">Spotify Q3 2026 shareholder update (SEC 6-K exhibit 99.1)</a> · <a href="https://musicbusinessworldwide.com/spotify-is-on-course-for-a-3-3b-annual-operating-profit-in-2026-after-adding-6m-subscribers-in-q3" target="_blank">Music Business Worldwide</a>. Social charges (Swedish payroll taxes on equity awards) move with the share price and can swing operating income by tens of millions of euros versus guidance.</p>
+
+<div class="callout tip"><span class="lbl">2030 targets (Investor Day, May 21, 2026)</span>Management set 2030 targets of a mid-teens revenue CAGR, a 35% to 40% gross margin and an operating margin above 20%, up from about 32% and 13% in 2025. Against those, the Q3 2026 margins above (33.0% gross, 13.5% operating) show the gap still to close. Chapter <a onclick="show('spotify-2030-plan')">26</a> turns these targets into a margin bridge and opex sensitivity.</div>
 
 <h3>How to read the Spotify P&amp;L</h3>
 <table>
@@ -4546,6 +4565,158 @@ FROM q;</code></pre>
   <div class="exp">Rising fill rate with stable direct volume means programmatic sold slots that used to go unsold. The other three are true in both the incremental and the cannibalization story.</div>
 </div>
 <p style="font-size:12.5px;color:var(--muted)">Sources for the real context: Spotify Q3 2026 shareholder update (see chapter 07), PPC Land and Digital Music News coverage. Links in the Changelog entry for 2026-12-07. All case numbers are illustrative.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VI · Company Deep-Dives", id:"spotify-2030-plan", num:"26", title:"Spotify's 2030 Plan: Reading an Investor Day Like an S&O Operator", mins:22, tag:"Company · Spotify · Long-Range Plan", html:`
+<p>Once every few years a public company holds an <b>Investor Day</b>: a half-day where leadership states long-range targets and the story behind them. For an S&amp;O operator inside the company, those targets become the job. Every annual plan, headcount request and business case for the next five years gets judged against them. This chapter uses Spotify's May 2026 Investor Day to practice the core skill: <b>turn a headline target into the math of what must be true</b>, then into owners and metrics.</p>
+
+<div class="callout"><span class="lbl">Context (real, as of Dec 2026)</span>Spotify held its third Investor Day in New York on May 21, 2026, its first since 2022 and the first led by co-CEOs Alex Norström and Gustav Söderström. CFO Christian Luiga set 2030 targets of a mid-teens revenue CAGR (constant currency, per press coverage), a 35% to 40% gross margin and an operating margin above 20%. The stock rose about 15% intraday. Chapter 07 has the latest quarterly numbers; this chapter is about the plan.</div>
+
+<h3>1 · What was actually said</h3>
+<table>
+<tr><th>Item</th><th>Starting point</th><th>Target / statement</th><th>Source type</th></tr>
+<tr><td>Revenue growth</td><td>About 18% FX-neutral revenue CAGR since 2022</td><td>Mid-teens CAGR through 2030</td><td>Company</td></tr>
+<tr><td>Gross margin</td><td>About 32% (2025)</td><td>35% to 40% by 2030</td><td>Company (baseline per press)</td></tr>
+<tr><td>Operating margin</td><td>About 13% (2025); 18+ points of expansion since 2022</td><td>Above 20% by 2030</td><td>Company (baseline per press)</td></tr>
+<tr><td>Free cash flow</td><td>Nearly EUR 3B in 2025</td><td>"Strong growth" (no number)</td><td>Company</td></tr>
+<tr><td>Users</td><td>761M MAU, 184 markets, nearly 300M subscribers, 483M on Free (Q1 2026)</td><td>1B active users by the end of the decade (press); "one day" 1B subscribers (company)</td><td>Mixed</td></tr>
+<tr><td>Payouts to music industry</td><td>More than $11B in 2025, up more than 10%</td><td>n/a</td><td>Company</td></tr>
+</table>
+<p>New products named on the day: <b>Reserved</b> (concert tickets held for engaged Premium fans, launch partner Live Nation), a paid <b>Remix</b> add-on for covers and remixes built with Universal Music, <b>Audiobooks+</b> add-on tiers (on track for about $100M ARR in July 2026), creator memberships for podcasts, and AI features powered by a proprietary <b>Large Taste Model</b> trained on what Spotify calls 3.4 trillion daily taste signals.</p>
+
+<div class="callout warn"><span class="lbl">Read the fine print</span>Notice the user target is stated differently across sources: press reported "1 billion active users by 2030," while the company release spoke of conviction in "one day" reaching 1 billion subscribers. In a real memo, quote the primary source and flag the gap. Getting this wrong in an interview signals sloppy sourcing.</div>
+
+<h3>2 · Turn the targets into "what must be true"</h3>
+<p>Targets are stated as rates and margins. An operator converts them into absolute numbers, because budgets and headcount are absolute. The tool is a compound growth multiplier:</p>
+<pre><code>Growth multiple over n years = (1 + CAGR) ^ n
+  12% for 5 years -> 1.76x
+  14% for 5 years -> 1.93x
+  15% for 5 years -> 2.01x
+Implied CAGR from a multiple = multiple ^ (1/n) - 1</code></pre>
+
+<div class="callout example"><span class="lbl">Worked example · The 2025 to 2030 margin bridge (illustrative base)</span>
+<p>Use a round illustrative 2025 base of EUR 17B revenue (close to Spotify's actual scale), 32% gross margin and 13% operating margin. Assume 15% revenue CAGR and a 37.5% gross margin (midpoint) in 2030.</p>
+<table>
+<tr><th>Line</th><th>2025 (illustrative)</th><th>2030 (target case)</th><th>Multiple</th></tr>
+<tr><td>Revenue</td><td>EUR 17.0B</td><td>EUR 34.2B (17 x 2.01)</td><td>2.01x</td></tr>
+<tr><td>Gross profit</td><td>EUR 5.44B (32%)</td><td>EUR 12.8B (37.5%)</td><td>2.36x</td></tr>
+<tr><td>Operating expense</td><td>EUR 3.23B (19.0% of revenue)</td><td>EUR 5.99B (17.5%)</td><td>1.85x</td></tr>
+<tr><td>Operating income</td><td>EUR 2.21B (13%)</td><td>EUR 6.84B (20%)</td><td>3.1x</td></tr>
+</table>
+<p><b>Margin bridge, 13% to 20% (+7 points):</b> +5.5 points from gross margin (32% to 37.5%) and +1.5 points from opex leverage (19.0% to 17.5% of revenue).</p>
+<p><b>The operator insight:</b> opex can still grow about 13% a year (1.85 ^ 0.2 - 1). The plan is not "cut costs." It is "grow spend a couple of points slower than revenue, and lift gross margin." Most of the margin story sits in gross margin, so that is where the S&amp;O scrutiny goes.</p>
+</div>
+
+<h4>Sensitivity: how much opex room each gross margin buys</h4>
+<p>Hold revenue at 15% CAGR and operating margin at exactly 20%. Opex as a share of revenue equals gross margin minus 20%.</p>
+<table>
+<tr><th>2030 gross margin</th><th>Opex % of revenue</th><th>2030 opex (EUR)</th><th>Allowed opex CAGR</th></tr>
+<tr><td>35% (low end)</td><td>15.0%</td><td>5.13B</td><td>about 9.7%</td></tr>
+<tr><td>37.5% (mid)</td><td>17.5%</td><td>5.99B</td><td>about 13.1%</td></tr>
+<tr><td>40% (high end)</td><td>20.0%</td><td>6.84B</td><td>about 16.2%</td></tr>
+</table>
+<p>Read it this way: if gross margin stalls at the low end, every department lives on single-digit budget growth while revenue grows mid-teens. That is a very different company to work in. This is why S&amp;O teams track gross margin levers as closely as the finance team does.</p>
+
+<h3>3 · Decompose revenue: subscribers x ARPU</h3>
+<p>Premium is roughly 90% of Spotify revenue (EUR 4.49B of 4.97B in Q3 2026). Doubling revenue by 2030 means Premium revenue roughly doubles, and Premium revenue is subscribers x ARPU.</p>
+<table>
+<tr><th>Subscriber CAGR</th><th>Subscriber multiple (5 yrs)</th><th>ARPU multiple needed for 2.01x</th><th>Implied ARPU CAGR</th></tr>
+<tr><td>8%</td><td>1.47x</td><td>1.37x</td><td>about 6.5%</td></tr>
+<tr><td>10%</td><td>1.61x</td><td>1.25x</td><td>about 4.5%</td></tr>
+<tr><td>12%</td><td>1.76x</td><td>1.14x</td><td>about 2.7%</td></tr>
+</table>
+<p>Recent context: Q3 2026 subscribers grew 9% and ARPU 7.5% in constant currency, so the plan is consistent with the recent run rate if both hold. The strategic risk is that subscriber growth comes mostly from lower-priced markets (which drags blended ARPU through market mix), so ARPU must come from price increases, plan mix and <b>add-ons</b> such as Audiobooks+ and Remix.</p>
+
+<div class="diagwrap">
+<svg viewBox="0 0 700 230" width="100%" style="max-width:700px;font-family:inherit;font-size:12px">
+  <g fill="none" stroke="#93a1b3" stroke-width="1.2">
+    <path d="M350 48 V68 H140 V88"/><path d="M350 68 H560 V88"/>
+    <path d="M140 124 V144 H70 V164"/><path d="M140 144 H210 V164"/>
+    <path d="M560 124 V144 H490 V164"/><path d="M560 144 H630 V164"/>
+  </g>
+  <g fill="#1f2a37" stroke="#58a6ff">
+    <rect x="245" y="12" width="210" height="36" rx="6"/>
+    <rect x="40" y="88" width="200" height="36" rx="6"/>
+    <rect x="460" y="88" width="200" height="36" rx="6"/>
+    <rect x="10" y="164" width="120" height="52" rx="6"/>
+    <rect x="150" y="164" width="120" height="52" rx="6"/>
+    <rect x="430" y="164" width="120" height="52" rx="6"/>
+    <rect x="570" y="164" width="120" height="52" rx="6"/>
+  </g>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="350" y="35">2030 operating margin above 20%</text>
+    <text x="140" y="111">Gross margin 35 to 40%</text>
+    <text x="560" y="111">Opex leverage</text>
+    <text x="70" y="185">Content cost mix</text><text x="70" y="201">(podcasts, books)</text>
+    <text x="210" y="185">Marketplace and</text><text x="210" y="201">add-on revenue</text>
+    <text x="490" y="185">AI-assisted</text><text x="490" y="201">productivity</text>
+    <text x="630" y="185">Marketing and</text><text x="630" y="201">G&amp;A discipline</text>
+  </g>
+</svg>
+<div style="font-size:12px;color:var(--muted)">Target tree: each leaf becomes a workstream with an owner and a KPI in the WBR.</div>
+</div>
+
+<h3>4 · Where the gross margin points come from</h3>
+<table>
+<tr><th>Lever</th><th>Why it moves margin</th><th>Metric an S&amp;O team would track</th></tr>
+<tr><td>Price increases</td><td>Lifts revenue, but most music royalties scale as a share of revenue, so the music margin in percent moves less than people expect</td><td>ARPU by market, churn after price change</td></tr>
+<tr><td>Non-music content</td><td>Podcasts are in their second year of profitability; audiobooks and video podcasts have a different cost structure from music licensing</td><td>Gross margin by content type, hours mix</td></tr>
+<tr><td>Marketplace</td><td>Tools sold to labels and artists (promotion and discovery products) carry little content cost; company says marketplace gross profit in 2025 was about 4x 2021</td><td>Marketplace gross profit, participating labels</td></tr>
+<tr><td>Add-ons</td><td>Audiobooks+ and Remix are sold on top of Premium; analyst coverage reports Remix as margin neutral to accretive</td><td>Add-on attach rate, add-on ARR</td></tr>
+<tr><td>Ads rebuild</td><td>Ad-supported gross margin (18.7% in Q3 2026) is far below Premium (34.5%), so better ad yield lifts the blend</td><td>Ad gross margin, eCPM, fill rate (see chapter 25)</td></tr>
+</table>
+
+<div class="callout tip"><span class="lbl">How S&amp;O uses a long-range plan</span>
+<ul>
+<li><b>Cascade:</b> 2030 target to an annual plan, to quarterly OKRs per business line (see chapter 23).</li>
+<li><b>Glide path:</b> set a yearly checkpoint for each driver (for example gross margin up about 1 point a year) so a miss shows up in year one, not year four.</li>
+<li><b>Investment screen:</b> every new bet is asked "is this accretive to the 2030 margin, or does it need a growth case big enough to pay for its dilution?"</li>
+<li><b>Re-plan triggers:</b> agree in advance what would make you change the plan (for example two quarters of subscriber growth below 7%).</li>
+</ul></div>
+
+<h3>5 · Practice prompt</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You are on Spotify S&amp;O. It is late 2027. Gross margin is tracking toward 35%, not 37.5%. The CFO asks: can we still hit an operating margin above 20% in 2030, and what would that require of the rest of the company? Take 10 minutes." (Illustrative scenario.)</div>
+${TOOLS.caseTimer()}
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Answer first:</b> yes, but only if opex grows about 9.7% a year instead of about 13%, which is roughly EUR 0.9B less annual opex in 2030 (5.13B versus 5.99B on the illustrative base). That is a big change to plan, so pair a cost path with a margin-recovery path.</p>
+<p><b>Path A, protect margin through opex:</b> hold headcount growth near flat and fund growth through AI productivity (the company says 99% of its engineers use AI weekly); shift marketing toward lower-CAC channels; consolidate overlapping tools and vendors.</p>
+<p><b>Path B, recover gross margin:</b> accelerate add-on attach (Audiobooks+, Remix), grow marketplace revenue, and lift ad gross margin through yield. Each extra point of gross margin buys back about EUR 0.34B of opex room in 2030.</p>
+<p><b>Recommend:</b> a blend. Target 36.5% gross margin through levers already in market, and opex growth near 12%. Report both against yearly checkpoints in the QBR, with an agreed trigger for deeper cost action if gross margin is below 35.5% at end of 2028.</p>
+<p><b>Common mistakes:</b> treating the targets as independent (they are linked by gross margin minus opex); forgetting that revenue still doubles, so opex in euros still grows a lot; recommending price increases alone as the margin fix.</p>
+</div>
+</details>
+
+<pre><code>-- Glide-path tracker: actual vs plan gross margin by year and lever (illustrative schema)
+SELECT fiscal_year,
+       lever,
+       SUM(gross_profit) / NULLIF(SUM(revenue), 0)                AS actual_gm,
+       MAX(plan_gm)                                               AS plan_gm,
+       SUM(gross_profit) / NULLIF(SUM(revenue), 0) - MAX(plan_gm) AS gap_pts
+FROM finance.gm_by_lever
+GROUP BY fiscal_year, lever
+ORDER BY fiscal_year, gap_pts;</code></pre>
+
+<div class="quiz" data-a="2">
+  <div class="q">Revenue grows 15% a year for 5 years, gross margin rises from 32% to 35%, and operating margin must rise from 13% to 20%. About how fast can opex grow each year?</div>
+  <button class="opt">About 15%, same as revenue</button>
+  <button class="opt">About 13%</button>
+  <button class="opt">About 10%</button>
+  <button class="opt">Opex must shrink</button>
+  <div class="exp">Opex goes from 19% of revenue (32 - 13) to 15% (35 - 20). On a revenue multiple of 2.01x, opex grows 2.01 x 15/19 = 1.59x, which is about 9.7% a year.</div>
+</div>
+
+<div class="quiz" data-a="0">
+  <div class="q">Why does a Premium price increase usually do less for Spotify gross margin percent than for revenue?</div>
+  <button class="opt">Most music royalties are paid as a share of revenue, so cost rises with price</button>
+  <button class="opt">Price increases always raise churn above breakeven</button>
+  <button class="opt">Gross margin excludes subscription revenue</button>
+  <button class="opt">Price increases only apply to the Free tier</button>
+  <div class="exp">When the main cost is a percentage of revenue, raising price raises cost almost in step, so the margin percent barely moves. Margin expansion needs revenue lines with a different cost structure.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://newsroom.spotify.com/2026-05-21/investor-day-recap/" target="_blank">Spotify newsroom, Investor Day 2026 recap</a> · <a href="https://fortune.com/2026/05/26/spotify-aim-1-billion-users-20-percent-operating-margins-2030-cfo/" target="_blank">Fortune (CFO interview)</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/spotify-sets-2030-financial-targets-163600177.html" target="_blank">Proactive via Yahoo Finance (2025 margin baselines, analyst views)</a> · Q3 2026 figures from the Spotify shareholder update cited in chapter 07. The EUR 17B 2025 base and all 2027 to 2030 figures are illustrative.</p>
 `});
 </script>
 <script id="boot-script">
