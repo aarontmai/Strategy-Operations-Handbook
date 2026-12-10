@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-09 · run 25 · Cohort analysis framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('cohort-analysis')">27 Cohort Analysis: Retention Triangles, Curve Shapes and Cohort LTV</a> (Part II · Analytics &amp; Metrics). It has a cohort-type chooser table, a worked cohort triangle read three ways (rows, columns, diagonals), a retention curve shape diagram with an operator-move table, a worked cohort payback build from the curve (about 13 months), a mix-shift example where every channel improves but the blend falls, triangle SQL, a table of how the five target companies cut cohorts, a hidden-answer tenure-mix practice (membership frequency), a common-mistakes table and two quizzes. All numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 9 terms (acquisition cohort, behavioral cohort, cohort triangle, terminal retention, smile curve, calendar effect, tenure mix, orders per original customer, survivorship bias).</li>
+  <li><b>News check:</b> no new earnings, pricing changes or reorgs found at Datadog, Spotify, Google, DoorDash or Uber since the last run. Items surfaced (Spotify Wrapped 2026 on Dec 2, Datadog Gartner recognitions, Uber hotel booking via Expedia, DoorDash Q3 2026 results and the Instacart agreement) were already logged. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources checked: <a href="https://www.datadoghq.com/newsroom/press-releases/" target="_blank">Datadog newsroom</a> · <a href="https://www.morningstar.com/news/business-wire/20261029344001/doordash-releases-third-quarter-2026-financial-results" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://www.techloy.com/brief/spotify-wrapped-2026-launch-date-revealed-12njgtp/" target="_blank">Techloy (Spotify Wrapped 2026)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-08 · run 24 · Spotify 2030 plan deep-dive</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('spotify-2030-plan')">26 Spotify&#39;s 2030 Plan: Reading an Investor Day Like an S&amp;O Operator</a> (Part VI · Company Deep-Dives). It covers the real May 2026 Investor Day targets (mid-teens revenue CAGR, 35% to 40% gross margin, operating margin above 20% by 2030), a growth-multiple formula, a worked 2025 to 2030 margin bridge on an illustrative base, an opex sensitivity table, a subscribers x ARPU decomposition, a target-tree diagram, a gross margin lever table, a hidden-answer practice prompt, a glide-path SQL query and two quizzes.</li>
@@ -1101,6 +1109,15 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Acquisition cohort","A group of customers defined by the month or week they first bought, signed up or contracted, followed over time."],
+["Behavioral cohort","A group of customers defined by an early action (for example adopting two products in 30 days), used to find behaviors that predict long-run value."],
+["Cohort triangle","A table with cohorts as rows and months since start as columns; rows show the curve, columns show cohort quality, diagonals show calendar effects."],
+["Terminal retention","The level where a retention curve flattens; it sets most of the long-run value of a cohort."],
+["Smile curve","A revenue retention curve that dips early and then rises above its low because surviving customers expand spend."],
+["Calendar effect","A change that hits every cohort in the same calendar month, such as an outage, holiday or price change; it shows up along a diagonal of the cohort triangle."],
+["Tenure mix","The share of active customers or members in each tenure band; a shift toward new members can lower blended frequency with no change in behavior."],
+["Orders per original customer","Activity in a period divided by the starting size of the cohort; it captures both churn and frequency in one number and avoids survivorship bias."],
+["Survivorship bias","Drawing conclusions only from customers who remained, which overstates the quality of old cohorts."],
 ["Investor Day","An event where a public company states long-range financial targets and strategy to investors; Spotify held its third on May 21, 2026."],
 ["CAGR","Compound annual growth rate: the steady yearly rate that turns a start value into an end value, equal to (end / start) ^ (1 / years) - 1."],
 ["Long-range plan (LRP)","A multi-year financial plan, often three to five years, that annual budgets and OKRs are cascaded from."],
@@ -4717,6 +4734,175 @@ ORDER BY fiscal_year, gap_pts;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://newsroom.spotify.com/2026-05-21/investor-day-recap/" target="_blank">Spotify newsroom, Investor Day 2026 recap</a> · <a href="https://fortune.com/2026/05/26/spotify-aim-1-billion-users-20-percent-operating-margins-2030-cfo/" target="_blank">Fortune (CFO interview)</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/spotify-sets-2030-financial-targets-163600177.html" target="_blank">Proactive via Yahoo Finance (2025 margin baselines, analyst views)</a> · Q3 2026 figures from the Spotify shareholder update cited in chapter 07. The EUR 17B 2025 base and all 2027 to 2030 figures are illustrative.</p>
+`});
+</script>
+<script>
+chapter({part:"Part II · Analytics & Metrics", id:"cohort-analysis", num:"27", title:"Cohort Analysis: Retention Triangles, Curve Shapes and Cohort LTV", mins:20, tag:"Framework · Retention · LTV", html:`
+<p>Blended metrics hide what is happening underneath. Monthly active users can grow while every new group of customers is worse than the last; average retention can fall while every channel improves. <b>Cohort analysis</b> fixes this by grouping customers by when (or how) they started and following each group over time. It is the single most used diagnostic in S&amp;O work on subscription, marketplace and usage-based businesses, and it is the backbone of every honest LTV number.</p>
+
+<h3>1 · What a cohort is, and which one to pick</h3>
+<table>
+<tr><th>Cohort type</th><th>Grouped by</th><th>Question it answers</th><th>Example</th></tr>
+<tr><td><b>Acquisition cohort</b></td><td>Month or week of first purchase, signup or contract</td><td>Are newer customers better or worse than older ones?</td><td>Riders who took a first trip in March</td></tr>
+<tr><td><b>Behavioral cohort</b></td><td>An action taken early (for example used 2+ products in 30 days)</td><td>Which early behavior predicts long-run value?</td><td>Datadog customers who adopted logs within 90 days</td></tr>
+<tr><td><b>Channel or segment cohort</b></td><td>Acquisition channel, market, plan, customer size</td><td>Which source of growth is healthy?</td><td>Paid-social versus organic Spotify trial starts</td></tr>
+<tr><td><b>Event cohort</b></td><td>Exposure to a change (price increase, new feature, promo)</td><td>Did the change alter long-run behavior?</td><td>DoorDash users acquired with a first-order promo</td></tr>
+</table>
+<p>Pick the cohort that matches the decision. A channel budget decision needs channel cohorts; a product decision needs behavioral cohorts. Then pick the <b>metric</b>: logo retention (share still active), revenue retention (revenue versus month zero, can exceed 100%), or <b>orders per original customer</b> (activity divided by the starting cohort size, which captures both churn and frequency in one number).</p>
+
+<h3>2 · Reading a cohort triangle</h3>
+<p>The standard view is a triangle: rows are cohorts, columns are months since start, and each cell is the metric as a percent of month zero. Read it three ways.</p>
+<div class="callout example"><span class="lbl">Worked example · monthly active rate by acquisition cohort (illustrative)</span>
+<table>
+<tr><th>Cohort</th><th>Size</th><th>M0</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th></tr>
+<tr><td>Jan</td><td>10,000</td><td>100%</td><td>45%</td><td>36%</td><td>33%</td><td>32%</td><td>31%</td></tr>
+<tr><td>Feb</td><td>12,000</td><td>100%</td><td>42%</td><td>33%</td><td>30%</td><td>29%</td><td></td></tr>
+<tr><td>Mar</td><td>15,000</td><td>100%</td><td>40%</td><td>31%</td><td>28%</td><td></td><td></td></tr>
+<tr><td>Apr</td><td>20,000</td><td>100%</td><td>38%</td><td>29%</td><td></td><td></td><td></td></tr>
+<tr><td>May</td><td>24,000</td><td>100%</td><td>35%</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<ul>
+<li><b>Across a row (the curve):</b> January drops fast, then flattens near 31%. A flattening curve means a core of retained users exists.</li>
+<li><b>Down a column (cohort quality):</b> M1 falls from 45% to 35% while cohort size more than doubles. Growth is being bought with lower-quality customers, likely a new paid channel or a heavier promo.</li>
+<li><b>Along a diagonal (calendar effects):</b> cells on the same calendar month (Jan M4, Feb M3, Mar M2, Apr M1) share any outage, price change or seasonal effect. If one diagonal dips across all rows, look for an event, not a cohort problem.</li>
+</ul>
+<p><b>So what:</b> the top-line active user count is still rising because each cohort is bigger. But each point of M1 retention lost on a 24,000 cohort is 240 users, and the gap compounds. The recommendation is to split the April and May cohorts by channel before raising spend.</p>
+</div>
+
+<h3>3 · Curve shapes and what they mean</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 640 260" width="100%" style="max-width:640px;font-family:inherit;font-size:12px">
+  <g stroke="#93a1b3" stroke-width="1.2" fill="none">
+    <path d="M60 20 V220 H610"/>
+  </g>
+  <g fill="#93a1b3">
+    <text x="20" y="28">100%</text><text x="30" y="224">0%</text>
+    <text x="300" y="250">Months since start</text>
+  </g>
+  <path d="M60 22 C120 140, 180 175, 610 205" fill="none" stroke="#f85149" stroke-width="2.4"/>
+  <path d="M60 22 C110 120, 170 140, 610 145" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+  <path d="M60 22 C110 130, 170 150, 300 140 S520 105, 610 95" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+  <g font-size="12">
+    <text x="470" y="198" fill="#f85149">Decays to zero</text>
+    <text x="470" y="138" fill="#58a6ff">Flattens (healthy)</text>
+    <text x="470" y="90" fill="#3fb950">Smile (expansion)</text>
+  </g>
+</svg>
+<div style="font-size:12px;color:var(--muted)">Three retention curve shapes. Revenue retention curves can smile above their early low because survivors expand.</div>
+</div>
+<table>
+<tr><th>Shape</th><th>Meaning</th><th>Typical where</th><th>Operator move</th></tr>
+<tr><td>Decays toward zero</td><td>No product-market fit for this cohort; LTV is capped</td><td>Promo-driven or low-intent channels</td><td>Stop scaling the channel; fix activation</td></tr>
+<tr><td>Flattens</td><td>A retained core exists; terminal retention sets LTV</td><td>Subscriptions, habit products (music, rides)</td><td>Raise the plateau: onboarding, habit loops, memberships</td></tr>
+<tr><td>Smiles (revenue)</td><td>Survivors spend more over time; net revenue retention above 100%</td><td>Usage-based SaaS, multi-vertical marketplaces</td><td>Drive multi-product adoption and expansion</td></tr>
+</table>
+
+<h3>4 · From cohort curve to LTV and payback</h3>
+<p>Formula-based LTV (contribution divided by churn) assumes constant churn, which real curves violate: churn is high early and low later. Build LTV from the curve instead.</p>
+<pre><code>Cumulative value per original customer (month n)
+  = SUM over months 0..n of  [ active rate(m) x contribution per active customer(m) ]
+Cohort payback month = first n where cumulative value per original customer &gt;= CAC</code></pre>
+<div class="callout example"><span class="lbl">Worked example · January cohort payback (illustrative)</span>
+<p>Contribution is $12 per active customer per month; blended CAC is $60. Use the January curve, and assume it holds at 30% after M5.</p>
+<table>
+<tr><th>Month</th><th>Active rate</th><th>Value per original customer</th><th>Cumulative</th></tr>
+<tr><td>M0</td><td>100%</td><td>$12.00</td><td>$12.00</td></tr>
+<tr><td>M1</td><td>45%</td><td>$5.40</td><td>$17.40</td></tr>
+<tr><td>M2</td><td>36%</td><td>$4.32</td><td>$21.72</td></tr>
+<tr><td>M3</td><td>33%</td><td>$3.96</td><td>$25.68</td></tr>
+<tr><td>M4</td><td>32%</td><td>$3.84</td><td>$29.52</td></tr>
+<tr><td>M5</td><td>31%</td><td>$3.72</td><td>$33.24</td></tr>
+<tr><td>M6 to M12</td><td>30%</td><td>$3.60 each</td><td>$58.44 at M12</td></tr>
+<tr><td>M13</td><td>30%</td><td>$3.60</td><td><b>$62.04 (pays back)</b></td></tr>
+</table>
+<p><b>Read-out:</b> payback is about 13 months. If the May cohort follows a curve that sits 4 to 5 points lower, payback slips to around 16 months. A naive formula (contribution / average monthly churn) would hide this because it averages early and late churn together.</p>
+</div>
+
+<h3>5 · The blended-metric trap (mix shift)</h3>
+<div class="callout warn"><span class="lbl">Every segment improves, the total gets worse</span>
+<table>
+<tr><th>Channel</th><th>Q1 share of new users</th><th>Q1 M1 retention</th><th>Q2 share</th><th>Q2 M1 retention</th></tr>
+<tr><td>Organic</td><td>70%</td><td>55%</td><td>40%</td><td>57%</td></tr>
+<tr><td>Paid</td><td>30%</td><td>30%</td><td>60%</td><td>32%</td></tr>
+<tr><td><b>Blended</b></td><td></td><td><b>47.5%</b></td><td></td><td><b>42.0%</b></td></tr>
+</table>
+<p>Blended M1 retention fell 5.5 points while both channels gained 2 points. The whole drop is mix (this is Simpson&#39;s paradox). Always ask "is this rate or mix?" before you diagnose a product problem (see chapter 22 for mix versus rate).</p>
+</div>
+
+<h3>6 · SQL: build the triangle</h3>
+<pre><code>-- Monthly active rate by acquisition cohort (illustrative schema)
+WITH first_seen AS (
+  SELECT user_id, DATE_TRUNC('month', MIN(order_ts)) AS cohort_month
+  FROM orders GROUP BY user_id
+),
+activity AS (
+  SELECT DISTINCT o.user_id, f.cohort_month,
+         DATE_DIFF('month', f.cohort_month, DATE_TRUNC('month', o.order_ts)) AS month_n
+  FROM orders o JOIN first_seen f USING (user_id)
+)
+SELECT cohort_month,
+       month_n,
+       COUNT(DISTINCT user_id) AS active_users,
+       COUNT(DISTINCT user_id) * 1.0
+         / MAX(COUNT(DISTINCT user_id)) OVER (PARTITION BY cohort_month) AS active_rate
+FROM activity
+GROUP BY cohort_month, month_n
+ORDER BY cohort_month, month_n;</code></pre>
+<p>Date function names differ by warehouse (DATEDIFF in Snowflake, DATE_DIFF in BigQuery and Trino). Add a channel column to first_seen to split cohorts by source.</p>
+
+<h3>7 · How the target companies use cohorts</h3>
+<table>
+<tr><th>Company</th><th>Typical cohort cut</th><th>Metric S&amp;O watches</th></tr>
+<tr><td>Datadog</td><td>Customers by land year and by product count at land</td><td>Revenue retention curve (the smile), multi-product adoption by cohort; NRR is a cohort metric (chapters 09 and 14)</td></tr>
+<tr><td>Spotify</td><td>Premium subscribers by start month, market, plan and acquisition offer</td><td>Churn after trial end and after price increases; Free-to-Premium conversion by cohort</td></tr>
+<tr><td>Google</td><td>Cloud customers by signup quarter and segment; advertisers by start month</td><td>Consumption ramp versus commit, spend retention by cohort</td></tr>
+<tr><td>DoorDash</td><td>Consumers by first-order month, first vertical and promo used</td><td>Orders per original customer, DashPass conversion and member tenure</td></tr>
+<tr><td>Uber</td><td>Riders and eaters by first-trip month; drivers by onboarding month</td><td>Cross-platform adoption by cohort, driver hours retention (chapter 08)</td></tr>
+</table>
+
+<h3>8 · Practice prompt</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"Membership count for a delivery subscription is up 20% year over year, but orders per member fell 6%. The VP asks whether the program is getting weaker. What do you do?" Assume members who joined under 3 months ago order 3.0 times a month, 3 to 12 months 4.5, over 12 months 5.5. Last year the member mix by tenure was 20 / 30 / 50. This year it is 35 / 30 / 35. (Illustrative numbers, not company data.)</div>
+${TOOLS.caseTimer()}
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Answer first:</b> no. Tenure mix explains more than the whole decline; within each tenure band, frequency actually improved slightly.</p>
+<p><b>Step 1, hold rates constant and change only mix:</b> last year 0.20 x 3.0 + 0.30 x 4.5 + 0.50 x 5.5 = 4.70 orders per member. This year at the same rates: 0.35 x 3.0 + 0.30 x 4.5 + 0.35 x 5.5 = 4.325. Mix alone predicts a drop of about 8%.</p>
+<p><b>Step 2, compare to actual:</b> actual fell 6% (4.70 to about 4.42), so the rate effect is about +2%. Members of the same tenure are ordering a little more.</p>
+<p><b>Step 3, confirm with cohorts:</b> plot orders per member by join month and months since join. If new cohorts ramp along the same curve as older ones, the program is healthy and the headline metric is just diluted by fast growth.</p>
+<p><b>Recommend:</b> report orders per member by tenure band in the WBR instead of the blended number, and watch whether the newest cohorts (possibly from a new partner channel) reach the 4.5 band by month 6.</p>
+<p><b>Common mistakes:</b> launching a re-engagement campaign for a problem that is pure mix; comparing a young cohort to an old one at different ages; ignoring that survivors in old cohorts are self-selected heavy users.</p>
+</div>
+</details>
+
+<h3>9 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Fix</th></tr>
+<tr><td>Comparing cohorts at different ages</td><td>Compare at the same month since start (M3 versus M3)</td></tr>
+<tr><td>Reading the newest, incomplete cohort as a trend</td><td>Mask cells that are not yet complete; use weekly cohorts for early reads</td></tr>
+<tr><td>Survivorship bias in old cohorts</td><td>Use orders per original customer, not per active customer, when comparing value</td></tr>
+<tr><td>Mistaking a calendar event for cohort decay</td><td>Check the diagonal before concluding cohorts are worse</td></tr>
+<tr><td>Formula LTV on a curve that has not flattened</td><td>Build cumulative value from the observed curve and cap the horizon (for example 36 months)</td></tr>
+</table>
+
+<div class="quiz" data-a="1">
+  <div class="q">Blended month-1 retention fell from 47.5% to 42% while organic and paid retention each rose 2 points. What is the most likely cause?</div>
+  <button class="opt">A product regression that hit all users</button>
+  <button class="opt">A shift in mix toward the lower-retention paid channel</button>
+  <button class="opt">A data pipeline bug in the organic channel</button>
+  <button class="opt">Seasonality in the second quarter</button>
+  <div class="exp">When every segment improves but the total falls, the weights changed. Paid went from 30% to 60% of new users, which pulls the blend down. This is mix, not rate.</div>
+</div>
+
+<div class="quiz" data-a="2">
+  <div class="q">In a cohort triangle, the cells for Jan M4, Feb M3, Mar M2 and Apr M1 are all 3 to 4 points below trend. What should you check first?</div>
+  <button class="opt">Whether the April cohort came from a new channel</button>
+  <button class="opt">Whether the January cohort is too small</button>
+  <button class="opt">An event in that calendar month, such as an outage, price change or holiday</button>
+  <button class="opt">Whether terminal retention has fallen to zero</button>
+  <div class="exp">Those cells sit on one diagonal, which is the same calendar month for every cohort. A dip shared across all cohorts at the same date points to a calendar event, not to worse customers.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">All numbers in this chapter are illustrative teaching examples. Related chapters: 03 Unit Economics, 09 SaaS Metrics, 21 Forecasting (cohort layer cakes), 22 DoorDash grocery case (mix versus rate).</p>
 `});
 </script>
 <script id="boot-script">
