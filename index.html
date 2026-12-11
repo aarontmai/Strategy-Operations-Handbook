@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-10 · run 26 · DoorDash drone metro launch case</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-doordash-drone-metro')">28 Case: DoorDash Drone Delivery. Launch a New Metro? Unit Economics, Incrementality and the Go/No-Go</a> (Part VII · Case Practice). It is anchored on the real Dec 7, 2026 DoorDash and Wing expansion. It has clarifying questions, a cannibalization-adjusted contribution formula, a data-request table, a worked breakeven per nest (about 143 orders per day at launch fee, 105 at volume fee), a fee x incrementality sensitivity table, a six-month ramp showing the price of the option (about $232,000), a stage-gate diagram, a diff-in-diff worked example and SQL, a hidden model answer, a common-mistakes table and two quizzes. All unit economics are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (drone nest, cannibalization rate, incremental contribution per order, difference-in-differences, stage gate, payload constraint, partner fee tier, price of the option).</li>
+  <li><b>News check:</b> new item: on December 7, 2026 DoorDash and Wing said they will add seven metros in 2027 (Houston, Cincinnati, Detroit, Kansas City, Orlando, Phoenix, Philadelphia) for about 50 communities across 10 U.S. metros; weekly drone deliveries more than doubled in months. Also newly logged: Datadog acquired Adaptive ML (June 30, 2026), a reinforcement learning operations startup that joins Datadog AI Research. Uber items surfaced (ezCater, Delivery Hero deal, Zoox in Las Vegas, executive departures, McDonald&#39;s and Amazon Prime partnerships) and Google items (Georgia data center, Gemini 4 Live Translate) were already logged. No new earnings or pricing changes; deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/" target="_blank">TechCrunch (DoorDash and Wing)</a> · <a href="https://axios.com/2026/12/07/doordash-drone-delivery-houston-cincinnati-detroit-kansas-city-orlando-phoenix-and-philadelphia" target="_blank">Axios</a> · <a href="https://www.freightwaves.com/news/doordash-and-wing-to-bring-drone-delivery-to-7-additional-cities" target="_blank">FreightWaves</a> · <a href="https://www.datadoghq.com/newsroom/press-releases/datadog-acquires-adaptive-ml-to-accelerate-its-investment-in-ai-research-and-development/" target="_blank">Datadog press release (Adaptive ML)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-09 · run 25 · Cohort analysis framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('cohort-analysis')">27 Cohort Analysis: Retention Triangles, Curve Shapes and Cohort LTV</a> (Part II · Analytics &amp; Metrics). It has a cohort-type chooser table, a worked cohort triangle read three ways (rows, columns, diagonals), a retention curve shape diagram with an operator-move table, a worked cohort payback build from the curve (about 13 months), a mix-shift example where every channel improves but the blend falls, triangle SQL, a table of how the five target companies cut cohorts, a hidden-answer tenure-mix practice (membership frequency), a common-mistakes table and two quizzes. All numbers are illustrative.</li>
@@ -1366,6 +1374,14 @@ var GLOSS = [
 ["Direct-sold advertising","Ad inventory sold by a sales team through negotiated deals, usually at higher CPMs with premium formats and guarantees."],
 ["Floor price","Minimum bid an ad auction will accept for an impression; used to stop inventory from clearing too cheaply."],
 ["Private marketplace (PMP)","An invite-only programmatic auction where selected buyers bid on premium inventory, often at negotiated floors."],
+["Drone nest","A launch and landing site for delivery drones, usually at or near a merchant or DashMart, that serves households within a set radius."],
+["Cannibalization rate","Share of orders from a new channel or product that would have happened anyway through an existing one. Equal to one minus the incremental share."],
+["Incremental contribution per order","Contribution of a new-channel order minus the contribution of the existing order it replaces, weighted by how often it replaces one."],
+["Difference-in-differences","Estimate of an effect as the change in a treated group minus the change in a matched control group over the same period."],
+["Stage gate","A pre-agreed checkpoint in a launch where named thresholds decide whether to scale, fix or stop."],
+["Payload constraint","The weight and size limit of a delivery vehicle such as a drone, which caps basket size and therefore order value."],
+["Partner fee tier","A per-unit price from a partner that falls as volume crosses agreed thresholds; often the biggest lever in a launch breakeven."],
+["Price of the option","The capped loss a staged pilot is expected to incur, stated up front as the cost of learning whether a bet can scale."],
 ["Price-volume-mix analysis","Splitting a revenue change into volume (how much more was sold), mix (what was sold) and rate (what each unit sold for)."],
 ];
 var glossHTML = '<input id="hbGloss" placeholder="🔍 Filter glossary… (try NRR, take rate, MECE)" oninput="filterHbGloss(this.value)" style="width:100%;padding:11px 14px;background:var(--panel3);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-size:14px;margin:8px 0 16px"><div id="hbGlossList">'
@@ -4903,6 +4919,167 @@ ${TOOLS.caseTimer()}
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">All numbers in this chapter are illustrative teaching examples. Related chapters: 03 Unit Economics, 09 SaaS Metrics, 21 Forecasting (cohort layer cakes), 22 DoorDash grocery case (mix versus rate).</p>
+`});
+</script>
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-doordash-drone-metro", num:"28", title:"Case: DoorDash Drone Delivery. Launch a New Metro? Unit Economics, Incrementality and the Go/No-Go", mins:24, tag:"Case · DoorDash · Launch Decision", html:`
+<p>Launch decisions are a core S&amp;O job: a new city, a new vertical, a new delivery mode. The interviewer wants three things: per-unit economics that include <b>cannibalization</b>, a breakeven you can state in one sentence, and a <b>staged plan with kill criteria</b> instead of a yes/no. This case uses DoorDash drone delivery with Wing, which is in the news this week.</p>
+
+<div class="callout"><span class="lbl">Context (real, as of Dec 2026)</span>On December 7, 2026, DoorDash and Wing (Alphabet) said they will add seven metros in 2027 (Houston, Cincinnati, Detroit, Kansas City, Orlando, Phoenix, Philadelphia), joining Dallas-Fort Worth, Atlanta and Charlotte, for about 50 communities across 10 U.S. metros. The companies said weekly drone deliveries more than doubled in a matter of months, and that select merchants saw DoorDash order volume grow nearly 40% after drone delivery launched. Phoenix service is reported to include DashMart locations. Sources: <a href="https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/" target="_blank">TechCrunch</a> · <a href="https://www.freightwaves.com/news/doordash-and-wing-to-bring-drone-delivery-to-7-additional-cities" target="_blank">FreightWaves</a> · <a href="https://www.azfamily.com/2026/12/07/doordash-wing-announce-drone-delivery-coming-phoenix-2027/" target="_blank">AZFamily</a>. Every number below that is not in this box is <b>illustrative</b>; DoorDash does not disclose drone unit economics or the Wing fee.</div>
+
+<h3>The prompt</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You are on DoorDash Strategy &amp; Operations for autonomous delivery. Wing offers to stand up 5 drone nests in suburbs of a new metro (Metro X) next year. The GM wants to launch because drones make headlines and merchants love them. Finance says each drone order loses money. Should we launch Metro X, and what must be true by month 6 to keep going?"</div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarify before you analyze</h3>
+<table>
+<tr><th>Question to ask</th><th>Why it matters</th></tr>
+<tr><td>Who pays for what: per-delivery fee to Wing, nest site costs, merchant loading labor?</td><td>Splits cost into variable (per order) and fixed (per nest). Breakeven needs both.</td></tr>
+<tr><td>What is the payload and radius limit?</td><td>Drones carry small baskets over a few miles. That caps order value and the addressable households per nest.</td></tr>
+<tr><td>Which merchants sit at the nest: restaurants, DashMart, grocery?</td><td>Merchant mix sets average order value and commission rate.</td></tr>
+<tr><td>What share of drone orders would have happened by car anyway?</td><td>The single biggest swing factor. A drone order that replaces a car order only earns the difference.</td></tr>
+<tr><td>What is the objective: contribution profit, learning, merchant retention, competitive position?</td><td>A loss-making pilot can still be right if it buys a learning curve, but you must name the price of that option.</td></tr>
+</table>
+
+<h3>2 · The model structure</h3>
+<p>Think of it as two layers: per-order contribution, then per-nest fixed costs.</p>
+<pre><code>Drone contribution per order (Cd) = Revenue per order - Partner fee - Other variable cost
+Incremental contribution per drone order = s x Cd + (1 - s) x (Cd - Cc)
+                                         = Cd - (1 - s) x Cc
+   s  = share of drone orders that are truly new (incremental)
+   Cc = contribution of the car order that a cannibalized drone order replaces
+Breakeven orders per nest per month = Nest fixed cost per month / Incremental contribution per drone order</code></pre>
+
+<h3>3 · Data a strong candidate asks for</h3>
+<table>
+<tr><th>Data</th><th>Illustrative value</th><th>Source in real life</th></tr>
+<tr><td>Drone average order value (AOV)</td><td>$25</td><td>Existing drone metros (DFW, Atlanta, Charlotte)</td></tr>
+<tr><td>Revenue per drone order (commission 15% of $25 plus $3.00 consumer fees)</td><td>$6.75</td><td>Pricing and merchant contracts</td></tr>
+<tr><td>Partner fee per delivery (launch / at volume tier)</td><td>$4.00 / $3.50</td><td>Wing contract terms</td></tr>
+<tr><td>Other variable cost (payments, support, refunds)</td><td>$0.75</td><td>Finance cost allocations</td></tr>
+<tr><td>Car order contribution in the same suburbs (Cc)</td><td>$1.00</td><td>Zone-level P&amp;L</td></tr>
+<tr><td>Nest fixed cost to DoorDash (site share, loading labor, local ops)</td><td>$6,000 per month</td><td>Ops budget</td></tr>
+<tr><td>Incremental share s</td><td>40% (to be measured)</td><td>Geo holdout in existing metros</td></tr>
+<tr><td>One-time launch marketing</td><td>$150,000</td><td>Marketing plan</td></tr>
+</table>
+
+<h3>4 · Worked numbers</h3>
+<div class="callout example"><span class="lbl">Worked example · Breakeven per nest (illustrative)</span>
+<p><b>Per order:</b> Cd = 6.75 - 4.00 - 0.75 = <b>$2.00</b>. Finance is half right: compared with zero, a drone order earns $2.00; but 60% of drone orders replace a car order worth $1.00.</p>
+<p><b>Incremental:</b> 2.00 - (1 - 0.40) x 1.00 = <b>$1.40</b> per drone order.</p>
+<p><b>Breakeven:</b> 6,000 / 1.40 = about 4,290 orders per month, or about <b>143 drone orders per nest per day</b>.</p>
+<p><b>At the volume fee of $3.50:</b> Cd = 2.50, incremental = 1.90, breakeven = about 3,160 per month, or about <b>105 per day</b>. The fee tier is worth about 38 orders per nest per day.</p>
+</div>
+
+<h4>Sensitivity: breakeven drone orders per nest per day</h4>
+<table>
+<tr><th>Incremental share s</th><th>Fee $4.00</th><th>Fee $3.50</th><th>Fee $3.00</th></tr>
+<tr><td>20%</td><td>167</td><td>118</td><td>91</td></tr>
+<tr><td>40%</td><td>143</td><td>105</td><td>83</td></tr>
+<tr><td>60%</td><td>125</td><td>95</td><td>77</td></tr>
+</table>
+<p>Read across, then down: a $0.50 fee cut moves breakeven more than doubling incrementality from 20% to 40%. That tells you where to spend negotiation effort, and that measurement of s still matters because it changes the answer at every fee level.</p>
+
+<h4>Ramp and the price of the option</h4>
+<table>
+<tr><th>Month</th><th>Orders per nest per day</th><th>Contribution per nest (s = 40%, fee $4.00)</th></tr>
+<tr><td>1</td><td>30</td><td>-$4,740</td></tr>
+<tr><td>2</td><td>50</td><td>-$3,900</td></tr>
+<tr><td>3</td><td>70</td><td>-$3,060</td></tr>
+<tr><td>4</td><td>90</td><td>-$2,220</td></tr>
+<tr><td>5</td><td>105</td><td>-$1,590</td></tr>
+<tr><td>6</td><td>120</td><td>-$960</td></tr>
+<tr><td><b>Total, 6 months</b></td><td></td><td><b>-$16,470 per nest</b></td></tr>
+</table>
+<p>Monthly contribution = orders per day x 30 x 1.40 - 6,000. Five nests lose about $82,000 over six months; add $150,000 launch marketing and the pilot costs about <b>$232,000</b>. That is the price of the option, and it is small relative to what the learning is worth if drones scale across 10 metros.</p>
+
+<h3>5 · Stage gates</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 700 150" width="100%" style="max-width:700px;font-family:inherit;font-size:12px">
+  <g fill="none" stroke="#93a1b3" stroke-width="1.4">
+    <path d="M160 60 H190"/><path d="M335 60 H365"/><path d="M510 60 H540"/>
+  </g>
+  <g fill="#1f2a37" stroke="#58a6ff">
+    <rect x="10" y="30" width="150" height="60" rx="6"/>
+    <rect x="190" y="30" width="145" height="60" rx="6"/>
+    <rect x="365" y="30" width="145" height="60" rx="6"/>
+    <rect x="540" y="30" width="150" height="60" rx="6"/>
+  </g>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="85" y="55">Launch 5 nests</text><text x="85" y="73" fill="#93a1b3">+ geo holdout</text>
+    <text x="262" y="55">Month 3 check</text><text x="262" y="73" fill="#93a1b3">safety, success rate</text>
+    <text x="437" y="55">Month 6 go/no-go</text><text x="437" y="73" fill="#93a1b3">volume, s, fee tier</text>
+    <text x="615" y="55">Scale or pause</text><text x="615" y="73" fill="#93a1b3">add nests / exit</text>
+  </g>
+  <text x="350" y="125" fill="#93a1b3" text-anchor="middle">Each gate has a written threshold agreed before launch</text>
+</svg>
+</div>
+
+<h3>6 · Measuring incrementality</h3>
+<p>Use a geo holdout: compare suburbs served by nests with matched suburbs that are not, before and after launch (difference-in-differences).</p>
+<div class="callout example"><span class="lbl">Worked example · Diff-in-diff (illustrative)</span>
+<p>Treated zips did 10,000 orders per week before launch. Control zips grew 4%, so the counterfactual is 10,400. Actual treated orders were 11,200, so <b>incremental orders = 800 per week</b>. Drone orders were 1,800 per week, so <b>s = 800 / 1,800 = about 44%</b>, a little better than the 40% plan.</p>
+<p>Caution on the headline: "select merchants saw nearly 40% order growth" describes chosen merchants, not the average, and some of that growth may have moved from nearby merchants. Measure at the zone level.</p>
+</div>
+<pre><code>-- Difference-in-differences on weekly orders by zone group
+WITH weekly AS (
+  SELECT z.group_label,                       -- 'treated' or 'control'
+         CASE WHEN o.order_week &lt; DATE '2027-03-01' THEN 'pre' ELSE 'post' END AS period,
+         COUNT(*) * 1.0 / COUNT(DISTINCT o.order_week) AS orders_per_week
+  FROM orders o
+  JOIN zone_groups z ON o.zip = z.zip
+  WHERE o.order_week BETWEEN DATE '2026-12-01' AND DATE '2027-05-31'
+  GROUP BY 1, 2
+)
+SELECT
+  MAX(CASE WHEN group_label='treated' AND period='post' THEN orders_per_week END)
+  - MAX(CASE WHEN group_label='treated' AND period='pre' THEN orders_per_week END)
+    * MAX(CASE WHEN group_label='control' AND period='post' THEN orders_per_week END)
+    / MAX(CASE WHEN group_label='control' AND period='pre' THEN orders_per_week END)
+  AS incremental_orders_per_week
+FROM weekly;</code></pre>
+
+<h3>7 · Recommendation</h3>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Answer first:</b> launch Metro X as a staged pilot, not a full commitment. The downside is capped at about $232,000 and the upside is a mode that breaks even at about 105 to 143 orders per nest per day.</p>
+<p><b>Why:</b> (1) Finance and the GM are both partly right: a drone order earns about $2.00, but only $1.40 after cannibalization. (2) Breakeven depends more on the partner fee than on incrementality, so the contract matters. (3) Existing metros give a fast read on ramp and s.</p>
+<p><b>Gates agreed in writing:</b> month 3, delivery success rate and safety incidents within targets; month 6, at least 120 orders per nest per day, measured s of at least 30% from the geo holdout, and a signed fee tier at or below $3.50 at volume. Miss two of three: pause new nests and redeploy.</p>
+<p><b>Ask of Wing:</b> volume-based fee tiers and a shared nest-cost model, because the sensitivity table shows fee is the biggest lever.</p>
+<p><b>Ask of Ops:</b> put DashMart and high-frequency merchants at nests first; they raise orders per day and fit the payload limit.</p>
+</div>
+</details>
+
+<h3>8 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Using drone contribution against zero</td><td>Net out the car order it replaces (cannibalization)</td></tr>
+<tr><td>A single yes/no answer</td><td>Staged pilot with thresholds and an exit path</td></tr>
+<tr><td>Quoting the 40% merchant growth as the average effect</td><td>Treat it as a selected sample; measure zone-level lift with a holdout</td></tr>
+<tr><td>Ignoring payload and radius</td><td>Size addressable households and basket size per nest first</td></tr>
+<tr><td>Treating fixed costs as per-order costs</td><td>Separate per-order and per-nest; breakeven is a volume per nest</td></tr>
+</table>
+
+<h3>Check yourself</h3>
+<div class="quiz" data-a="1">
+  <div class="q">Drone contribution is $2.50 per order, the car order it replaces earns $1.00, and 30% of drone orders are new. What is the incremental contribution per drone order?</div>
+  <button class="opt">$2.50</button>
+  <button class="opt">$1.80</button>
+  <button class="opt">$0.75</button>
+  <button class="opt">$1.50</button>
+  <div class="exp">2.50 - (1 - 0.30) x 1.00 = 1.80. New orders earn the full $2.50; cannibalized orders earn only the $1.50 difference.</div>
+</div>
+<div class="quiz" data-a="3">
+  <div class="q">After 6 months, nests average 125 orders per day, but measured incrementality is only 15%. What is the best next step?</div>
+  <button class="opt">Scale to 20 nests, since volume beat the 120 target</button>
+  <button class="opt">Shut down immediately</button>
+  <button class="opt">Ignore incrementality because merchants are happy</button>
+  <button class="opt">Hold new nests, push for a lower fee tier and move nests toward merchants with less car coverage, then re-test</button>
+  <div class="exp">Volume passed but s failed the 30% gate. At low s most orders just move from car to drone, so the fee and nest placement must change before scaling.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">All numbers in this chapter except the dated context box are illustrative teaching examples. Related chapters: 03 Unit Economics, 04 DoorDash Deep-Dive, 13 Marketplace Dynamics, 16 Experimentation (geo tests), 19 Executive Communication (business case).</p>
 `});
 </script>
 <script id="boot-script">
