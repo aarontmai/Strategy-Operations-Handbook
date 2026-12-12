@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-11 · run 27 · Go-to-market motions framework</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('gtm-plg-vs-sales-led')">29 Go-to-Market Motions: Product-Led, Sales-Led and the Hybrid Funnel</a> (Part III · Strategy Frameworks). It has a three-motion comparison table, a five-question motion chooser, a hybrid funnel diagram with a PQL branch, PQL routing SQL, a worked example comparing CAC payback for the same new ARR (7.5 months PLG, 12.5 months sales-led, 3.0 months for PQL routing), a table of how the five target companies go to market, metrics by funnel stage, a hidden-answer practice (signups up 40%, conversion down to 5%), common mistakes and two quizzes.</li>
+  <li><b>Glossary:</b> added 9 terms (go-to-market motion, product-led growth, sales-led growth, product-led sales, product-qualified lead, time to value, free-to-paid conversion, annual contract value, win rate).</li>
+  <li><b>News check:</b> new item: on December 9, 2026 Spotify said it will cut about 400 jobs (about 5%), with about 250 more roles affected in 2027, close its Netherlands office and split leadership into an LTeam and an ETeam; a dated update box was added to chapter 26. Also seen: Datadog Bits AI and AI Control Plane (Nov 30) and a Gartner Leader placement for cloud and AI financial management tools (Dec 1), already logged; no new earnings or pricing changes at Google, DoorDash or Uber. Other deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.iphoneincanada.ca/2026/12/09/spotify-layoffs-400-jobs-december-2026/" target="_blank">iPhone in Canada (Spotify cuts)</a> · <a href="https://www.proactiveinvestors.com/companies/news/1103254/spotify-to-cut-about-400-jobs-5-of-its-workforce-in-leadership-overhaul-1103254.html" target="_blank">Proactive Investors</a> · <a href="https://stockanalysis.com/news/spotify-cuts-5-percent-of-jobs/" target="_blank">Stock Analysis</a> · <a href="https://www.datadoghq.com/about/latest-news/press-releases/" target="_blank">Datadog newsroom</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-10 · run 26 · DoorDash drone metro launch case</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-doordash-drone-metro')">28 Case: DoorDash Drone Delivery. Launch a New Metro? Unit Economics, Incrementality and the Go/No-Go</a> (Part VII · Case Practice). It is anchored on the real Dec 7, 2026 DoorDash and Wing expansion. It has clarifying questions, a cannibalization-adjusted contribution formula, a data-request table, a worked breakeven per nest (about 143 orders per day at launch fee, 105 at volume fee), a fee x incrementality sensitivity table, a six-month ramp showing the price of the option (about $232,000), a stage-gate diagram, a diff-in-diff worked example and SQL, a hidden model answer, a common-mistakes table and two quizzes. All unit economics are illustrative.</li>
@@ -1117,6 +1125,15 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Go-to-market (GTM) motion","The repeatable path a company uses to turn prospects into paying and expanding customers, such as product-led, sales-led or a hybrid."],
+["Product-led growth (PLG)","A motion where the product itself acquires, activates and converts users through a free tier, trial or self-serve signup."],
+["Sales-led growth","A motion where reps and solutions engineers find, qualify and close deals, usually for larger contracts with an economic buyer."],
+["Product-led sales","A hybrid motion where self-serve users come first and sales engages the accounts whose usage signals a larger deal."],
+["Product-qualified lead (PQL)","An account whose product usage (seats, usage near a limit, products used) predicts it will pay more with a sales touch."],
+["Time to value","How long a new user takes to reach the first meaningful outcome in a product; short time to value supports self-serve."],
+["Free-to-paid conversion","The share of free or trial users who become paying customers, usually measured on a cohort over a fixed window."],
+["Annual contract value (ACV)","The average yearly value of a customer contract, excluding one-time fees; it sets how much sales effort a deal can support."],
+["Win rate","Closed-won deals divided by opportunities that reached a decision in the period."],
 ["Acquisition cohort","A group of customers defined by the month or week they first bought, signed up or contracted, followed over time."],
 ["Behavioral cohort","A group of customers defined by an early action (for example adopting two products in 30 days), used to find behaviors that predict long-run value."],
 ["Cohort triangle","A table with cohorts as rows and months since start as columns; rows show the curve, columns show cohort quality, diagonals show calendar effects."],
@@ -4606,6 +4623,8 @@ chapter({part:"Part VI · Company Deep-Dives", id:"spotify-2030-plan", num:"26",
 
 <div class="callout"><span class="lbl">Context (real, as of Dec 2026)</span>Spotify held its third Investor Day in New York on May 21, 2026, its first since 2022 and the first led by co-CEOs Alex Norström and Gustav Söderström. CFO Christian Luiga set 2030 targets of a mid-teens revenue CAGR (constant currency, per press coverage), a 35% to 40% gross margin and an operating margin above 20%. The stock rose about 15% intraday. Chapter 07 has the latest quarterly numbers; this chapter is about the plan.</div>
 
+<div class="callout warn"><span class="lbl">Update (real, Dec 9, 2026)</span>Spotify said it will cut about 400 jobs, roughly 5% of its workforce, and proposed changes affecting about 250 more roles in 2027, subject to works-council consultation. It plans to close its Netherlands office, shrink engineering in Germany, and split executive governance into an LTeam (long-term strategy, led by the co-CEOs) and an ETeam (running the business and the three-year plan). Press reports put fourth-quarter charges, mainly severance, at EUR 40 to 45 million. Operator read: a cost move announced while leadership calls the business strong is usually about protecting the operating-margin path to the 2030 target above, so expect it to show up in the opex line of the next guide. Sources: <a href="https://www.iphoneincanada.ca/2026/12/09/spotify-layoffs-400-jobs-december-2026/" target="_blank">iPhone in Canada</a> · <a href="https://www.proactiveinvestors.com/companies/news/1103254/spotify-to-cut-about-400-jobs-5-of-its-workforce-in-leadership-overhaul-1103254.html" target="_blank">Proactive Investors</a> · <a href="https://stockanalysis.com/news/spotify-cuts-5-percent-of-jobs/" target="_blank">Stock Analysis</a></div>
+
 <h3>1 · What was actually said</h3>
 <table>
 <tr><th>Item</th><th>Starting point</th><th>Target / statement</th><th>Source type</th></tr>
@@ -5080,6 +5099,156 @@ FROM weekly;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">All numbers in this chapter except the dated context box are illustrative teaching examples. Related chapters: 03 Unit Economics, 04 DoorDash Deep-Dive, 13 Marketplace Dynamics, 16 Experimentation (geo tests), 19 Executive Communication (business case).</p>
+`});
+</script>
+<script>
+chapter({part:"Part III · Strategy Frameworks", id:"gtm-plg-vs-sales-led", num:"29", title:"Go-to-Market Motions: Product-Led, Sales-Led and the Hybrid Funnel", mins:22, tag:"Framework · GTM · SaaS", html:`
+<p>Every product reaches customers through a <b>go-to-market (GTM) motion</b>: the repeatable path from "never heard of us" to "paying and expanding". S&amp;O teams own the economics of that path. They size sales capacity, set lead-routing rules, decide when a self-serve customer should get a human, and write the business case for a new motion. Interviewers at Datadog and Google Cloud often ask some version of "should this product be sold bottom-up or top-down?", and consumer companies like Spotify, DoorDash and Uber run the same logic on the merchant, advertiser and business side.</p>
+
+<h3>1 · The three motions</h3>
+<table>
+<tr><th></th><th>Product-led (PLG)</th><th>Sales-led (SLG)</th><th>Hybrid / product-led sales</th></tr>
+<tr><td>Entry point</td><td>Free tier, trial or self-serve signup</td><td>Outbound or inbound lead, then a sales meeting</td><td>Self-serve signup, then sales engages high-usage accounts</td></tr>
+<tr><td>Buyer</td><td>The user (developer, creator, consumer)</td><td>An economic buyer (VP, procurement)</td><td>User first, buyer later</td></tr>
+<tr><td>Typical first-year deal</td><td>Small (hundreds to low thousands of dollars)</td><td>Large (tens of thousands and up)</td><td>Starts small, grows into large</td></tr>
+<tr><td>Sales cycle</td><td>Minutes to days</td><td>Months</td><td>Weeks, because the product already proved value</td></tr>
+<tr><td>CAC driver</td><td>Marketing, growth engineering, free-tier hosting cost</td><td>Rep and solutions-engineer headcount</td><td>Both, but sales time is spent only on qualified accounts</td></tr>
+<tr><td>Key metrics</td><td>Signups, activation rate, free-to-paid conversion, time to value</td><td>Pipeline, win rate, ACV, sales cycle, quota attainment</td><td>PQL volume, PQL-to-deal conversion, expansion ARR</td></tr>
+<tr><td>Classic failure</td><td>Many users, few payers; no path to the enterprise</td><td>High CAC; sales sells what the product cannot deliver</td><td>Sales and self-serve fight over credit for the same account</td></tr>
+</table>
+
+<h3>2 · Choosing a motion</h3>
+<p>The motion should follow the product and the buyer, not fashion. Five questions decide most cases:</p>
+<table>
+<tr><th>Question</th><th>Points to PLG</th><th>Points to sales-led</th></tr>
+<tr><td>How fast does a user see value alone?</td><td>Within one session</td><td>Needs setup, data migration or integration work</td></tr>
+<tr><td>Who can say yes?</td><td>The user with a credit card</td><td>A committee with security and legal review</td></tr>
+<tr><td>What is the expected ACV?</td><td>Too small to pay for a rep</td><td>Large enough that a rep pays back within about 12 to 18 months</td></tr>
+<tr><td>Is usage viral or team-based?</td><td>One user invites the next</td><td>Value only appears at org-wide rollout</td></tr>
+<tr><td>Does risk need a human?</td><td>Low switching risk</td><td>Mission-critical; buyer wants an SLA and a named contact</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Rule of thumb</span>A sales rep costs a fully loaded amount per year and can close a limited number of deals. If ACV x deals per rep x gross margin does not cover about 2 to 3 times the rep cost, the deal size cannot support a sales-led motion. Push it to self-serve or partners.</div>
+
+<h3>3 · The hybrid funnel</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 700 190" width="100%" style="max-width:700px;font-family:inherit;font-size:12px">
+  <g fill="none" stroke="#93a1b3" stroke-width="1.4">
+    <path d="M115 50 H135"/><path d="M240 50 H260"/><path d="M365 50 H385"/><path d="M490 50 H510"/><path d="M615 50 H630"/>
+    <path d="M437 75 V115"/><path d="M490 140 H560 V75"/>
+  </g>
+  <g fill="#1f2a37" stroke="#58a6ff">
+    <rect x="10" y="25" width="105" height="50" rx="6"/>
+    <rect x="135" y="25" width="105" height="50" rx="6"/>
+    <rect x="260" y="25" width="105" height="50" rx="6"/>
+    <rect x="385" y="25" width="105" height="50" rx="6"/>
+    <rect x="510" y="25" width="105" height="50" rx="6"/>
+    <rect x="630" y="25" width="65" height="50" rx="6"/>
+  </g>
+  <g fill="#1f2a37" stroke="#f0b429"><rect x="385" y="115" width="105" height="50" rx="6"/></g>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="62" y="47">Visitor</text><text x="62" y="64" fill="#93a1b3">marketing</text>
+    <text x="187" y="47">Signup</text><text x="187" y="64" fill="#93a1b3">free / trial</text>
+    <text x="312" y="47">Activated</text><text x="312" y="64" fill="#93a1b3">first value</text>
+    <text x="437" y="47">PQL</text><text x="437" y="64" fill="#93a1b3">usage signal</text>
+    <text x="562" y="47">Paid</text><text x="562" y="64" fill="#93a1b3">self-serve</text>
+    <text x="662" y="47">Expand</text><text x="662" y="64" fill="#93a1b3">NRR</text>
+    <text x="437" y="137">Sales assist</text><text x="437" y="154" fill="#93a1b3">larger contract</text>
+  </g>
+</svg>
+</div>
+<p>A <b>product-qualified lead (PQL)</b> is an account whose product usage predicts it will pay more with a human involved: many active seats, usage near a free-tier limit, several products in use, or a corporate email domain from a large company. The PQL rule is the S&amp;O lever. Too loose and reps waste time on hobbyists; too tight and big accounts stay on small self-serve plans.</p>
+
+<pre><code>-- Weekly PQL list: activated accounts with strong usage signals and no rep assigned
+SELECT a.account_id,
+       a.email_domain,
+       COUNT(DISTINCT u.user_id)               AS active_users_7d,
+       SUM(u.events) * 1.0 / MAX(a.plan_limit) AS pct_of_limit,
+       COUNT(DISTINCT u.product)               AS products_used
+FROM accounts a
+JOIN usage_daily u ON u.account_id = a.account_id
+WHERE u.day &gt;= CURRENT_DATE - 7
+  AND a.owner_rep_id IS NULL
+GROUP BY a.account_id, a.email_domain
+HAVING COUNT(DISTINCT u.user_id) &gt;= 10
+    OR SUM(u.events) * 1.0 / MAX(a.plan_limit) &gt;= 0.8
+    OR COUNT(DISTINCT u.product) &gt;= 3;</code></pre>
+
+<h3>4 · Worked example: same new ARR, three motions</h3>
+<div class="callout example"><span class="lbl">Worked example (illustrative)</span>
+<p>A SaaS company adds $7.2M of new ARR per quarter. Gross margin is 80%. Compare the motions on CAC per customer and CAC payback (months of gross profit to recover CAC).</p>
+<table>
+<tr><th>Step</th><th>PLG</th><th>Sales-led</th><th>Hybrid add-on (PQL routing)</th></tr>
+<tr><td>Top of funnel</td><td>100,000 signups</td><td>400 opportunities</td><td>1,500 PQLs (top 5% of 30,000 activated)</td></tr>
+<tr><td>Conversion</td><td>30% activate, 8% of those pay = 2,400 customers</td><td>20% win rate = 80 customers</td><td>10% close = 150 customers</td></tr>
+<tr><td>First-year ACV</td><td>$3,000</td><td>$90,000</td><td>$40,000</td></tr>
+<tr><td>New ARR</td><td>$7.2M</td><td>$7.2M</td><td>$6.0M</td></tr>
+<tr><td>Quarterly cost</td><td>$3.6M</td><td>$6.0M</td><td>$1.2M (incremental reps)</td></tr>
+<tr><td>CAC per customer</td><td>$1,500</td><td>$75,000</td><td>$8,000</td></tr>
+<tr><td>Monthly gross profit per customer</td><td>3,000 x 0.8 / 12 = $200</td><td>90,000 x 0.8 / 12 = $6,000</td><td>40,000 x 0.8 / 12 = $2,667</td></tr>
+<tr><td>CAC payback</td><td>7.5 months</td><td>12.5 months</td><td>3.0 months</td></tr>
+</table>
+<p><b>Read:</b> PLG pays back faster than sales-led, but the payback ignores churn. If PLG customers keep only 75% of revenue per year and sales-led customers keep 92%, the PLG cohort loses a quarter of its ARR each year and the gap narrows. The hybrid row wins because sales effort lands only on accounts the product already qualified. The 3-month payback is an upper bound, though: some of those 150 accounts would have upgraded on their own. Hold out a random 20% of PQLs with no rep contact to measure the true lift (chapter 16).</p>
+</div>
+
+<h3>5 · How the five target companies go to market</h3>
+<table>
+<tr><th>Company</th><th>Motion</th><th>What S&amp;O works on</th></tr>
+<tr><td>Datadog</td><td>Hybrid. Engineers can start with a free tier or trial, then land-and-expand with an enterprise sales team as usage and products per customer grow (chapter 14).</td><td>Rep capacity and territory plans, PQL and expansion signals, commit vs on-demand usage pricing, multi-product attach</td></tr>
+<tr><td>Google Cloud</td><td>Mostly sales-led for large enterprises, plus self-serve signup with promotional credits and partner and marketplace channels (chapter 10).</td><td>Industry vertical coverage, partner economics, credits and discount guardrails, backlog-to-revenue conversion</td></tr>
+<tr><td>Spotify</td><td>Consumer freemium: the Free tier is the top of the Premium funnel. The ad business sells to advertisers through sales teams and self-serve ad tools (chapters 07, 25).</td><td>Free-to-Premium conversion, trial and promo design, advertiser self-serve vs managed sales mix</td></tr>
+<tr><td>DoorDash</td><td>Consumer acquisition through promotions and DashPass; merchant acquisition through both a sales team for large chains and self-serve signup for small merchants (chapter 04).</td><td>Merchant sales targeting by expected order volume, onboarding time, new-vertical selection</td></tr>
+<tr><td>Uber</td><td>Consumer app growth plus a sales-led Uber for Business motion for corporate travel and meals (chapter 12).</td><td>Business account pipeline, membership attach (Uber One), city-level launch playbooks</td></tr>
+</table>
+
+<h3>6 · Metrics to watch by motion</h3>
+<table>
+<tr><th>Funnel stage</th><th>PLG metric</th><th>Sales-led metric</th><th>Watch out for</th></tr>
+<tr><td>Acquire</td><td>Signups, cost per signup</td><td>Pipeline created, cost per opportunity</td><td>Signup spikes from low-intent channels</td></tr>
+<tr><td>Activate</td><td>Activation rate, time to value</td><td>Time to first deployment after signature</td><td>An activation event that does not predict paying</td></tr>
+<tr><td>Convert</td><td>Free-to-paid rate</td><td>Win rate, sales cycle length</td><td>Discounts that buy win rate at the cost of ACV</td></tr>
+<tr><td>Expand</td><td>Seat or usage growth, NRR</td><td>Upsell pipeline, NRR</td><td>Expansion hiding high logo churn (check GRR)</td></tr>
+<tr><td>Efficiency</td><td>CAC payback, magic number (chapter 09)</td><td>Same, plus quota attainment and rep ramp</td><td>Blended CAC that hides one losing channel</td></tr>
+</table>
+
+<h3>7 · Practice: signups up, conversion down</h3>
+<p><b>Prompt (illustrative):</b> A Datadog-style observability company cut the price of its entry plan and dropped the credit-card requirement on its trial. Quarterly signups rose from 50,000 to 70,000 (+40%), but free-to-paid conversion fell from 8% to 5%. The growth team calls it a win. Finance calls it a loss. Who is right, and what do you do?</p>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Do the math first:</b> paid customers went from 50,000 x 8% = 4,000 to 70,000 x 5% = 3,500, down 12.5%. On paid count alone, Finance is right.</p>
+<p><b>Then segment before concluding:</b> (1) Split by acquisition channel and company size. The likely story is that the new 20,000 signups are low-intent individuals, while conversion among the original type of signup is flat. If so, the base business is fine and the new users are a cheap option on future conversion. (2) Check ACV per paid customer; if the cheaper entry plan pulled ACV down, new ARR fell further than the paid count. (3) Check free-tier hosting cost per signup, since those users are not free to serve. (4) Look at 90-day cohorts, not the quarter: no-card trials often convert later.</p>
+<p><b>Recommendation:</b> keep the no-card trial if the 90-day cohort conversion of the new segment covers its hosting cost, and add a PQL rule so high-usage accounts get a sales touch. Report two numbers, not one: conversion of comparable signups (quality) and total new ARR (outcome).</p>
+</div>
+</details>
+
+<h3>8 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Calling PLG "cheaper" from CAC alone</td><td>Compare payback and LTV after churn; PLG cohorts often churn faster</td></tr>
+<tr><td>Celebrating signups</td><td>Track activated and paid accounts; a signup is a cost until it activates</td></tr>
+<tr><td>Crediting sales for every PQL that closes</td><td>Use a no-contact holdout to measure the lift from sales</td></tr>
+<tr><td>One blended funnel</td><td>Separate funnels by segment (SMB, mid-market, enterprise)</td></tr>
+<tr><td>Adding reps before the PQL rule works</td><td>Prove PQL-to-deal conversion with a small team, then scale capacity</td></tr>
+</table>
+
+<h3>Check yourself</h3>
+<div class="quiz" data-a="2">
+  <div class="q">An account pays $24,000 a year at 75% gross margin. Its CAC was $9,000. What is the CAC payback?</div>
+  <button class="opt">4.5 months</button>
+  <button class="opt">9 months</button>
+  <button class="opt">6 months</button>
+  <button class="opt">12 months</button>
+  <div class="exp">Monthly gross profit = 24,000 x 0.75 / 12 = $1,500. Payback = 9,000 / 1,500 = 6 months.</div>
+</div>
+<div class="quiz" data-a="0">
+  <div class="q">Reps close 30% of PQLs they contact. A random holdout of PQLs that got no rep contact upgraded at 18% on their own. What share of PQLs is the sales team actually adding?</div>
+  <button class="opt">About 12 points (30% minus 18%)</button>
+  <button class="opt">30%</button>
+  <button class="opt">18%</button>
+  <button class="opt">48%</button>
+  <div class="exp">The incremental effect is the difference between treated and holdout: 30% - 18% = 12 points. Credit and rep capacity plans should use the 12, not the 30.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">All numbers in this chapter are illustrative teaching examples; company motion descriptions are general summaries. Related chapters: 09 SaaS Metrics, 14 Datadog Deep-Dive, 16 Experimentation, 24 Pricing Strategy, 27 Cohort Analysis.</p>
 `});
 </script>
 <script id="boot-script">
