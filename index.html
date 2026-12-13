@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-12 · run 28 · Google Cloud capacity allocation case</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-google-cloud-capacity')">30 Case: Google Cloud Has More AI Demand Than Compute. Allocate Scarce Capacity and Close the Gap</a> (Part VII · Case Practice). This is the first chapter on capacity planning. It is anchored on Google Cloud&#39;s reported Q3 2026 figures ($30.7B revenue, $561B backlog, just over 55% converting within 24 months). It has clarifying questions, a segment data table, a three-step allocation model (contract floors, option value, rank and fill), a hidden worked allocation that compares pro-rata ($504.1M), greedy ($533.0M) and marginal-value ($547.4M) rules, a shadow-price explanation, a demand-versus-supply diagram, allocation SQL with a running total, a backlog-to-run-rate check (about $38.6B a quarter, 1.26x Q3), a four-quarter gap plan, a levers-by-lead-time table, a hidden model answer, common mistakes and three quizzes. Segment numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 10 terms (capacity planning, accelerator unit, shadow price, marginal contribution per unit, contract floor, take-or-pay contract, option value, headroom, lead time, throughput).</li>
+  <li><b>News check:</b> no new earnings, pricing changes or reorgs at the five companies since run 27. Minor item: the Google Cloud weekly roundup for Dec 8 to 12 lists Application Design Center as generally available. Datadog search results showed its Dec 1 Gartner Leader placement and Forrester AIOps Wave (both already logged); its AWS collaboration agreement turned out to be from re:Invent 2025, so it was not added as news. Uber, DoorDash and Spotify showed no December items beyond those already logged. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud" target="_blank">Google Cloud: What is new</a> · <a href="https://www.datadoghq.com/about/latest-news/press-releases/" target="_blank">Datadog newsroom</a> · <a href="https://www.uber.com/newsroom/news" target="_blank">Uber newsroom</a> · <a href="https://ir.doordash.com/news/" target="_blank">DoorDash IR</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-11 · run 27 · Go-to-market motions framework</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('gtm-plg-vs-sales-led')">29 Go-to-Market Motions: Product-Led, Sales-Led and the Hybrid Funnel</a> (Part III · Strategy Frameworks). It has a three-motion comparison table, a five-question motion chooser, a hybrid funnel diagram with a PQL branch, PQL routing SQL, a worked example comparing CAC payback for the same new ARR (7.5 months PLG, 12.5 months sales-led, 3.0 months for PQL routing), a table of how the five target companies go to market, metrics by funnel stage, a hidden-answer practice (signups up 40%, conversion down to 5%), common mistakes and two quizzes.</li>
@@ -1125,6 +1133,16 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Capacity planning","Matching future supply (people, compute, warehouses, drivers) to forecast demand, by deciding what to add, when, and with what lead time."],
+["Accelerator unit","An illustrative unit of AI compute capacity: one accelerator chip available for one period, such as one quarter."],
+["Shadow price","The value of one more unit of a scarce resource, equal to the value of the best use you could not serve; any lever cheaper than it pays."],
+["Marginal contribution per unit","The extra contribution earned by giving one more unit of a scarce resource to a given use; the ranking key for allocation."],
+["Contract floor","A minimum quantity a company has committed to deliver; it is served before any discretionary allocation."],
+["Take-or-pay contract","A contract where the buyer pays for a committed quantity whether or not it uses it, which gives the seller revenue visibility."],
+["Option value","The expected future value of an action beyond its payoff today, such as a proof of concept that may convert into a large deal."],
+["Headroom","Spare capacity kept on purpose, often 10 to 15 percent, to absorb failures, maintenance and demand spikes without breaking SLAs."],
+["Lead time","The time between deciding to add capacity and that capacity being usable; it decides which levers can close a near-term gap."],
+["Throughput","Work completed per unit of capacity per period; raising it frees capacity without buying more."],
 ["Go-to-market (GTM) motion","The repeatable path a company uses to turn prospects into paying and expanding customers, such as product-led, sales-led or a hybrid."],
 ["Product-led growth (PLG)","A motion where the product itself acquires, activates and converts users through a free tier, trial or self-serve signup."],
 ["Sales-led growth","A motion where reps and solutions engineers find, qualify and close deals, usually for larger contracts with an economic buyer."],
@@ -5249,6 +5267,185 @@ HAVING COUNT(DISTINCT u.user_id) &gt;= 10
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">All numbers in this chapter are illustrative teaching examples; company motion descriptions are general summaries. Related chapters: 09 SaaS Metrics, 14 Datadog Deep-Dive, 16 Experimentation, 24 Pricing Strategy, 27 Cohort Analysis.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-google-cloud-capacity", num:"30", title:"Case: Google Cloud Has More AI Demand Than Compute. Allocate Scarce Capacity and Close the Gap", mins:24, tag:"Case · Google · Capacity Planning", html:`
+<p>Most cases ask why demand is weak. This one is the opposite: demand is strong and <b>supply is the constraint</b>. That is the real situation in AI infrastructure. In Q3 2026 Google Cloud reported $30.7B of quarterly revenue (+103%), a 36.2% operating margin and a <b>$561B backlog</b>, with just over 55% of that backlog expected to convert to revenue within 24 months, while Alphabet spent $51.4B of capex in the quarter (see chapter 10). When the backlog grows faster than the fleet, someone in Cloud BizOps has to decide who gets the next chip, and how to get more chips sooner. That job is <b>capacity planning</b>.</p>
+
+<div class="callout"><span class="lbl">The prompt</span>You are on the Google Cloud Strategy &amp; Operations team. For next quarter, the fleet set aside for external AI customers can serve <b>100,000 accelerator units</b> (one unit = one accelerator for one quarter). Customer requests total <b>140,000 units</b>. The VP asks two things: (1) How should we allocate the 100,000 units? (2) What is the plan to close the gap over the next four quarters? All segment-level numbers below are <b>illustrative</b>; only the Q3 2026 company figures above are reported.</div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarifying questions a strong candidate asks</h3>
+<table>
+<tr><th>Question</th><th>Why it matters</th></tr>
+<tr><td>Which requests are already contracted, and what happens if we under-deliver?</td><td>Committed contracts are a floor, not a choice. Breaching them costs penalties, credits and trust, and it erodes backlog quality.</td></tr>
+<tr><td>Is the 100,000 fixed, or can we move capacity between internal products (Gemini, AI Mode) and Cloud?</td><td>The same fleet serves both segments. Internal versus external allocation is a separate, executive-level trade-off.</td></tr>
+<tr><td>Are units interchangeable across regions and chip types?</td><td>A unit in the wrong region or generation may not satisfy the request. Real allocation is done by pool, not in total.</td></tr>
+<tr><td>What is the objective: revenue, contribution, strategic share, or customer count?</td><td>Different objectives give different rankings. Name it before you rank.</td></tr>
+<tr><td>What is unmet demand likely to do: wait, go to another cloud, or disappear?</td><td>Demand that waits is deferred revenue; demand that leaves is lost lifetime value.</td></tr>
+<tr><td>What are lead times for new chips, racks, data center space and power?</td><td>Lead time decides which levers can close the gap next quarter and which only help in a year or two.</td></tr>
+</table>
+
+<h3>2 · The data you request</h3>
+<table>
+<tr><th>Segment (illustrative)</th><th>Units requested</th><th>Revenue per unit-quarter</th><th>Contribution margin</th><th>Contribution per unit</th><th>Notes</th></tr>
+<tr><td>A · Frontier AI lab, committed contract</td><td>45,000</td><td>$9,000</td><td>30%</td><td>$2,700</td><td>Contract floor is 40,000 units; extra 5,000 is uncommitted</td></tr>
+<tr><td>B · Enterprise managed AI (Vertex AI, Gemini API inference)</td><td>35,000</td><td>$14,000</td><td>50%</td><td>$7,000 + $2,000 pull-through</td><td>Pull-through = contribution on storage, data and Workspace sold alongside</td></tr>
+<tr><td>C · AI-native startups, on-demand</td><td>40,000</td><td>$11,000</td><td>40%</td><td>$4,400</td><td>High churn risk; will move to another cloud if refused</td></tr>
+<tr><td>D · Strategic proofs of concept in priority verticals</td><td>20,000</td><td>$6,000</td><td>20%</td><td>$1,200 today</td><td>Discounted; value is the chance of a large committed deal later</td></tr>
+<tr><td><b>Total</b></td><td><b>140,000</b></td><td></td><td></td><td></td><td>Supply: 100,000</td></tr>
+</table>
+
+<h3>3 · The model structure</h3>
+<p>Scarce capacity should go where the <b>marginal contribution per unit</b> is highest, after honoring hard constraints. Three steps:</p>
+<ol>
+<li><b>Honor floors.</b> Contracted minimums come first (segment A: 40,000).</li>
+<li><b>Price option value.</b> For a proof of concept, expected value per unit = today&#39;s contribution + P(convert) x future contribution per unit. Split the segment into tranches, since the best deals convert at a higher rate than the tail.</li>
+<li><b>Rank and fill.</b> Sort the remaining tranches by value per unit and fill until supply runs out. The value of the last tranche you can serve is the <b>shadow price</b> of capacity: what one more unit is worth.</li>
+</ol>
+<pre><code>Expected value per POC unit = contribution today + P(convert) x future contribution per unit
+  Top 8,000 POC units:   1,200 + 50% x 10,000 = 6,200
+  Other 12,000 units:    1,200 + 15% x 10,000 = 2,700</code></pre>
+
+<details><summary>Show the worked allocation (try it first)</summary>
+<div class="callout example"><span class="lbl">Worked example (illustrative)</span>
+<p><b>Ranking after the floor:</b> B enterprise $9,000 &gt; D top POCs $6,200 &gt; C startups $4,400 &gt; A extra and D tail $2,700.</p>
+<table>
+<tr><th>Fill order</th><th>Units granted</th><th>Running total</th><th>Value per unit</th><th>Expected contribution</th></tr>
+<tr><td>A floor (contract)</td><td>40,000</td><td>40,000</td><td>$2,700</td><td>$108.0M</td></tr>
+<tr><td>B enterprise</td><td>35,000</td><td>75,000</td><td>$9,000</td><td>$315.0M</td></tr>
+<tr><td>D top POCs</td><td>8,000</td><td>83,000</td><td>$6,200</td><td>$49.6M</td></tr>
+<tr><td>C startups (of 40,000 asked)</td><td>17,000</td><td>100,000</td><td>$4,400</td><td>$74.8M</td></tr>
+<tr><td>A extra, D tail</td><td>0</td><td>100,000</td><td>$2,700</td><td>$0</td></tr>
+<tr><td><b>Total</b></td><td><b>100,000</b></td><td></td><td></td><td><b>$547.4M</b></td></tr>
+</table>
+<p><b>Compare two naive rules.</b></p>
+<table>
+<tr><th>Rule</th><th>How it works</th><th>Expected contribution</th><th>Problem</th></tr>
+<tr><td>Pro-rata (everyone gets 71.4%)</td><td>45,000 x 0.714 = 32,143 for A, and so on</td><td>$504.1M</td><td>Breaches A&#39;s 40,000 floor; starves the best segment</td></tr>
+<tr><td>Greedy on today&#39;s contribution</td><td>Floor, then B, then C fills the last 25,000</td><td>$533.0M</td><td>Ignores POC option value; under-invests in future backlog</td></tr>
+<tr><td>Marginal value with option value</td><td>As above</td><td>$547.4M</td><td>Needs a credible conversion estimate; review it each quarter</td></tr>
+</table>
+<p>Pro-rata math: A 32,143 x 2,700 = $86.8M; B 25,000 x 9,000 = $225.0M; C 28,571 x 4,400 = $125.7M; D 14,286 units = 8,000 x 6,200 + 6,286 x 2,700 = $66.6M. Total $504.1M. The recommended allocation is worth about <b>$43M more per quarter</b> (+8.6%) and keeps the contract whole.</p>
+<p><b>Shadow price:</b> the last unit served is a startup unit at $4,400. Any lever that adds a unit of capacity for less than $4,400 per quarter of cost pays for itself this quarter. Revenue in this plan: 40,000 x 9,000 + 35,000 x 14,000 + 8,000 x 6,000 + 17,000 x 11,000 = <b>$1,085M</b>.</p>
+</div>
+</details>
+
+<div class="diagwrap">
+<svg viewBox="0 0 720 170" width="100%" style="max-width:720px;font-family:inherit;font-size:12px">
+  <text x="10" y="20" fill="#c9d1d9">Demand: 140,000 units requested</text>
+  <g stroke="#0d1117" stroke-width="1">
+    <rect x="10" y="28" width="225" height="30" fill="#58a6ff"/>
+    <rect x="235" y="28" width="175" height="30" fill="#3fb950"/>
+    <rect x="410" y="28" width="200" height="30" fill="#d29922"/>
+    <rect x="610" y="28" width="100" height="30" fill="#a371f7"/>
+  </g>
+  <g fill="#0d1117" font-size="11">
+    <text x="18" y="48">A lab 45k</text><text x="243" y="48">B enterprise 35k</text><text x="418" y="48">C startups 40k</text><text x="616" y="48">D POC 20k</text>
+  </g>
+  <text x="10" y="90" fill="#c9d1d9">Supply allocation: 100,000 units</text>
+  <g stroke="#0d1117" stroke-width="1">
+    <rect x="10" y="98" width="200" height="30" fill="#58a6ff"/>
+    <rect x="210" y="98" width="175" height="30" fill="#3fb950"/>
+    <rect x="385" y="98" width="40" height="30" fill="#a371f7"/>
+    <rect x="425" y="98" width="85" height="30" fill="#d29922"/>
+    <rect x="510" y="98" width="200" height="30" fill="none" stroke="#f85149" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="#0d1117" font-size="11">
+    <text x="18" y="118">A floor 40k</text><text x="218" y="118">B 35k</text><text x="388" y="118">D 8k</text><text x="432" y="118">C 17k</text>
+  </g>
+  <text x="530" y="118" fill="#f85149">Gap: 40,000 units</text>
+  <text x="10" y="155" fill="#93a1b3" font-size="11">Scale: 1,000 units = 5 px. Illustrative. Fill order: floor, then highest value per unit.</text>
+</svg>
+</div>
+
+<h3>4 · Allocation query</h3>
+<p>The same logic runs as SQL over a request table, one row per tranche, with a running total.</p>
+<pre><code>WITH ranked AS (
+  SELECT request_id, segment, units, value_per_unit, is_floor,
+         SUM(units) OVER (
+           ORDER BY is_floor DESC, value_per_unit DESC, request_id
+         ) AS cum_units
+  FROM capacity_requests
+  WHERE quarter = '2027Q1' AND pool = 'us-central-accel'
+)
+SELECT request_id, segment, units, value_per_unit,
+       CASE WHEN cum_units &lt;= 100000 THEN units
+            WHEN cum_units - units &lt; 100000 THEN 100000 - (cum_units - units)
+            ELSE 0 END AS units_granted
+FROM ranked
+ORDER BY cum_units;</code></pre>
+
+<h3>5 · Closing the gap: the four-quarter capacity plan</h3>
+<p>Start from the reported backlog to sanity-check the demand curve. If $561B x 55% = about $309B converts over 8 quarters, that averages about <b>$38.6B per quarter</b>, roughly 1.26x the Q3 2026 run rate of $30.7B (an even-conversion simplification). Demand for compute is not a forecast problem here; it is already contracted. The plan is about supply.</p>
+<table>
+<tr><th>Quarter (illustrative)</th><th>Demand (units)</th><th>Supply online</th><th>Gap</th><th>Gap after levers</th></tr>
+<tr><td>Q1</td><td>140,000</td><td>100,000</td><td>40,000</td><td>about 30,000</td></tr>
+<tr><td>Q2</td><td>160,000</td><td>120,000</td><td>40,000</td><td>about 22,000</td></tr>
+<tr><td>Q3</td><td>185,000</td><td>150,000</td><td>35,000</td><td>about 12,000</td></tr>
+<tr><td>Q4</td><td>210,000</td><td>190,000</td><td>20,000</td><td>about 0 (new data center online)</td></tr>
+</table>
+<table>
+<tr><th>Lever</th><th>Lead time</th><th>Illustrative impact</th><th>Trade-off</th></tr>
+<tr><td>Serving efficiency (batching, quantization, better compilers)</td><td>Weeks</td><td>+15% throughput on B frees 35,000 x (1 - 1/1.15) = about 4,600 units</td><td>Engineering time; needs quality checks</td></tr>
+<tr><td>Reclaim idle or low-priority internal capacity</td><td>Weeks to a quarter</td><td>5,000 to 10,000 units</td><td>Slows internal launches; an exec decision</td></tr>
+<tr><td>Price and mix (raise on-demand rates, steer to committed use discounts)</td><td>One billing cycle</td><td>Trims low-value requests; raises value per unit</td><td>Startup goodwill and churn</td></tr>
+<tr><td>Pull forward chip and rack deliveries</td><td>One to two quarters</td><td>Shifts supply earlier</td><td>Expedite fees; supplier allocation</td></tr>
+<tr><td>New data center space and power</td><td>Often well over a year</td><td>Step change in supply</td><td>Capex intensity and depreciation hit margin later</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Rule of thumb</span>Match each lever to the gap by lead time. Short gaps are closed with efficiency, reallocation and price. Long gaps need capex. Never plan to 100% utilization: keep headroom (often 10 to 15%) for failures, maintenance and surprise demand, or one outage will break committed SLAs.</div>
+<div class="callout warn"><span class="lbl">Watch out</span>Capex now is margin later. Every new unit adds depreciation for years. A good capacity plan shows the contribution per unit against the full cost per unit (depreciation, power, space), not just the cash price of the chip.</div>
+
+<h3>6 · Recommendation (how to say it)</h3>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Answer first:</b> Allocate the 100,000 units by marginal value after honoring contracts: 40,000 to the lab floor, 35,000 to enterprise managed AI, 8,000 to the top proofs of concept and 17,000 to startups. That is worth about $547M of expected contribution, about $43M more than pro-rata, and it keeps every commitment whole.</p>
+<p><b>Why:</b> enterprise managed AI earns the most per unit and pulls through other services; top proofs of concept carry option value that builds future backlog; startups fill the rest; uncommitted lab demand earns the least per unit.</p>
+<p><b>Gap plan:</b> efficiency and internal reallocation close about 10,000 units next quarter; pulled-forward deliveries shrink the gap through Q3; the new data center closes it in Q4. Shadow price is about $4,400 per unit-quarter, so any lever cheaper than that pays now.</p>
+<p><b>Risks and next steps:</b> validate POC conversion rates against history; check region and chip-type pools separately; agree a waitlist and communication plan for refused startups; revisit the ranking every quarter as prices and contracts change.</p>
+</div>
+</details>
+
+<h3>7 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Allocating pro-rata because it feels fair</td><td>Fairness is a constraint you can state; value per unit is the objective</td></tr>
+<tr><td>Ranking by revenue per unit</td><td>Rank by contribution (and option value); high-revenue, low-margin work can be the worst use of a scarce unit</td></tr>
+<tr><td>Treating total capacity as one pool</td><td>Allocate by region and chip type; a spare unit in the wrong pool is not supply</td></tr>
+<tr><td>Ignoring lead times</td><td>Map every lever to when it lands; capex does not fix next quarter</td></tr>
+<tr><td>Planning to 100% utilization</td><td>Keep headroom for failures and committed SLAs</td></tr>
+<tr><td>Forgetting what refused demand does</td><td>Estimate how much waits versus leaves for another cloud</td></tr>
+</table>
+
+<h3>8 · Quiz</h3>
+<div class="quiz" data-a="1">
+  <div class="q">After contract floors, which tranche should get the next scarce unit?</div>
+  <button class="opt">The one with the highest revenue per unit</button>
+  <button class="opt">The one with the highest contribution per unit, including option value</button>
+  <button class="opt">The customer who asked first</button>
+  <button class="opt">Every tranche equally</button>
+  <div class="exp">Scarce capacity should earn the most value per unit. Revenue ignores margin, and first-come or pro-rata ignore value entirely.</div>
+</div>
+<div class="quiz" data-a="2">
+  <div class="q">The last unit served earns $4,400 per quarter. A vendor offers 2,000 extra units next quarter at a cost of $5,000 per unit-quarter. Should you buy them for this quarter alone?</div>
+  <button class="opt">Yes, any extra capacity helps</button>
+  <button class="opt">Yes, because demand exceeds supply</button>
+  <button class="opt">No, the cost is above the shadow price of $4,400</button>
+  <button class="opt">Only if revenue per unit is above $5,000</button>
+  <div class="exp">The next units would serve demand worth about $4,400 each (the remaining startup requests), below the $5,000 cost. It can still make sense if it prevents high-value customers from leaving, but that must be argued, not assumed.</div>
+</div>
+<div class="quiz" data-a="0">
+  <div class="q">Serving efficiency raises throughput on 35,000 enterprise units by 25%. About how many units does that free?</div>
+  <button class="opt">About 7,000 units</button>
+  <button class="opt">About 8,750 units</button>
+  <button class="opt">About 25,000 units</button>
+  <button class="opt">None; throughput does not change unit count</button>
+  <div class="exp">The same work now needs 35,000 / 1.25 = 28,000 units, freeing 7,000. A common mistake is 35,000 x 25% = 8,750.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">Company figures (Q3 2026 Google Cloud revenue, margin, backlog and conversion, Alphabet capex) are from Alphabet&#39;s Q3 2026 results as logged in chapter 10 and the changelog. All segment, price, margin, demand and supply numbers are illustrative teaching examples, not Google data. Related chapters: 03 Unit Economics, 10 Google Deep-Dive, 15 Case: Google Cloud in Automotive, 21 Forecasting, 24 Pricing Strategy.</p>
 `});
 </script>
 <script id="boot-script">
