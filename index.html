@@ -481,6 +481,14 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-13 · run 29 · SQL and spreadsheets for operators</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('sql-excel-for-operators')">31 SQL and Spreadsheets for Operators: Grain, Ten Core Queries and Models People Trust</a> (Part II · Analytics & Metrics). This is the first chapter on SQL and spreadsheet craft. It covers grain and fan-out joins (with a diagram), a ten-pattern query toolkit, SQL for week-over-week change, a one-pass funnel, cohort retention and p50/p90 tails, a worked average-of-averages example ($31.67 wrong vs $29.00 right), spreadsheet modeling practices, a sanity-check checklist, a hidden-answer practice (trips up 12% but completed trips flat), a career-bridge note and three quizzes. All numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 9 terms (grain, fan-out join, window function, CTE, average of averages, p90, SUMIFS, XLOOKUP, source of truth).</li>
+  <li><b>News check:</b> no new earnings, pricing changes or reorgs at the five companies since run 28. Search results only surfaced items already logged: Spotify Wrapped 2026 (Dec 2), Datadog Gartner placements (Nov 23, Dec 1), Uber ezCater deal and executive departures, DoorDash Q3 2026 results and Instacart deal. Deep-dive numbers were not changed.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.uber.com/newsroom/news" target="_blank">Uber newsroom</a> · <a href="https://ir.doordash.com/news/" target="_blank">DoorDash IR</a> · <a href="https://www.datadoghq.com/newsroom/press-releases/" target="_blank">Datadog newsroom</a> · <a href="https://9to5mac.com/2026/12/02/spotify-wrapped-2026/" target="_blank">9to5Mac (Spotify Wrapped 2026)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-12 · run 28 · Google Cloud capacity allocation case</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-google-cloud-capacity')">30 Case: Google Cloud Has More AI Demand Than Compute. Allocate Scarce Capacity and Close the Gap</a> (Part VII · Case Practice). This is the first chapter on capacity planning. It is anchored on Google Cloud&#39;s reported Q3 2026 figures ($30.7B revenue, $561B backlog, just over 55% converting within 24 months). It has clarifying questions, a segment data table, a three-step allocation model (contract floors, option value, rank and fill), a hidden worked allocation that compares pro-rata ($504.1M), greedy ($533.0M) and marginal-value ($547.4M) rules, a shadow-price explanation, a demand-versus-supply diagram, allocation SQL with a running total, a backlog-to-run-rate check (about $38.6B a quarter, 1.26x Q3), a four-quarter gap plan, a levers-by-lead-time table, a hidden model answer, common mistakes and three quizzes. Segment numbers are illustrative.</li>
@@ -1133,6 +1141,15 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Grain","What one row of a table represents, such as one order, one order item or one user per day; state it before every join."],
+["Fan-out join","A join on a one-to-many key that repeats rows from the one side, so sums from that side are overstated."],
+["Window function","A SQL function such as LAG, ROW_NUMBER or SUM OVER that computes across related rows without collapsing them into one."],
+["CTE (common table expression)","A named subquery written with WITH at the top of a query; used to build an analysis in readable steps."],
+["Average of averages","Averaging ratios that have different denominators; it overweights small groups. Divide total numerator by total denominator instead."],
+["p90","The 90th percentile: the value that 90% of observations fall at or below; used to track the bad tail that an average hides."],
+["SUMIFS","A spreadsheet function that sums a range for rows meeting several conditions; a pivot table in formula form."],
+["XLOOKUP","A spreadsheet lookup that matches by value and survives inserted columns, unlike VLOOKUP with a fixed column number."],
+["Source of truth","The agreed official dataset or dashboard, often owned by finance, that other numbers must reconcile to."],
 ["Capacity planning","Matching future supply (people, compute, warehouses, drivers) to forecast demand, by deciding what to add, when, and with what lead time."],
 ["Accelerator unit","An illustrative unit of AI compute capacity: one accelerator chip available for one period, such as one quarter."],
 ["Shadow price","The value of one more unit of a scarce resource, equal to the value of the best use you could not serve; any lever cheaper than it pays."],
@@ -5446,6 +5463,185 @@ ORDER BY cum_units;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">Company figures (Q3 2026 Google Cloud revenue, margin, backlog and conversion, Alphabet capex) are from Alphabet&#39;s Q3 2026 results as logged in chapter 10 and the changelog. All segment, price, margin, demand and supply numbers are illustrative teaching examples, not Google data. Related chapters: 03 Unit Economics, 10 Google Deep-Dive, 15 Case: Google Cloud in Automotive, 21 Forecasting, 24 Pricing Strategy.</p>
+`});
+</script>
+<script>
+chapter({part:"Part II · Analytics & Metrics", id:"sql-excel-for-operators", num:"31", title:"SQL and Spreadsheets for Operators: Grain, Ten Core Queries and Models People Trust", mins:24, tag:"Toolkit", html:`
+<p>An S&amp;O operator is often the person who turns a vague question ("why is Denver soft this week?") into a number by end of day. That needs two tools: SQL to pull and shape data, and a spreadsheet to model and explain it. You do not need to be a data engineer. You do need to be fast, careful and able to defend every number. This chapter is the operator&#39;s subset: the habits and patterns that come up again and again.</p>
+
+<div class="callout"><span class="lbl">Why this matters for interviews</span>Many S&amp;O and BizOps job postings list SQL and advanced spreadsheet skills, and some interview loops include a live SQL or modeling exercise or a take-home. Check each posting for the exact format. The bar is not clever syntax; it is a correct answer, a stated grain and a sanity check.</div>
+
+<h3>1 · Grain first: the single most important habit</h3>
+<p>The <b>grain</b> of a table is what one row means: one order, one order item, one delivery attempt, one user per day. Most wrong numbers in business reviews come from mixing grains, usually through a join that multiplies rows (a <b>fan-out join</b>).</p>
+<div class="diagwrap"><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Fan-out join duplicates order rows">
+<rect x="10" y="30" width="170" height="110" rx="8" fill="var(--panel3)" stroke="var(--line)"/>
+<text x="95" y="52" text-anchor="middle" fill="var(--txt)" font-size="13" font-weight="bold">orders (1 row/order)</text>
+<text x="95" y="80" text-anchor="middle" fill="var(--muted)" font-size="12">order 101 · $40</text>
+<text x="95" y="102" text-anchor="middle" fill="var(--muted)" font-size="12">order 102 · $25</text>
+<rect x="235" y="30" width="170" height="110" rx="8" fill="var(--panel3)" stroke="var(--line)"/>
+<text x="320" y="52" text-anchor="middle" fill="var(--txt)" font-size="13" font-weight="bold">promos (1 row/promo)</text>
+<text x="320" y="80" text-anchor="middle" fill="var(--muted)" font-size="12">order 101 · promo A</text>
+<text x="320" y="102" text-anchor="middle" fill="var(--muted)" font-size="12">order 101 · promo B</text>
+<rect x="460" y="30" width="170" height="110" rx="8" fill="var(--panel3)" stroke="var(--accent)"/>
+<text x="545" y="52" text-anchor="middle" fill="var(--txt)" font-size="13" font-weight="bold">joined: SUM = $105</text>
+<text x="545" y="80" text-anchor="middle" fill="var(--muted)" font-size="12">101 · $40 · A</text>
+<text x="545" y="100" text-anchor="middle" fill="var(--muted)" font-size="12">101 · $40 · B (duplicate)</text>
+<text x="545" y="120" text-anchor="middle" fill="var(--muted)" font-size="12">102 · $25 · null</text>
+<text x="207" y="90" text-anchor="middle" fill="var(--txt)" font-size="18">+</text>
+<text x="432" y="90" text-anchor="middle" fill="var(--txt)" font-size="18">=</text>
+<text x="320" y="162" text-anchor="middle" fill="var(--muted)" font-size="12">True GOV is $65. The left join on a one-to-many key counted order 101 twice.</text>
+</svg></div>
+<div class="callout tip"><span class="lbl">Habit</span>Before any join, write one line: "orders is one row per order_id; promos is one row per order_id + promo_id." After the join, check that COUNT(*) equals COUNT(DISTINCT order_id) if you meant to stay at order grain. If not, aggregate the many side first, then join.</div>
+
+<h3>2 · The operator query toolkit</h3>
+<table>
+<tr><th>#</th><th>Business question</th><th>SQL pattern</th></tr>
+<tr><td>1</td><td>What happened week over week?</td><td>GROUP BY week + LAG() window</td></tr>
+<tr><td>2</td><td>Where is the drop concentrated?</td><td>GROUP BY segment, share of change</td></tr>
+<tr><td>3</td><td>Where do users fall out of the funnel?</td><td>COUNT(DISTINCT CASE WHEN step ...) per step</td></tr>
+<tr><td>4</td><td>Do new users stick?</td><td>Cohort by first-order month, activity by months since</td></tr>
+<tr><td>5</td><td>How bad is the tail?</td><td>PERCENTILE_CONT(0.5 / 0.9) for p50 and p90</td></tr>
+<tr><td>6</td><td>How far are we to the target?</td><td>Running total with SUM() OVER (ORDER BY date)</td></tr>
+<tr><td>7</td><td>Who are the top N per group?</td><td>ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)</td></tr>
+<tr><td>8</td><td>Did price, volume or mix move revenue?</td><td>Two-period CTEs joined on segment (see chapter 25)</td></tr>
+<tr><td>9</td><td>Is this metric even right?</td><td>Row counts, null counts, duplicate checks</td></tr>
+<tr><td>10</td><td>Did the test move the metric?</td><td>GROUP BY variant with per-user metric (see chapter 16)</td></tr>
+</table>
+
+<h4>Pattern 1: week over week with a window function</h4>
+<pre><code>WITH weekly AS (
+  SELECT DATE_TRUNC('week', created_at) AS wk,
+         COUNT(*)                       AS orders,
+         SUM(gov_usd)                   AS gov
+  FROM orders
+  WHERE status = 'delivered'
+  GROUP BY 1
+)
+SELECT wk, orders, gov,
+       gov / NULLIF(orders, 0)                                AS aov,
+       orders * 1.0 / LAG(orders) OVER (ORDER BY wk) - 1      AS orders_wow
+FROM weekly
+ORDER BY wk;</code></pre>
+
+<h4>Pattern 3: funnel in one pass</h4>
+<pre><code>SELECT market,
+       COUNT(DISTINCT CASE WHEN event = 'app_open'     THEN user_id END) AS opens,
+       COUNT(DISTINCT CASE WHEN event = 'store_view'   THEN user_id END) AS views,
+       COUNT(DISTINCT CASE WHEN event = 'checkout'     THEN user_id END) AS checkouts,
+       COUNT(DISTINCT CASE WHEN event = 'order_placed' THEN user_id END) AS orders
+FROM events
+WHERE event_date BETWEEN DATE '2026-11-30' AND DATE '2026-12-06'
+GROUP BY market;</code></pre>
+
+<h4>Pattern 4: cohort retention</h4>
+<pre><code>WITH firsts AS (
+  SELECT user_id, DATE_TRUNC('month', MIN(created_at)) AS cohort
+  FROM orders GROUP BY user_id
+)
+SELECT f.cohort,
+       DATEDIFF('month', f.cohort, DATE_TRUNC('month', o.created_at)) AS m,
+       COUNT(DISTINCT o.user_id) AS active_users
+FROM firsts f JOIN orders o ON o.user_id = f.user_id
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre>
+<p>Pivot the result into the retention triangle from chapter 27. Date function names differ by warehouse (Snowflake, BigQuery, Postgres); say which dialect you are using in an interview.</p>
+
+<h4>Pattern 5: tails, not averages</h4>
+<pre><code>SELECT market,
+       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY delivery_mins) AS p50,
+       PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY delivery_mins) AS p90
+FROM deliveries
+GROUP BY market;</code></pre>
+<p>Customers remember the bad deliveries. An average can hold steady while p90 gets much worse.</p>
+
+<h3>3 · Worked example: the average-of-averages trap</h3>
+<div class="callout example"><span class="lbl">Worked example (illustrative numbers)</span>
+<p>A regional lead asks for "average order value across our three markets this week." The data:</p>
+<table>
+<tr><th>Market</th><th>Orders</th><th>GOV</th><th>AOV</th></tr>
+<tr><td>A</td><td>10,000</td><td>$300,000</td><td>$30.00</td></tr>
+<tr><td>B</td><td>2,000</td><td>$80,000</td><td>$40.00</td></tr>
+<tr><td>C</td><td>8,000</td><td>$200,000</td><td>$25.00</td></tr>
+<tr><td><b>Total</b></td><td><b>20,000</b></td><td><b>$580,000</b></td><td><b>$29.00</b></td></tr>
+</table>
+<p><b>Wrong:</b> average the three AOVs: (30 + 40 + 25) / 3 = <b>$31.67</b>. This gives small market B the same weight as market A, which has five times the orders.</p>
+<p><b>Right:</b> total GOV / total orders = 580,000 / 20,000 = <b>$29.00</b>.</p>
+<p><b>Why it matters:</b> if next week market B doubles orders and nothing else changes, the true AOV rises to (580,000 + 80,000) / 22,000 = $30.00, while the average of averages stays $31.67. One number moves with the business; the other does not.</p>
+<p><b>In SQL:</b> compute ratios last. SUM the numerator and denominator at the level you report, then divide. Never AVG() a column that is already a ratio.</p>
+</div>
+
+<h3>4 · Spreadsheet craft: models other people can trust</h3>
+<table>
+<tr><th>Practice</th><th>What it looks like</th><th>Why</th></tr>
+<tr><td>Separate inputs, calculations and outputs</td><td>One Inputs tab, one Calc tab, one Summary tab</td><td>A reviewer can change an assumption without hunting</td></tr>
+<tr><td>Color code</td><td>Blue font = hard-coded input; black = formula; green = link to another tab</td><td>Shows at a glance what is an assumption</td></tr>
+<tr><td>No hard-codes inside formulas</td><td>=B5*Inputs!C3, not =B5*1.08</td><td>Hidden constants are the top cause of model errors</td></tr>
+<tr><td>Lookups that survive inserts</td><td>XLOOKUP or INDEX/MATCH, not VLOOKUP with a column number</td><td>Inserting a column breaks VLOOKUP silently</td></tr>
+<tr><td>Conditional sums</td><td>SUMIFS(gov, market, "A", week, W49)</td><td>Pivots in formula form; easy to audit</td></tr>
+<tr><td>Sensitivity built in</td><td>Two-way data table on price and volume, or a scenario switch</td><td>Execs ask "what if" in the meeting</td></tr>
+<tr><td>Check cells</td><td>Summary total minus source total = 0, flagged red if not</td><td>Catches broken links before the exec does</td></tr>
+</table>
+<div class="callout warn"><span class="lbl">Watch out</span>Do not paste values over formulas to "fix" a number. If the number is wrong, fix the input or the logic, and note the change. A model with pasted values cannot be refreshed next week.</div>
+
+<h3>5 · Sanity-check checklist before you share a number</h3>
+<table>
+<tr><th>Check</th><th>Query or method</th></tr>
+<tr><td>Grain holds after joins</td><td>COUNT(*) vs COUNT(DISTINCT key)</td></tr>
+<tr><td>Filters are right</td><td>Status (delivered vs placed vs canceled), test accounts, internal users excluded</td></tr>
+<tr><td>Time zone and week definition</td><td>Local time vs UTC; week starts Monday or Sunday</td></tr>
+<tr><td>Nulls</td><td>COUNT(*) - COUNT(col); decide whether null means zero or unknown</td></tr>
+<tr><td>Reconciles to the source of truth</td><td>Match the finance or official dashboard total within a stated tolerance</td></tr>
+<tr><td>Magnitude smell test</td><td>Is a 40% week-over-week move plausible? If not, look for a data issue first</td></tr>
+</table>
+
+<h3>6 · Practice: trips up 12%, completed trips flat</h3>
+<p><b>Prompt (illustrative):</b> An Uber-style city dashboard shows trips up 12% week over week. The city lead is about to celebrate, but the finance view shows completed trips flat. What happened, and what query proves it?</p>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Hypothesis:</b> the dashboard counts requests or all trip records, not completed trips. A spike in canceled or unfulfilled requests (for example, a supply shortage at peak, see chapter 08) would raise the count while completions stay flat.</p>
+<pre><code>SELECT DATE_TRUNC('week', requested_at) AS wk,
+       status,
+       COUNT(*) AS trips
+FROM trips
+WHERE city = 'X'
+  AND requested_at &gt;= DATE '2026-11-23'
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre>
+<p><b>What you would expect to see (illustrative):</b> completed 100,000 then 100,500 (+0.5%); rider-canceled 6,000 then 12,000; no driver found 4,000 then 9,500. Total moves from 110,000 to 122,000, about +11%, close to the headline jump.</p>
+<p><b>Answer first:</b> demand rose but fulfillment did not; this is a supply problem, not a win. Fix the dashboard metric to completed trips, and report requests and fulfillment rate (completed / requests: about 91% falling to about 82%) as separate lines.</p>
+</div>
+</details>
+
+<h3>7 · Bridge from your background</h3>
+<div class="callout tip"><span class="lbl">Career bridge</span>Three years on a data intelligence team at Samsung Austin Semiconductor is real SQL and data-quality experience. In S&amp;O interviews, frame it as business impact: which decision a query or dashboard changed, how you reconciled data to a trusted source, and how you explained a number to a non-technical leader. See chapter 20 for story prompts.</div>
+
+<h3>8 · Quiz</h3>
+<div class="quiz" data-a="2">
+  <div class="q">You left join orders (one row per order) to order_items (one row per item) and SUM(orders.gov). What happens?</div>
+  <button class="opt">GOV is correct</button>
+  <button class="opt">GOV is understated</button>
+  <button class="opt">GOV is overstated for orders with more than one item</button>
+  <button class="opt">The query fails</button>
+  <div class="exp">Each order row repeats once per item, so its GOV is counted several times. Aggregate items to order grain first, or sum from the orders table alone.</div>
+</div>
+<div class="quiz" data-a="1">
+  <div class="q">Market A has 9,000 orders at $20 AOV; market B has 1,000 orders at $50 AOV. What is the blended AOV?</div>
+  <button class="opt">$35.00</button>
+  <button class="opt">$23.00</button>
+  <button class="opt">$20.00</button>
+  <button class="opt">$27.50</button>
+  <div class="exp">(9,000 x 20 + 1,000 x 50) / 10,000 = 230,000 / 10,000 = $23.00. $35 is the average of averages.</div>
+</div>
+<div class="quiz" data-a="3">
+  <div class="q">Average delivery time is flat week over week, but complaints about late orders doubled. What do you check first?</div>
+  <button class="opt">The average again, in a different tool</button>
+  <button class="opt">Total order count</button>
+  <button class="opt">Average order value</button>
+  <button class="opt">The p90 delivery time and the share of orders past the promised time</button>
+  <div class="exp">Averages hide tails. A worse p90 with a better p50 can leave the mean flat while more customers get late orders.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">All data, tables and numbers in this chapter are illustrative teaching examples, not company data. SQL is written in a generic warehouse dialect; function names vary. Related chapters: 16 Experimentation, 21 Forecasting, 25 Case: Spotify Ad Yield (price-volume-mix), 27 Cohort Analysis.</p>
 `});
 </script>
 <script id="boot-script">
