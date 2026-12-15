@@ -481,6 +481,17 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-14 · run 30 · Uber robotaxi economics + DoorDash breach</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('uber-av-economics')">32 Uber&#39;s Robotaxi Strategy: Hybrid Networks, Partner Economics and Who Owns the Cars</a> (Part VI · Company Deep-Dives). It has a December 2026 fact table, a baseload-and-peak diagram, a partner model (own app vs Uber, and the volume lift a fee requires), a fee-vs-own model for Uber, a cannibalization adjustment, an operating scorecard with SQL, a hidden-answer launch case with stage gates, and three quizzes. Unit economics are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (hybrid network, baseload supply, operational design domain, residual value, asset-light model, breakeven uplift, volume guarantee, vehicle availability).</li>
+  <li><b>News: Uber AVs.</b> Motional began fully driverless paid rides on Uber in Las Vegas on Dec 2 with fewer than two dozen vehicles. Nevada approved up to 1,000 Uber autonomous vehicles statewide, with the cap lifted after one year. Rivian unveiled the D2 robotaxi for Uber (San Francisco and Miami from 2028; first phase 10,000 vehicles; Uber investment of up to $1.25B through 2031). The autonomous row in chapter 12 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.insurancejournal.com/news/west/2026/12/03/894250.htm" target="_blank">Reuters via Insurance Journal</a> · <a href="https://knpr.org/local/2026-12-10/how-do-rideshare-drivers-feel-about-new-robotaxis" target="_blank">Nevada Public Radio</a> · <a href="https://thenevadaglobe.com/702times/nevada-transportation-authority-approves-up-to-1000-uber-robotaxis-statewide-as-las-vegas-drivers-voice-concerns/" target="_blank">Nevada Globe</a> · <a href="https://finance.yahoo.com/technology/articles/rivian-unveils-uber-robotaxi-begins-145844786.html" target="_blank">Investing.com via Yahoo Finance (Rivian D2)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm" target="_blank">Uber Q3 2026 release</a> · <a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/uber-uber-q3-2026-earnings-call-transcript/" target="_blank">Uber Q3 2026 call transcript</a></div></li>
+  <li><b>News: DoorDash data breach.</b> DoorDash disclosed that attackers accessed user contact information (names, emails, phone numbers, delivery addresses). It says no passwords, payment card or full bank account information were accessed. Have I Been Pwned listed 273.9M affected email addresses on Dec 7; DoorDash has not published a count. A note was added to chapter 04.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident" target="_blank">DoorDash statement</a> · <a href="https://haveibeenpwned.com/Breach/DoorDash2026" target="_blank">Have I Been Pwned</a> · <a href="https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/" target="_blank">TechCrunch</a></div></li>
+  <li><b>News check:</b> no new earnings or pricing changes found at Datadog, Spotify or Google since run 29.</li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-13 · run 29 · SQL and spreadsheets for operators</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('sql-excel-for-operators')">31 SQL and Spreadsheets for Operators: Grain, Ten Core Queries and Models People Trust</a> (Part II · Analytics & Metrics). This is the first chapter on SQL and spreadsheet craft. It covers grain and fan-out joins (with a diagram), a ten-pattern query toolkit, SQL for week-over-week change, a one-pass funnel, cohort retention and p50/p90 tails, a worked average-of-averages example ($31.67 wrong vs $29.00 right), spreadsheet modeling practices, a sanity-check checklist, a hidden-answer practice (trips up 12% but completed trips flat), a career-bridge note and three quizzes. All numbers are illustrative.</li>
@@ -1141,6 +1152,14 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Hybrid network","A ride network that mixes autonomous vehicles and human drivers, so vehicles stay busy all day and people cover the peaks."],
+["Baseload supply","Steady, high-fixed-cost capacity sized to run most of the day, with flexible supply added for peaks."],
+["Operational design domain (ODD)","The area, roads, weather and hours in which an autonomous vehicle is approved to drive itself."],
+["Residual value","What an asset is worth at the end of its planned use; uncertain for autonomous vehicles, which makes lenders cautious."],
+["Asset-light model","Earning fees on activity while partners own the physical assets; lower capital needs, less control over supply."],
+["Breakeven uplift","The extra volume a channel must bring to pay for its fee: margin before fee divided by margin after fee, minus 1."],
+["Volume guarantee","A promise of minimum volume to a partner, with the promising side paying for any shortfall; cap it and exclude partner-caused gaps."],
+["Vehicle availability","Share of the fleet in service on a given day; separates uptime problems from demand problems."],
 ["Grain","What one row of a table represents, such as one order, one order item or one user per day; state it before every join."],
 ["Fan-out join","A join on a one-to-many key that repeats rows from the one side, so sums from that side are overstated."],
 ["Window function","A SQL function such as LAG, ROW_NUMBER or SUM OVER that computes across related rows without collapsing them into one."],
@@ -1526,6 +1545,8 @@ chapter({part:"Part VI · Company Deep-Dives", id:"doordash-deep-dive", num:"04"
 <tr><td><b>New surfaces and AI</b></td><td>Restaurant reservations grew over 340% Q/Q; launched Ask DoorDash, Text DoorDash, and an MCP interface for external AI agents. Autonomy and warehousing named as areas of substantial capital investment.</td><td>Sizing reservations as a merchant product; agentic-ordering channel economics; capex business cases.</td></tr>
 </table>
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000062/proddashex991-pressrelease.htm" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://www.fox5ny.com/news/doordash-buying-instacart-17b-what-means-customers" target="_blank">FOX 5 on what the Instacart deal means for customers</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000070/dash-20260930.htm" target="_blank">DoorDash Q3 2026 10-Q</a>.</p>
+
+<div class="callout warn"><span class="lbl">UPDATE · DEC 14, 2026 · DATA BREACH</span>DoorDash disclosed that attackers accessed user contact information, including delivery addresses, and says no passwords, payment cards or full bank account details were taken. Have I Been Pwned lists 273.9M affected email addresses; DoorDash has not published a count. The S&amp;O questions: did order frequency, new-user signup or account deletion change for notified users vs a matched group, what do support contacts and security spend cost, and does it affect the Instacart integration plan (shared identity and address data)? Sources are in the <a onclick="show('changelog')">Changelog</a> entry for 2026-12-14.</div>
 
 <h3>What S&amp;O teams at DoorDash typically do</h3>
 <ul>
@@ -2707,7 +2728,7 @@ Cash and short-term investments: $10.1B</code></pre>
 <h3>4 · Strategic bets</h3>
 <table>
 <tr><th>Bet</th><th>What Uber is doing</th><th>Metric S&amp;O watches</th><th>Key risk</th></tr>
-<tr><td><b>Autonomous vehicles</b></td><td>Platform for AV partners (Waymo, Zoox in Las Vegas, Pony.ai, Nvidia, Lucid and Nuro and others). CEO: about 700 fully driverless vehicles on Uber by end of 2026, over 2,000 in 2027.</td><td>Utilization per AV (trips per vehicle per day), cost per mile vs human driver, share of AV trips in launch cities</td><td>Partners go direct (own app) and Uber becomes only a demand channel with a thinner take</td></tr>
+<tr><td><b>Autonomous vehicles</b></td><td>Platform for AV partners (Waymo, Zoox in Las Vegas, Pony.ai, Nvidia, Lucid and Nuro and others). CEO: about 700 fully driverless vehicles on Uber by end of 2026, over 2,000 in 2027. Dec 2026: Motional went driverless on Uber in Las Vegas, Nevada approved up to 1,000 vehicles, and Rivian unveiled the D2 robotaxi for 2028. Economics in <a onclick="show('uber-av-economics')">chapter 32</a>.</td><td>Utilization per AV (trips per vehicle per day), cost per mile vs human driver, share of AV trips in launch cities</td><td>Partners go direct (own app) and Uber becomes only a demand channel with a thinner take</td></tr>
 <tr><td><b>Uber One</b></td><td>Cross-product membership (about 55M members per recent disclosures), free delivery and ride discounts</td><td>Member frequency, multi-product rate, retention vs non-members, net cost of benefits</td><td>Benefits subsidize trips members would have taken anyway</td></tr>
 <tr><td><b>Delivery beyond restaurants</b></td><td>Grocery and retail, plus ads on Uber Eats</td><td>Grocery GB share, ads revenue as % of Delivery GB, basket size</td><td>Competition with DoorDash (which is buying Instacart) and Amazon</td></tr>
 <tr><td><b>Delivery M&amp;A</b></td><td>Agreed (Jul 16, 2026) to buy Delivery Hero at EUR 41.50 per share in cash (about $14.8B; boards back it; close expected 2H 2027, subject to regulators). Agreed (Oct 2026) to buy U.S. workplace catering platform ezCater for about $2.3B cash (over $2.5B trailing gross bookings). Both pending as of Dec 2026.</td><td>Integration synergies, international Delivery GB mix, catering basket size and B2B frequency</td><td>Antitrust remedies, integration cost, debt load from the bridge financing</td></tr>
@@ -5642,6 +5663,173 @@ ORDER BY 1, 2;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">All data, tables and numbers in this chapter are illustrative teaching examples, not company data. SQL is written in a generic warehouse dialect; function names vary. Related chapters: 16 Experimentation, 21 Forecasting, 25 Case: Spotify Ad Yield (price-volume-mix), 27 Cohort Analysis.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VI · Company Deep-Dives", id:"uber-av-economics", num:"32", title:"Uber's Robotaxi Strategy: Hybrid Networks, Partner Economics and Who Owns the Cars", mins:24, tag:"Company · Uber · AV", html:`
+<p>Chapter <a onclick="show('uber-deep-dive')">12</a> covers Uber as a whole. This chapter zooms in on its largest open strategic question: <b>when the driver is software, what does Uber still own, and how much is that worth?</b> It is also the topic where a body electrical and telematics engineer has a real edge, because the answer depends on vehicle uptime, sensor cost and remote support as much as on marketplace theory.</p>
+
+<h3>1 · Where things stand (December 2026)</h3>
+<table>
+<tr><th>Fact</th><th>Detail</th><th>Why an operator cares</th></tr>
+<tr><td>Fleet targets</td><td>About 700 fully driverless vehicles on Uber by the end of 2026 and more than 2,000 by the end of 2027; management talks about 10,000-plus in 2028 and beyond</td><td>The near-term fleet is small. The decision is about position, not this year's profit</td></tr>
+<tr><td>Utilization claim</td><td>About 30% more trips per vehicle per day than mature operator-run apps. In new markets launched in 2026, Uber cites high twenties on its hybrid network vs low teens for Waymo and Tesla</td><td>This is Uber's whole pitch to partners. It is Uber's own comparison, so test it</td></tr>
+<tr><td>Las Vegas</td><td>Hyundai-backed Motional began fully driverless paid rides on Uber on Dec 2, with fewer than two dozen IONIQ 5 vehicles. It covers the Strip, downtown and shopping districts, not the airport or highways</td><td>A launch is a constrained service area first, a business second</td></tr>
+<tr><td>Nevada permission</td><td>The state authority approved up to 1,000 Uber autonomous vehicles statewide, with the cap lifted after the first year (reported Dec 10 to 12)</td><td>Regulation stops being the bottleneck; vehicles and operations become it</td></tr>
+<tr><td>Rivian</td><td>The D2 robotaxi, built for Uber, is planned for San Francisco and Miami from 2028, with a first phase of 10,000 vehicles. Uber may invest up to $1.25B in Rivian through 2031, tied to milestones</td><td>Uber is paying to secure supply, which is a step away from pure platform</td></tr>
+<tr><td>Waymo</td><td>Said in November it will end its exclusive Austin and Atlanta arrangement with Uber (reported to end January 2028)</td><td>The strongest operator is the one most able to go direct</td></tr>
+<tr><td>Who pays for cars</td><td>The CEO said Uber will put early vehicles on its own balance sheet because AV resale value is not established. The CFO expects third-party capital to finance fleets in the long run</td><td>Asset-light is the goal, not the starting point</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--muted)">Sources: Uber Q3 2026 release and call transcript (Nov 4, 2026), Reuters via Insurance Journal, Nevada Public Radio, Nevada Globe, Investing.com via Yahoo Finance. Links are in the Changelog entry for 2026-12-14.</p>
+
+<h3>2 · Why a hybrid network can beat a robotaxi-only app</h3>
+<p>Ride demand has sharp peaks. A robotaxi costs nearly the same per day whether it does 10 trips or 30. A fleet sized for Friday night sits idle on Tuesday morning, and a fleet sized for Tuesday leaves Friday riders waiting. A hybrid network runs AVs all day as <b>baseload</b> and lets human drivers cover the peaks, the way a power grid pairs steady plants with peaker plants.</p>
+<div class="diagwrap">
+<svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <line x1="60" y1="220" x2="650" y2="220" stroke="#93a1b3"/>
+  <line x1="60" y1="30" x2="60" y2="220" stroke="#93a1b3"/>
+  <path d="M60,200 C110,205 130,120 180,115 C230,112 250,160 310,155 C370,150 400,60 460,50 C520,42 560,130 650,180 L650,220 L60,220 Z" fill="#f5a524" opacity="0.25" stroke="#f5a524"/>
+  <path d="M60,202 C90,204 115,165 140,165 L590,165 C610,165 630,172 650,182 L650,220 L60,220 Z" fill="#3ecf8e" opacity="0.35" stroke="#3ecf8e"/>
+  <text x="350" y="198" fill="#e8eef5" text-anchor="middle">AV baseload: busy most of the day</text>
+  <text x="460" y="105" fill="#e8eef5" text-anchor="middle">Human drivers</text>
+  <text x="460" y="121" fill="#e8eef5" text-anchor="middle">cover the peak</text>
+  <text x="60" y="240" fill="#93a1b3">4 am</text>
+  <text x="180" y="240" fill="#93a1b3" text-anchor="middle">Morning peak</text>
+  <text x="460" y="240" fill="#93a1b3" text-anchor="middle">Evening peak</text>
+  <text x="650" y="240" fill="#93a1b3" text-anchor="end">2 am</text>
+  <text x="68" y="24" fill="#93a1b3">Trips requested per hour (illustrative shape)</text>
+</svg>
+</div>
+<p>The hybrid also covers trips outside the AV's <b>operational design domain</b> (ODD): the area, roads, weather and hours where it is approved to drive. If a rider wants the airport and the AV cannot go there, a human driver takes the trip and the rider stays in the app.</p>
+
+<h3>3 · The partner's choice: Uber's network or my own app?</h3>
+<p>Start from the partner's side, because the partner can leave. All unit numbers from here on are <b>illustrative teaching assumptions</b>, not company data.</p>
+<table>
+<tr><th>Assumption</th><th>Value</th></tr>
+<tr><td>Average fare per trip</td><td>$15</td></tr>
+<tr><td>Variable cost per trip (energy, cleaning, insurance, payments)</td><td>$4</td></tr>
+<tr><td>Uber platform fee</td><td>20% of fare = $3</td></tr>
+<tr><td>Vehicle with sensors: $100,000 over 5 years, no resale value</td><td>about $55 a day</td></tr>
+<tr><td>Depot, charging, maintenance, remote support</td><td>$90 a day</td></tr>
+<tr><td><b>Fixed cost per vehicle per day</b></td><td><b>$145</b></td></tr>
+</table>
+<div class="callout example"><span class="lbl">Worked example 1 · Partner profit per vehicle per day</span>
+<pre><code>Own app:  trips x (15 - 4)     - 145
+On Uber:  trips x (15 - 4 - 3) - 145
+
+New market     own app 13 trips:  13 x 11 - 145 =  -$2
+               on Uber 27 trips:  27 x  8 - 145 = +$71
+Mature market  own app 21 trips:  21 x 11 - 145 = +$86
+               on Uber 27 trips:  27 x  8 - 145 = +$71
+
+Uplift needed to justify the fee = margin before fee / margin after fee - 1
+                                 = 11 / 8 - 1 = 37.5%</code></pre>
+<p><b>Read:</b> in a new market, Uber turns a loss into a profit. In a mature market, where the partner already has its own demand, a lift of about 30% does <i>not</i> pay for a 20% fee under these assumptions. At a 30% lift, the highest fee that leaves the partner no worse off is 11 - 11 / 1.3 = $2.54, or about 17% of fare. The same partner can rationally join Uber in one city and leave it in another. This is one plausible lens on the Waymo decision, not a reported reason.</p></div>
+<p>The strategy point: Uber's bargaining power is highest at launch and fades as a partner builds its own rider base. So Uber wants <b>many</b> partners per city, longer terms signed early, and services that are hard to copy, such as shared depots, insurance, financing and peak coverage.</p>
+
+<h3>4 · Uber's choice: collect a fee or own the car?</h3>
+<p>Now suppose Uber buys the vehicle, pays the fixed costs, and pays the AV technology company a licence of $2.50 per trip.</p>
+<div class="callout example"><span class="lbl">Worked example 2 · Uber profit per vehicle per year</span>
+<pre><code>Fee model:  trips x 3 x 365
+Own model:  (trips x (15 - 4 - 2.5) - 145) x 365</code></pre>
+<table>
+<tr><th>Trips per vehicle per day</th><th>Fee model</th><th>Own model</th><th>Better for Uber</th></tr>
+<tr><td>13</td><td>$14,235</td><td>-$12,593</td><td>Fee, by a wide margin</td></tr>
+<tr><td>20</td><td>$21,900</td><td>$9,125</td><td>Fee</td></tr>
+<tr><td>27</td><td>$29,565</td><td>$30,843</td><td>About equal, but owning ties up $100,000</td></tr>
+<tr><td>35</td><td>$38,325</td><td>$55,663</td><td>Own</td></tr>
+</table>
+<p><b>Read:</b> owning breaks even at about 17 trips a day (145 / 8.5) and only beats the fee above about 26 (145 / 5.5). At 27 trips, Uber earns roughly $1,300 more a year for putting $100,000 at risk. That is a poor trade by itself. Owning makes sense only as a way to <b>start the market</b>: prove utilization, establish resale value, then hand the cars to outside investors.</p></div>
+<p><b>The assumption that can break it.</b> If sensors are obsolete after 3 years instead of 5, the vehicle costs about $91 a day, and the own model at 27 trips falls from about $30,800 to about $17,600 a year. Vehicle life matters as much as demand, which is why lenders ask about residual value first.</p>
+<table>
+<tr><th>Fleet</th><th>Vehicle capital at $100,000 each</th><th>Trips a year at 27 a day</th><th>Share of Uber trips (Q3 2026 annualized, about 16.2B)</th></tr>
+<tr><td>2,000</td><td>$0.2B</td><td>19.7M</td><td>0.1%</td></tr>
+<tr><td>10,000</td><td>$1.0B</td><td>98.6M</td><td>0.6%</td></tr>
+<tr><td>50,000</td><td>$5.0B</td><td>492.8M</td><td>3.0%</td></tr>
+</table>
+<p>For scale, Uber produced $2.5B of free cash flow in Q3 2026. It can fund the first few thousand cars easily. At tens of thousands, outside capital becomes a requirement.</p>
+
+<h3>5 · The question to ask: how much of this is new?</h3>
+<div class="callout warn"><span class="lbl">Gross vs incremental</span>If an AV trip replaces a human-driven trip, Uber only gains the difference. Suppose the fee model earns $3.00 per AV trip, a human trip earns Uber $2.20, and 70% of AV trips would have happened anyway. Incremental profit is 3.00 - 0.70 x 2.20 = <b>$1.46 per trip</b>, about half the headline. A per-vehicle figure of $29,565 becomes about $14,400. To measure it, launch in matched zones and compare total trips and total contribution, not AV trips (see <a onclick="show('experimentation-ab-testing')">chapter 16</a>).</div>
+
+<h3>6 · The operating scorecard</h3>
+<table>
+<tr><th>Metric</th><th>What it tells you</th><th>Engineering root causes to check</th></tr>
+<tr><td>Paid trips per in-service vehicle per day</td><td>The main economic driver</td><td>Pickup distance, ODD limits, charge timing</td></tr>
+<tr><td>Vehicle availability (% of fleet in service)</td><td>Whether idle cars are a demand or an uptime problem</td><td>Sensor faults, software rollbacks, parts lead time</td></tr>
+<tr><td>Deadhead share of miles</td><td>Cost with no revenue</td><td>Depot location, repositioning logic</td></tr>
+<tr><td>Remote assists per 1,000 trips</td><td>Whether support cost scales with the fleet</td><td>Road construction, pickup zones, connectivity loss</td></tr>
+<tr><td>Match acceptance and rider opt-out</td><td>Real rider demand for AVs</td><td>Wait time, walking distance, trust</td></tr>
+<tr><td>Safety events per million miles</td><td>Guardrail: it overrides every other metric</td><td>Any change in trend pauses expansion</td></tr>
+<tr><td>Driver earnings per online hour</td><td>Guardrail: human supply still carries the peak</td><td>AV density in the same zones and hours</td></tr>
+</table>
+<pre><code>-- Split "low utilization" into uptime vs demand, by city and week
+SELECT city,
+       DATE_TRUNC('week', service_date)                    AS wk,
+       SUM(paid_trips) * 1.0 / COUNT(*)                    AS trips_per_fleet_vehicle,
+       AVG(CASE WHEN in_service THEN 1.0 ELSE 0 END)       AS availability,
+       SUM(paid_trips) * 1.0
+         / NULLIF(SUM(CASE WHEN in_service THEN 1 END), 0) AS trips_per_active_vehicle
+FROM av_vehicle_day          -- grain: one row per vehicle per day
+GROUP BY 1, 2;</code></pre>
+<p>Trips per fleet vehicle equals availability times trips per active vehicle. If availability fell, call the depot. If trips per active vehicle fell, look at demand, pricing and dispatch.</p>
+
+<h3>7 · Practice case (attempt first)</h3>
+<div class="callout"><span class="lbl">Prompt (illustrative)</span>"You run AV launch strategy for one US city. A partner has 20 driverless vehicles live on Uber. The regulator allows 1,000. The partner wants to go to 200 in six months and asks Uber to guarantee 22 paid trips per vehicle per day. The city does about 150,000 Uber trips a day. Do you accept, and what are your gates?" Use the assumptions in sections 3 and 4. Take 20 minutes.</div>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Worked solution</span>
+<p><b>Answer first:</b> yes to growing to 200, but in stages, and cap the guarantee. A promise of 22 trips on every vehicle makes Uber pay for problems the partner controls, such as vehicle downtime.</p>
+<p><b>Is there enough demand?</b> 200 vehicles x 27 trips = 5,400 trips a day, or 3.6% of the city. Demand is not the limit overall, though the AV zone will be tighter than the city average. At 1,000 vehicles it is 27,000 trips, or 18%, and the effect on drivers becomes a first-order issue.</p>
+<p><b>What does the guarantee cost?</b> The partner keeps $8 per trip after variable cost and fee. If actual trips are 18, the shortfall is 4 trips x $8 = $32 per vehicle per day:</p>
+<pre><code>Shortfall cost:  200 x 32 x 182 days     = $1.16M
+Uber fees:       200 x 18 x $3 x 182     = $1.97M
+Net to Uber                              = $0.80M
+Guarantee wipes out the fees when (22 - t) x 8 = 3t  ->  t = 16 trips</code></pre>
+<p><b>Counter-offer:</b> guarantee 18 trips, not 22; count only vehicles in service at least 16 hours that day; cap total exposure at $0.5M; in return, ask for a two-year minimum number of vehicles on Uber.</p>
+<table>
+<tr><th>Gate</th><th>Must be true for 4 straight weeks</th><th>If not</th></tr>
+<tr><td>20 to 60</td><td>No serious safety event with AV at fault; availability at least 85%</td><td>Hold and fix depot operations</td></tr>
+<tr><td>60 to 120</td><td>At least 18 trips per active vehicle; remote assists per 1,000 trips falling</td><td>Widen the service area or hours before adding cars</td></tr>
+<tr><td>120 to 200</td><td>At least 22 trips; total zone trips up vs matched zones; driver earnings per hour down no more than 3%</td><td>Pause and shift cars to undersupplied hours</td></tr>
+</table>
+<p><b>Biggest risk:</b> the partner learns the city on Uber's demand, then leaves. The minimum-vehicle term and a second partner in the same city are the hedges.</p></div>
+</details>
+
+<h3>8 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>"No driver pay means huge margins"</td><td>Driver pay is replaced by vehicle, depot, remote support and technology costs, most of them fixed. Utilization decides the margin</td></tr>
+<tr><td>Accepting the 30% lift as proof the partner stays</td><td>Compare it with the lift the fee requires, city by city</td></tr>
+<tr><td>Reading a 1,000-vehicle permit as a 1,000-vehicle fleet</td><td>A permit is a ceiling. Count vehicles in paid service</td></tr>
+<tr><td>Counting every AV trip as growth</td><td>Subtract the human trips it replaced</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Career bridge</span>Motional is backed by Hyundai and its Las Vegas service runs on the IONIQ 5, so Aaron can speak to this story with credibility. Keep it to public facts and general engineering judgment; never share internal Hyundai information, and say so if asked. A strong line: "I work on vehicle electrical and telematics systems, so when someone says utilization is low, my first question is whether the car was unavailable or the rider was."</div>
+
+<h3>9 · Quiz</h3>
+<div class="quiz" data-a="2">
+  <div class="q">A partner earns $10 per trip before platform fees. The platform charges $2 per trip. How much more volume must the platform bring for the partner to break even on joining?</div>
+  <button class="opt">2%</button>
+  <button class="opt">20%</button>
+  <button class="opt">25%</button>
+  <button class="opt">50%</button>
+  <div class="exp">10 / (10 - 2) - 1 = 25%. Fixed cost is the same either way, so only contribution per trip matters. The answer is always higher than fee / margin (20%).</div>
+</div>
+<div class="quiz" data-a="0">
+  <div class="q">Trips per fleet vehicle fell from 24 to 20. Trips per active vehicle stayed at 26.7. What happened?</div>
+  <button class="opt">Availability fell from about 90% to about 75%: an uptime problem</button>
+  <button class="opt">Rider demand fell</button>
+  <button class="opt">Prices were too high</button>
+  <button class="opt">Human drivers took the trips</button>
+  <div class="exp">24 / 26.7 = 90% and 20 / 26.7 = 75%. Cars that were on the road stayed just as busy, so start with maintenance and depot operations.</div>
+</div>
+<div class="quiz" data-a="3">
+  <div class="q">Why might Uber put early AVs on its own balance sheet even though fees look better per dollar of capital?</div>
+  <button class="opt">Owning is always more profitable</button>
+  <button class="opt">Regulators require it</button>
+  <button class="opt">It removes cannibalization</button>
+  <button class="opt">Lenders lack data on resale value and earnings, so someone must prove them first</button>
+  <div class="exp">Early ownership buys evidence. Once utilization and vehicle life are proven, third-party investors can finance the fleet and Uber can return to a lighter model.</div>
+</div>
 `});
 </script>
 <script id="boot-script">
