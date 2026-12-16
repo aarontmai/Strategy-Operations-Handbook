@@ -481,6 +481,22 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-15 · run 31 · Spotify AI add-on case + deal and regulatory updates</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-spotify-ai-remix-addon')">33 Case: Spotify Wants to Sell an AI Remix Add-On. Price It, Size It and Decide Whether to Launch</a> (Part VII · Case Practice). It is the first case on add-on pricing. It separates what Spotify has announced from what the press has reported, then works through attach rate, three price points, a breakeven with a minimum guarantee, a heavy-user stress test, margin dilution, a retention estimate, a four-group test with SQL, a hidden model answer and three quizzes. Case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (attach rate, minimum guarantee, stated intent, margin dilution, usage allowance, catalog coverage, contribution per eligible customer, Second Request).</li>
+  <li><b>News: Spotify Remix.</b> Universal, Merlin, Kobalt and Believe have signed licences, and artists must opt in. The $4 to $5 monthly price and early 2027 timing are press reports; Spotify has not confirmed either.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://themusic.tech/news/spotify-ai-fan-remix-tool-labels-signed-artists-opt-in" target="_blank">The Music Tech (Dec 13)</a> · <a href="https://thenextweb.com/news/spotify-ai-remix-tool-2027-launch" target="_blank">The Next Web on the FT report</a></div></li>
+  <li><b>News: DoorDash and Instacart antitrust review.</b> Reuters reported on Nov 16 that the Justice Department will review the deal. MLex reports that HSR paperwork was filed on Nov 19 and the waiting period expires on Dec 21. Four senators asked the department to answer by Dec 17 whether it will issue a Second Request, and Senator Warren and two other lawmakers sent DoorDash questions due Jan 4. No Second Request was found in public reports. Chapter 11 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.mlex.com/mlex/dealrisk/articles/2566993" target="_blank">MLex (HSR dates)</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/justice-department-review-doordash-17-173222271.html" target="_blank">Yahoo Finance (DOJ review)</a> · <a href="https://www.booker.senate.gov/imo/media/doc/booker_et_allettertodojredoordashinstacartmerger.pdf" target="_blank">Senators&#39; letter</a> · <a href="https://qz.com/democrats-doordash-instacart-warren-antitrust-letter-121526" target="_blank">Quartz (Warren letter)</a></div></li>
+  <li><b>Backfill: DoorDash New York City settlement.</b> In September 2026 DoorDash agreed to pay $131.5M over delivery worker pay: more than $115M to workers and more than $16M in penalties and fines. The city says first payments are now expected by Dec 18. A note was added to chapter 04.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.nyc.gov/site/dca/workers/workersrights/doordash-delivery-workers.page" target="_blank">NYC DCWP</a> · <a href="https://www.aljazeera.com/economy/2026/9/22/nyc-mayor-mamdani-reaches-record-doordash-settlement-for-underpaid-workers" target="_blank">Al Jazeera</a></div></li>
+  <li><b>News: Uber.</b> Holders of about 87.13% of Delivery Hero shares accepted the Uber offer (announced Nov 27); closing is still expected in the second half of 2027, subject to regulators. On Dec 10 Uber launched Charge with Uber, which lets drivers find, start and pay for EV charging in the driver app, first in California with Electrify America and in France. Chapter 12 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.verdictfoodservice.com/newsletters/uber-secures-87-of-delivery-hero-shares-following-takeover-offer" target="_blank">Verdict Foodservice</a> · <a href="https://www.prnewswire.com/news-releases/electrify-america-becomes-first-us-charging-network-to-launch-with-charge-with-uber-302962754.html" target="_blank">Electrify America release</a> · <a href="https://driveteslacanada.ca/news/uber-charge-with-uber-electrify-america-charging-discounts/" target="_blank">Drive Tesla</a></div></li>
+  <li><b>News: Google Cloud</b> and Salesforce launched Geminiforce on Dec 9, which lets sellers work with Salesforce from the Gemini agent. <b>Datadog:</b> nothing new on earnings, pricing or strategy.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.googlecloudpresscorner.com/" target="_blank">Google Cloud Press Corner</a> · <a href="https://investors.datadoghq.com/" target="_blank">Datadog investor relations</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-14 · run 30 · Uber robotaxi economics + DoorDash breach</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('uber-av-economics')">32 Uber&#39;s Robotaxi Strategy: Hybrid Networks, Partner Economics and Who Owns the Cars</a> (Part VI · Company Deep-Dives). It has a December 2026 fact table, a baseload-and-peak diagram, a partner model (own app vs Uber, and the volume lift a fee requires), a fee-vs-own model for Uber, a cannibalization adjustment, an operating scorecard with SQL, a hidden-answer launch case with stage gates, and three quizzes. Unit economics are illustrative.</li>
@@ -1152,6 +1168,14 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Attach rate","Share of eligible customers who also buy an add-on. Always state the base, such as US subscribers or all subscribers."],
+["Minimum guarantee","A fixed amount promised to a supplier or rights holder even if their revenue share would come to less; it turns a variable cost into a floor."],
+["Stated intent","What people say they will buy in a survey. It runs higher than real purchases, so discount it before using it in a forecast."],
+["Margin dilution","When a profitable new line has a lower margin than the core business, so total profit rises while the margin percentage falls."],
+["Usage allowance","A cap on how much of a costly feature a flat price includes, used to stop heavy users from erasing the margin."],
+["Catalog coverage","Share of listening or demand that the available content can serve; more useful than counting signed suppliers."],
+["Contribution per eligible customer","Contribution divided by everyone who was offered a product, not only buyers; lets you compare prices fairly in a test."],
+["Second Request","A demand from US antitrust agencies for more information on a merger, which extends the waiting period before the deal can close."],
 ["Hybrid network","A ride network that mixes autonomous vehicles and human drivers, so vehicles stay busy all day and people cover the peaks."],
 ["Baseload supply","Steady, high-fixed-cost capacity sized to run most of the day, with flexible supply added for peaks."],
 ["Operational design domain (ODD)","The area, roads, weather and hours in which an autonomous vehicle is approved to drive itself."],
@@ -1547,6 +1571,8 @@ chapter({part:"Part VI · Company Deep-Dives", id:"doordash-deep-dive", num:"04"
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000062/proddashex991-pressrelease.htm" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://www.fox5ny.com/news/doordash-buying-instacart-17b-what-means-customers" target="_blank">FOX 5 on what the Instacart deal means for customers</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000070/dash-20260930.htm" target="_blank">DoorDash Q3 2026 10-Q</a>.</p>
 
 <div class="callout warn"><span class="lbl">UPDATE · DEC 14, 2026 · DATA BREACH</span>DoorDash disclosed that attackers accessed user contact information, including delivery addresses, and says no passwords, payment cards or full bank account details were taken. Have I Been Pwned lists 273.9M affected email addresses; DoorDash has not published a count. The S&amp;O questions: did order frequency, new-user signup or account deletion change for notified users vs a matched group, what do support contacts and security spend cost, and does it affect the Instacart integration plan (shared identity and address data)? Sources are in the <a onclick="show('changelog')">Changelog</a> entry for 2026-12-14.</div>
+
+<div class="callout warn"><span class="lbl">CONTEXT · NYC WORKER PAY SETTLEMENT</span>In September 2026 DoorDash agreed to pay $131.5M to settle New York City findings on delivery worker pay: more than $115M to workers and more than $16M in penalties and fines. The S&amp;O questions: what does a minimum pay rate do to cost per order in a regulated city, how much of that can fees recover before orders fall, and what checks would catch an underpayment within days instead of years? Sources are in the <a onclick="show('changelog')">Changelog</a> entry for 2026-12-15.</div>
 
 <h3>What S&amp;O teams at DoorDash typically do</h3>
 <ul>
@@ -2512,6 +2538,7 @@ chapter({part:"Part VII · Case Practice", id:"case-doordash-instacart", num:"11
 <tr><td>Financing</td><td>Cash on hand plus debt; JPMorgan committed a 364-day bridge loan of up to $13.0B; no financing condition</td></tr>
 <tr><td>Timing</td><td>Close expected late 2027 or 1H 2028, subject to HSR, Instacart holder approval, and approvals including Canada and Israel</td></tr>
 <tr><td>Brand</td><td>Instacart brand and app remain; companies operate independently until close</td></tr>
+<tr><td>Antitrust status (Dec 15, 2026)</td><td>HSR paperwork filed Nov 19; waiting period reported to expire Dec 21 (MLex). Reuters reported that the Justice Department will review the deal. Four senators asked it to scrutinize the deal and say whether it will issue a Second Request, which would extend the wait. None had been reported as of this date.</td></tr>
 </table>
 <p style="font-size:12.5px;color:var(--muted)">Sources: Instacart Q3 2026 release and 10-Q, DoorDash Q3 2026 release, TechCrunch and Supermarket News deal coverage. Links in the Changelog entry for 2026-11-23.</p>
 
@@ -2731,8 +2758,8 @@ Cash and short-term investments: $10.1B</code></pre>
 <tr><td><b>Autonomous vehicles</b></td><td>Platform for AV partners (Waymo, Zoox in Las Vegas, Pony.ai, Nvidia, Lucid and Nuro and others). CEO: about 700 fully driverless vehicles on Uber by end of 2026, over 2,000 in 2027. Dec 2026: Motional went driverless on Uber in Las Vegas, Nevada approved up to 1,000 vehicles, and Rivian unveiled the D2 robotaxi for 2028. Economics in <a onclick="show('uber-av-economics')">chapter 32</a>.</td><td>Utilization per AV (trips per vehicle per day), cost per mile vs human driver, share of AV trips in launch cities</td><td>Partners go direct (own app) and Uber becomes only a demand channel with a thinner take</td></tr>
 <tr><td><b>Uber One</b></td><td>Cross-product membership (about 55M members per recent disclosures), free delivery and ride discounts</td><td>Member frequency, multi-product rate, retention vs non-members, net cost of benefits</td><td>Benefits subsidize trips members would have taken anyway</td></tr>
 <tr><td><b>Delivery beyond restaurants</b></td><td>Grocery and retail, plus ads on Uber Eats</td><td>Grocery GB share, ads revenue as % of Delivery GB, basket size</td><td>Competition with DoorDash (which is buying Instacart) and Amazon</td></tr>
-<tr><td><b>Delivery M&amp;A</b></td><td>Agreed (Jul 16, 2026) to buy Delivery Hero at EUR 41.50 per share in cash (about $14.8B; boards back it; close expected 2H 2027, subject to regulators). Agreed (Oct 2026) to buy U.S. workplace catering platform ezCater for about $2.3B cash (over $2.5B trailing gross bookings). Both pending as of Dec 2026.</td><td>Integration synergies, international Delivery GB mix, catering basket size and B2B frequency</td><td>Antitrust remedies, integration cost, debt load from the bridge financing</td></tr>
-<tr><td><b>Supply growth</b></td><td>Shifting incentives from rider discounts to driver pay after Q3 international undersupply</td><td>Supply hours, unfulfilled requests, cost per incremental hour</td><td>Incentive spend erodes the margin gains above</td></tr>
+<tr><td><b>Delivery M&amp;A</b></td><td>Agreed (Jul 16, 2026) to buy Delivery Hero at EUR 41.50 per share in cash (about $14.8B; boards back it; close expected 2H 2027, subject to regulators). Agreed (Oct 2026) to buy U.S. workplace catering platform ezCater for about $2.3B cash (over $2.5B trailing gross bookings). Both pending as of Dec 2026. Holders of about 87.13% of Delivery Hero shares had accepted the offer when the final acceptance period ended (announced Nov 27).</td><td>Integration synergies, international Delivery GB mix, catering basket size and B2B frequency</td><td>Antitrust remedies, integration cost, debt load from the bridge financing</td></tr>
+<tr><td><b>Supply growth</b></td><td>Shifting incentives from rider discounts to driver pay after Q3 international undersupply. Dec 10, 2026: launched Charge with Uber, in-app EV charging for drivers with partner discounts, first in California and France</td><td>Supply hours, unfulfilled requests, cost per incremental hour</td><td>Incentive spend erodes the margin gains above</td></tr>
 <tr><td><b>Freight</b></td><td>Digital freight brokerage, now loss-narrowing</td><td>GB per load, gross margin per load, breakeven timing</td><td>Freight cycle; small relative to the core</td></tr>
 </table>
 
@@ -4771,7 +4798,7 @@ Implied CAGR from a multiple = multiple ^ (1/n) - 1</code></pre>
 <tr><td>Price increases</td><td>Lifts revenue, but most music royalties scale as a share of revenue, so the music margin in percent moves less than people expect</td><td>ARPU by market, churn after price change</td></tr>
 <tr><td>Non-music content</td><td>Podcasts are in their second year of profitability; audiobooks and video podcasts have a different cost structure from music licensing</td><td>Gross margin by content type, hours mix</td></tr>
 <tr><td>Marketplace</td><td>Tools sold to labels and artists (promotion and discovery products) carry little content cost; company says marketplace gross profit in 2025 was about 4x 2021</td><td>Marketplace gross profit, participating labels</td></tr>
-<tr><td>Add-ons</td><td>Audiobooks+ and Remix are sold on top of Premium; analyst coverage reports Remix as margin neutral to accretive</td><td>Add-on attach rate, add-on ARR</td></tr>
+<tr><td>Add-ons</td><td>Audiobooks+ and Remix are sold on top of Premium; analyst coverage reports Remix as margin neutral to accretive (chapter <a onclick="show('case-spotify-ai-remix-addon')">33</a> tests that claim with illustrative numbers)</td><td>Add-on attach rate, add-on ARR</td></tr>
 <tr><td>Ads rebuild</td><td>Ad-supported gross margin (18.7% in Q3 2026) is far below Premium (34.5%), so better ad yield lifts the blend</td><td>Ad gross margin, eCPM, fill rate (see chapter 25)</td></tr>
 </table>
 
@@ -5830,6 +5857,200 @@ Guarantee wipes out the fees when (22 - t) x 8 = 3t  ->  t = 16 trips</code></pr
   <button class="opt">Lenders lack data on resale value and earnings, so someone must prove them first</button>
   <div class="exp">Early ownership buys evidence. Once utilization and vehicle life are proven, third-party investors can finance the fleet and Uber can return to a lighter model.</div>
 </div>
+`});
+</script>
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-spotify-ai-remix-addon", num:"33", title:"Case: Spotify Wants to Sell an AI Remix Add-On. Price It, Size It and Decide Whether to Launch", mins:24, tag:"Case · Spotify · Add-On Pricing", html:`
+<p>Earlier pricing cases asked whether to raise the price of something people already buy. This one asks a different question: <b>should we sell a second thing on top?</b> Add-ons look like free money because the customer is already paying you. They are not free. Each one has its own variable cost, its own supplier deal and its own way of disappointing people. The case uses a product Spotify has announced but not yet launched.</p>
+
+<h3>What is real, and what is only reported (as of Dec 15, 2026)</h3>
+<table>
+<tr><th>Item</th><th>Status</th><th>Detail</th></tr>
+<tr><td>Product</td><td>Announced by Spotify</td><td>An AI tool for fan-made remixes and covers, sold as a paid add-on for Premium users. First licence deal was with Universal Music Group in May 2026.</td></tr>
+<tr><td>Licensors</td><td>Announced</td><td>Universal, Merlin, Kobalt and Believe (including TuneCore). Press reports conflict on Sony and Warner, so treat those two as unconfirmed.</td></tr>
+<tr><td>Artist consent</td><td>Announced</td><td>Opt-in. A signed label does not mean a participating artist. Billboard reports that recruiting top talent has been challenging.</td></tr>
+<tr><td>Price</td><td><b>Press report only</b></td><td>$4 to $5 a month on top of Premium, per the Financial Times. Spotify has not announced a price.</td></tr>
+<tr><td>Timing</td><td><b>Press report only</b></td><td>Early 2027, possibly shown around the Grammy Awards in February.</td></tr>
+<tr><td>Demand</td><td><b>Analyst estimate</b></td><td>A Bernstein analyst put sign-ups at 7% to 8% by the end of 2028. One outlet says that is a share of US subscribers, another says all subscribers.</td></tr>
+<tr><td>Rates and splits</td><td>Not disclosed</td><td>How much goes to labels, artists and songwriters is unknown.</td></tr>
+</table>
+<div class="callout warn"><span class="lbl">Check the denominator</span>The same analyst estimate appears in the press with two different bases. On Spotify's 306M subscribers (chapter 07), 8% of everyone is about 24M people. On a US-only base it is a small fraction of that. Before you use a percentage from an article, find out what it is a percentage of.</div>
+
+<div class="callout"><span class="lbl">The prompt</span>You are on Spotify's S&amp;O team. The VP of Subscriptions asks: <b>"We can launch the Remix add-on in the US next quarter. What should it cost, how big is it in year one, and should we go?"</b> Every number from here on is <b>illustrative</b>, including the US subscriber base.</div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarifying questions a strong candidate asks</h3>
+<table>
+<tr><th>Question</th><th>Why it matters</th></tr>
+<tr><td>Is the goal profit, retention, or a better position with labels?</td><td>Each goal picks a different price. A retention play could be priced near cost.</td></tr>
+<tr><td>How are rights holders paid: a share of revenue, a fee per remix, or a guaranteed minimum?</td><td>This is the largest cost line, and a guarantee turns a variable cost into a fixed one.</td></tr>
+<tr><td>What does one generation cost, and is usage capped?</td><td>A flat price with unlimited AI usage means your most enthusiastic users can cost you money.</td></tr>
+<tr><td>What share of popular listening is covered by artists who opted in?</td><td>If the songs people want are missing, trial users will not stay.</td></tr>
+<tr><td>Can users on Family and Duo plans buy it individually?</td><td>It changes who counts as an eligible buyer.</td></tr>
+</table>
+
+<h3>2 · The data you request</h3>
+<table>
+<tr><th>Input (illustrative)</th><th>Value</th></tr>
+<tr><td>Eligible US Premium subscribers</td><td>60M</td></tr>
+<tr><td>Rights holder share of add-on price</td><td>55%</td></tr>
+<tr><td>Payment fees</td><td>5% of price</td></tr>
+<tr><td>AI generation cost</td><td>$0.03 per remix, 20 remixes per user per month = $0.60</td></tr>
+<tr><td>Moderation and support</td><td>$0.15 per user per month</td></tr>
+<tr><td>Fixed cost (team, launch marketing)</td><td>$30M a year</td></tr>
+<tr><td>Minimum guarantee to rights holders</td><td>$80M a year, credited against the 55% share</td></tr>
+<tr><td>Survey intent at $4.99</td><td>8% definitely would buy, 15% probably would buy</td></tr>
+</table>
+
+<h3>3 · The model structure</h3>
+<pre><code>Yearly profit = eligible subscribers x attach rate x contribution per user x 12 - fixed cost
+Contribution per user = price x (1 - rights share - payment fee) - generation cost - support
+                      = 0.40 x price - 0.75</code></pre>
+<p>The <b>attach rate</b> is the share of eligible customers who hold the add-on. Never plug in raw survey answers, because people say yes more often than they pay. Discount them: here, count 50% of "definitely" and 10% of "probably". That gives 8% x 0.5 + 15% x 0.1 = <b>5.5%</b> at $4.99. The discount factors are assumptions, so replace them with results from past launches when you have them.</p>
+
+<div class="diagwrap">
+<svg viewBox="0 0 720 150" width="100%" style="max-width:720px;font-family:inherit;font-size:12px">
+  <text x="10" y="20" fill="#c9d1d9">Where $4.99 a month goes (illustrative)</text>
+  <g stroke="#0d1117" stroke-width="1">
+    <rect x="10" y="32" width="329" height="40" fill="#58a6ff"/>
+    <rect x="339" y="32" width="72" height="40" fill="#d29922"/>
+    <rect x="411" y="32" width="30" height="40" fill="#a371f7"/>
+    <rect x="441" y="32" width="18" height="40" fill="#f85149"/>
+    <rect x="459" y="32" width="150" height="40" fill="#3fb950"/>
+  </g>
+  <g fill="#0d1117" font-size="12">
+    <text x="20" y="57">Rights holders $2.74</text><text x="345" y="57">AI $0.60</text><text x="468" y="57">Contribution $1.25</text>
+  </g>
+  <g stroke="#93a1b3" stroke-width="1"><path d="M426 72 V90"/><path d="M450 72 V108"/></g>
+  <g fill="#93a1b3" font-size="11">
+    <text x="422" y="102" text-anchor="end">Payment fees $0.25</text><text x="450" y="122" text-anchor="middle">Support $0.15</text>
+    <text x="10" y="142">The green block is all that is left to pay for the team, the marketing and any shortfall on the guarantee.</text>
+  </g>
+</svg>
+</div>
+
+<details><summary>Show the worked solution (try it first)</summary>
+<div class="callout example"><span class="lbl">Worked example · part 1 · Choose the price (illustrative)</span>
+<table>
+<tr><th>Price</th><th>Attach rate</th><th>Add-on subs</th><th>Revenue per year</th><th>Contribution per user-month</th><th>Contribution per year</th></tr>
+<tr><td>$3.99</td><td>7.0%</td><td>4.20M</td><td><b>$201.1M</b></td><td>$0.846</td><td>$42.6M</td></tr>
+<tr><td>$4.99</td><td>5.5%</td><td>3.30M</td><td>$197.6M</td><td>$1.246</td><td><b>$49.3M</b></td></tr>
+<tr><td>$5.99</td><td>3.8%</td><td>2.28M</td><td>$163.9M</td><td>$1.646</td><td>$45.0M</td></tr>
+</table>
+<p><b>Read it:</b> $3.99 wins on revenue and on subscriber count. $4.99 wins on contribution, by about $6.7M a year. If the team reports revenue and the CFO cares about profit, they will argue for different prices and both will have a chart to prove it. Agree on the objective first.</p>
+</div>
+<div class="callout example"><span class="lbl">Worked example · part 2 · Find the breakeven</span>
+<p><b>Without the guarantee:</b> $30M / ($1.246 x 12) = 2.01M users, an attach rate of <b>3.3%</b>.</p>
+<p><b>With the guarantee:</b> below about 2.43M users, 55% of revenue comes to less than $80M, so you pay the $80M anyway. Contribution before rights cost is ($4.99 x 0.95 - $0.75) x 12 = $47.89 per user per year. Breakeven is ($80M + $30M) / $47.89 = 2.30M users, an attach rate of <b>3.8%</b>.</p>
+<table>
+<tr><th>Attach rate</th><th>Users</th><th>Rights cost paid</th><th>Profit after fixed cost</th></tr>
+<tr><td>2.0%</td><td>1.2M</td><td>$80.0M (guarantee applies)</td><td><b>-$52.5M</b></td></tr>
+<tr><td>4.0%</td><td>2.4M</td><td>$80.0M (guarantee applies)</td><td>$4.9M</td></tr>
+<tr><td>5.5%</td><td>3.3M</td><td>$108.7M (55% share)</td><td>$19.3M</td></tr>
+</table>
+<p><b>Read it:</b> the base case earns $19M and a weak launch loses $53M. The guarantee is what makes the downside larger than the upside, so it deserves more negotiating time than the list price.</p>
+</div>
+<div class="callout example"><span class="lbl">Worked example · part 3 · Stress the heavy user</span>
+<p>At 20 remixes a month, generation costs $0.60. At 60 remixes it costs $1.80, and contribution falls from $1.25 to about <b>$0.05</b>. The breakeven is about 61 remixes a month: ($4.99 x 0.40 - $0.15) / $0.03. The fix is a monthly allowance (for example 40 remixes), with a top-up pack for the few who want more.</p>
+</div>
+</details>
+
+<h3>4 · Does it help or hurt Spotify's margin?</h3>
+<p>Both, depending on which margin you mean. In this model the add-on keeps 25% of its price as contribution. Spotify's Premium gross margin was 34.5% in Q3 2026. So the add-on adds <b>dollars</b> of profit and lowers the <b>percentage</b>. (The comparison is approximate, because contribution and reported gross margin do not include exactly the same costs.)</p>
+<table>
+<tr><th>Rights share</th><th>Contribution per user-month at $4.99</th><th>As % of price</th></tr>
+<tr><td>45%</td><td>$1.75</td><td>35.0%</td></tr>
+<tr><td>50%</td><td>$1.50</td><td>30.0%</td></tr>
+<tr><td>55% (base)</td><td>$1.25</td><td>25.0%</td></tr>
+<tr><td>60%</td><td>$1.00</td><td>20.0%</td></tr>
+<tr><td>65%</td><td>$0.75</td><td>15.0%</td></tr>
+</table>
+<p>To match 34.5%, the rights share would need to be about 45%. This matters because Spotify has told investors it is aiming for a 35% to 40% gross margin by 2030 (chapter 26). A product that is profitable but dilutive needs to be explained to the CFO before launch, not discovered in the quarterly review.</p>
+
+<h3>5 · The retention argument</h3>
+<p>Someone will say the add-on pays for itself by keeping people on Premium. Size the claim before you accept it. Suppose it cuts monthly Premium churn among 3.3M add-on users from 1.5% to 1.3%. That saves 6,600 subscribers a month. Added up over the first year, and ignoring later churn among those saved, that is about 515,000 subscriber-months. At $12.99 x 34.5% = $4.48 of gross profit each, it is worth about <b>$2.3M</b>. That is real, but small next to $49M of contribution.</p>
+<div class="callout warn"><span class="lbl">Selection bias</span>People who buy a remix tool are already your biggest fans, and they would have churned less anyway. Comparing add-on users with everyone else will overstate the benefit. Compare people who were <b>offered</b> the add-on with a random group who were not (see chapters 16 and 18).</div>
+
+<h3>6 · Design the test</h3>
+<p>Randomly assign eligible subscribers to four groups: no offer, $3.99, $4.99 and $5.99. Judge the result on <b>contribution per eligible subscriber</b>, which combines price, attach rate and usage cost in one number. At the base assumptions the three prices give about $0.059, $0.069 and $0.063 a month.</p>
+<pre><code>-- Contribution per eligible subscriber by test group, first 90 days
+-- Both subqueries return one row per user, so the joins cannot duplicate users
+SELECT a.test_group,
+       COUNT(*)                                          AS eligible_subs,
+       AVG(CASE WHEN p.user_id IS NOT NULL THEN 1.0 ELSE 0 END) AS attach_rate,
+       SUM(COALESCE(p.net_price_paid, 0) * (1 - 0.55 - 0.05)
+           - COALESCE(g.remixes, 0) * 0.03
+           - COALESCE(p.paid_months, 0) * 0.15) / COUNT(*) AS contribution_per_eligible,
+       AVG(CASE WHEN a.premium_active_day_90 THEN 1.0 ELSE 0 END) AS premium_retention
+FROM test_assignment a
+LEFT JOIN (SELECT user_id, SUM(amount) AS net_price_paid, COUNT(*) AS paid_months
+           FROM addon_payments WHERE days_since_assignment &lt; 90
+           GROUP BY user_id) p ON p.user_id = a.user_id
+LEFT JOIN (SELECT user_id, COUNT(*) AS remixes
+           FROM remix_generations WHERE days_since_assignment &lt; 90
+           GROUP BY user_id) g ON g.user_id = a.user_id
+GROUP BY a.test_group;</code></pre>
+<table>
+<tr><th>Metric type</th><th>Metric</th><th>Act when</th></tr>
+<tr><td>Primary</td><td>Contribution per eligible subscriber</td><td>Pick the highest price group, if the gap is larger than the noise</td></tr>
+<tr><td>Leading</td><td>Share of buyers who make a remix in week 2</td><td>Below 40%: fix the product before adding marketing</td></tr>
+<tr><td>Guardrail</td><td>Premium retention, offered vs not offered</td><td>Any meaningful drop in the offered groups: pause</td></tr>
+<tr><td>Guardrail</td><td>Artist opt-outs and takedown requests</td><td>Rising two weeks in a row: escalate to the label team</td></tr>
+<tr><td>Cost</td><td>Remixes per user, average and p90</td><td>Average above 40: tighten the allowance</td></tr>
+</table>
+<p>Sample size check: telling a 5.0% attach rate from 5.5% takes about 32,000 people per group (the usual 16 x p x (1 - p) / difference squared rule). Spotify has plenty of users, so the real limit is time: you need at least two or three renewals to see whether buyers stay once the novelty fades.</p>
+
+<h3>7 · Recommendation</h3>
+<details><summary>Show model answer</summary>
+<div class="callout example"><span class="lbl">Model answer</span>
+<p><b>Answer first:</b> Yes, launch, as a priced test in the US at $4.99 with a monthly remix allowance. Do not scale to all users until two conditions are met: attach is on track to pass 3.8%, and enough popular artists have opted in.</p>
+<p><b>Why:</b> $4.99 earns the most contribution of the three prices, about $49M a year and $19M after fixed cost. The allowance removes the risk that heavy users wipe out the margin.</p>
+<p><b>Biggest risk:</b> the $80M guarantee. At 2% attach we lose about $53M. I would ask for a smaller first-year guarantee that rises with the number of users, and offer rights holders a slightly higher revenue share in return.</p>
+<p><b>What I would tell the CFO:</b> this adds profit dollars but runs near 25%, below the Premium margin, so it does not help the 2030 gross margin target unless the rights share comes down to about 45%.</p>
+<p><b>Next steps:</b> measure catalog coverage by share of US listening, run the four-group test for 90 days, and return with a scale, fix or stop decision.</p>
+</div>
+</details>
+
+<h3>8 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Using survey intent as the attach rate</td><td>Discount it, then replace it with test data</td></tr>
+<tr><td>Choosing the price with the highest revenue</td><td>Compare contribution, because the costs per user do not shrink when the price does</td></tr>
+<tr><td>Treating a minimum guarantee as a variable cost</td><td>Model it as a floor and recompute the breakeven</td></tr>
+<tr><td>Counting signed labels as available supply</td><td>Measure the share of listening covered by artists who opted in</td></tr>
+<tr><td>Crediting the add-on with the loyalty of people who were already loyal</td><td>Compare offered with not offered, at random</td></tr>
+<tr><td>Quoting the $4 to $5 price as a fact</td><td>Say "reported by the FT, not confirmed by Spotify"</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Your background helps here</span>Paid software features in a connected car have the same shape: an installed base, an attach rate, a cost each month for data and cloud, and a supplier who may want a guaranteed volume. If an interviewer asks for a parallel, that is a natural one to reach for. Use only public or made-up numbers.</div>
+
+<h3>9 · Quiz</h3>
+<div class="quiz" data-a="2">
+  <div class="q">An add-on earns $1.25 contribution per user-month, with $30M of yearly fixed cost and no guarantee. Eligible base: 60M. What attach rate breaks even?</div>
+  <button class="opt">About 0.3%</button>
+  <button class="opt">About 2.0%</button>
+  <button class="opt">About 3.3%</button>
+  <button class="opt">About 40%</button>
+  <div class="exp">$30M / ($1.25 x 12) = 2.0M users, and 2.0M / 60M = 3.3%. The 2.0% option confuses millions of users with a percentage.</div>
+</div>
+<div class="quiz" data-a="0">
+  <div class="q">Why does a minimum guarantee raise the breakeven attach rate in this case?</div>
+  <button class="opt">At low volume you pay the guarantee even though the revenue share would have cost less</button>
+  <button class="opt">It raises the price customers pay</button>
+  <button class="opt">It increases the cost of generating each remix</button>
+  <button class="opt">It only matters when attach is very high</button>
+  <div class="exp">The guarantee is a floor on rights cost. It applies when sales are weak, which is when you can least afford it. Once the revenue share passes $80M it no longer matters.</div>
+</div>
+<div class="quiz" data-a="1">
+  <div class="q">A new add-on has a 25% margin and the core business has 34.5%. The add-on makes $19M a year after fixed cost. Which statement is right?</div>
+  <button class="opt">Reject it, because it lowers the margin percentage</button>
+  <button class="opt">It adds profit dollars and dilutes the margin percentage, so judge it on both and tell the CFO in advance</button>
+  <button class="opt">It raises the company margin percentage because it is profitable</button>
+  <button class="opt">Margin does not matter for add-ons</button>
+  <div class="exp">Mixing in a lower-margin line pulls the blended percentage down even while total profit rises. Whether that is acceptable depends on the targets the company has committed to.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">Sources for the real context: <a href="https://thenextweb.com/news/spotify-ai-remix-tool-2027-launch" target="_blank">The Next Web on the FT report (Oct 30, 2026)</a> · <a href="https://themusic.tech/news/spotify-ai-fan-remix-tool-labels-signed-artists-opt-in" target="_blank">The Music Tech (Dec 13, 2026)</a> · <a href="https://www.androidauthority.com/spotify-ai-remix-service-premium-add-on-3730441/" target="_blank">Android Authority (Bernstein estimate, US base)</a> · <a href="https://www.notebookcheck.net/Spotify-reportedly-plans-up-to-39-price-increase-in-big-AI-push.1440112.0.html" target="_blank">Notebookcheck (same estimate, all-subscriber base)</a>. Spotify Q3 2026 figures are from chapter 07. All case numbers are illustrative. Related chapters: 07 Spotify Deep-Dive, 16 Experimentation, 18 Case: Uber One, 24 Pricing Strategy, 26 Spotify 2030 Plan.</p>
 `});
 </script>
 <script id="boot-script">
