@@ -481,6 +481,18 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-16 · run 32 · Prioritization chapter + Gemini agent</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('prioritization-portfolio')">34 Prioritization: RICE, Cost of Delay and Where to Draw the Line</a> (Part VIII · Operating &amp; Communication). It covers five ranking methods, a RICE example with a breakeven confidence, a cost-of-delay diagram, an evidence scale for confidence, a hidden-answer case that allocates 100 person-weeks, a SQL ranking query, ways to say no, and two quizzes. Case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (RICE score, cost of delay, CD3, cut line, breakeven confidence, MoSCoW, 70-20-10 split, sunk cost).</li>
+  <li><b>News: Google.</b> On Dec 14 Google began rolling out a redesigned consumer Gemini agent in the US, Canada, Australia and South Korea. It works in the background across Gmail, Calendar and Drive. Paying and calling businesses are US-only for now, and purchases and sent messages need user approval. It is free at launch; a paid tier for heavy users is planned. Chapter 10 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://thenextweb.com/news/google-gemini-agent-free-shops-calls-businesses" target="_blank">The Next Web</a> · <a href="https://www.digitaltoday.co.kr/en/view/139157/google-overhauls-gemini-agent-for-third-time-in-7-months-adds-calling-shopping-and-payments" target="_blank">Digital Today</a></div></li>
+  <li><b>News: DoorDash breach lawsuits.</b> At least two customers have filed proposed class actions over the data breach, the first on Dec 8. These are allegations, and no court has ruled on them. Chapter 04 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://adigitalboom.com/news/doordash-data-breach-settlement/" target="_blank">A Digital Boom (Dec 16)</a></div></li>
+  <li><b>News check:</b> no new earnings, pricing or strategy items found for Datadog, Spotify or Uber beyond those already logged. For Uber and Delivery Hero, only the tender offer is complete; closing is still expected in the second half of 2027.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.gurufocus.com/news/9228323/uber-uber-subsidiary-completes-voluntary-takeover-offer-for-delivery-hero" target="_blank">GuruFocus (tender offer)</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-15 · run 31 · Spotify AI add-on case + deal and regulatory updates</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-spotify-ai-remix-addon')">33 Case: Spotify Wants to Sell an AI Remix Add-On. Price It, Size It and Decide Whether to Launch</a> (Part VII · Case Practice). It is the first case on add-on pricing. It separates what Spotify has announced from what the press has reported, then works through attach rate, three price points, a breakeven with a minimum guarantee, a heavy-user stress test, margin dilution, a retention estimate, a four-group test with SQL, a hidden model answer and three quizzes. Case numbers are illustrative.</li>
@@ -1168,6 +1180,14 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["RICE score","Reach times impact times confidence, divided by effort. A way to compare product ideas; the result is a relative score, not a dollar value."],
+["Cost of delay","The value lost for each week or month that a project is not yet live."],
+["CD3","Cost of delay divided by duration. When one team does projects in sequence, the highest CD3 goes first."],
+["Cut line","The point in a ranked list where capacity runs out. Items above it are funded; items below it wait or are declined."],
+["Breakeven confidence","The probability of success at which a project matches the value per unit of capacity of the alternative it would replace."],
+["MoSCoW","A scope-cutting method that sorts items into must, should, could and will not have."],
+["70-20-10 split","An allocation rule Google described in the mid-2000s: 70% of product investment to the core, 20% to adjacent work and 10% to unrelated new work."],
+["Sunk cost","Money or time already spent that cannot be recovered, so it should not affect the decision to continue."],
 ["Attach rate","Share of eligible customers who also buy an add-on. Always state the base, such as US subscribers or all subscribers."],
 ["Minimum guarantee","A fixed amount promised to a supplier or rights holder even if their revenue share would come to less; it turns a variable cost into a floor."],
 ["Stated intent","What people say they will buy in a survey. It runs higher than real purchases, so discount it before using it in a forecast."],
@@ -1570,7 +1590,7 @@ chapter({part:"Part VI · Company Deep-Dives", id:"doordash-deep-dive", num:"04"
 </table>
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000062/proddashex991-pressrelease.htm" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://www.fox5ny.com/news/doordash-buying-instacart-17b-what-means-customers" target="_blank">FOX 5 on what the Instacart deal means for customers</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000070/dash-20260930.htm" target="_blank">DoorDash Q3 2026 10-Q</a>.</p>
 
-<div class="callout warn"><span class="lbl">UPDATE · DEC 14, 2026 · DATA BREACH</span>DoorDash disclosed that attackers accessed user contact information, including delivery addresses, and says no passwords, payment cards or full bank account details were taken. Have I Been Pwned lists 273.9M affected email addresses; DoorDash has not published a count. The S&amp;O questions: did order frequency, new-user signup or account deletion change for notified users vs a matched group, what do support contacts and security spend cost, and does it affect the Instacart integration plan (shared identity and address data)? Sources are in the <a onclick="show('changelog')">Changelog</a> entry for 2026-12-14.</div>
+<div class="callout warn"><span class="lbl">UPDATE · DEC 14, 2026 · DATA BREACH</span>DoorDash disclosed that attackers accessed user contact information, including delivery addresses, and says no passwords, payment cards or full bank account details were taken. Have I Been Pwned lists 273.9M affected email addresses; DoorDash has not published a count. At least two proposed class actions had been filed by Dec 16; no court has ruled on them. The S&amp;O questions: did order frequency, new-user signup or account deletion change for notified users vs a matched group, what do support contacts and security spend cost, and does it affect the Instacart integration plan (shared identity and address data)? Sources are in the <a onclick="show('changelog')">Changelog</a> entry for 2026-12-14.</div>
 
 <div class="callout warn"><span class="lbl">CONTEXT · NYC WORKER PAY SETTLEMENT</span>In September 2026 DoorDash agreed to pay $131.5M to settle New York City findings on delivery worker pay: more than $115M to workers and more than $16M in penalties and fines. The S&amp;O questions: what does a minimum pay rate do to cost per order in a regulated city, how much of that can fees recover before orders fall, and what checks would catch an underpayment within days instead of years? Sources are in the <a onclick="show('changelog')">Changelog</a> entry for 2026-12-15.</div>
 
@@ -2454,6 +2474,7 @@ Current quarterly Cloud revenue  = $30.7B</code></pre>
 <tr><th>Bet</th><th>Why it matters</th><th>Risk an operator would track</th></tr>
 <tr><td><b>Gemini and AI Mode in Search</b></td><td>Defends query share against AI assistants; queries in AI Mode are longer and more complex</td><td>Revenue per query in AI Mode vs classic Search; management cited lower AI Mode monetization in Q3</td></tr>
 <tr><td><b>Gemini Enterprise and agents</b></td><td>Next '26 (April) launched the Gemini Enterprise Agent Platform; an October Gemini at Work event added a general-purpose Gemini agent inside Workspace</td><td>Seat adoption, usage per seat, attach to Workspace and GCP contracts</td></tr>
+<tr><td><b>Consumer Gemini agent</b></td><td>Redesigned agent began rolling out Dec 14, 2026 in four countries; it runs errands across Gmail, Calendar and Drive, and in the US it can pay and call businesses. Free at launch, with a paid tier for heavy users planned</td><td>Compute cost per active user, repeat use, conversion to the paid tier, effect on Search ad queries</td></tr>
 <tr><td><b>TPUs (8th generation)</b></td><td>Custom silicon lowers cost per unit of compute and is sold to outside AI labs through Cloud</td><td>Delivery timing, power availability, utilization</td></tr>
 <tr><td><b>YouTube on TV and Shorts</b></td><td>Connected TV brings premium CPMs; Shorts competes for short-video time</td><td>Ad growth slowed to 9% in Q3; monetization gap between formats</td></tr>
 <tr><td><b>Waymo (Other Bets)</b></td><td>Robotaxi business; also partners with Uber in some cities</td><td>Cost per mile, city expansion pace, regulation</td></tr>
@@ -6051,6 +6072,182 @@ GROUP BY a.test_group;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">Sources for the real context: <a href="https://thenextweb.com/news/spotify-ai-remix-tool-2027-launch" target="_blank">The Next Web on the FT report (Oct 30, 2026)</a> · <a href="https://themusic.tech/news/spotify-ai-fan-remix-tool-labels-signed-artists-opt-in" target="_blank">The Music Tech (Dec 13, 2026)</a> · <a href="https://www.androidauthority.com/spotify-ai-remix-service-premium-add-on-3730441/" target="_blank">Android Authority (Bernstein estimate, US base)</a> · <a href="https://www.notebookcheck.net/Spotify-reportedly-plans-up-to-39-price-increase-in-big-AI-push.1440112.0.html" target="_blank">Notebookcheck (same estimate, all-subscriber base)</a>. Spotify Q3 2026 figures are from chapter 07. All case numbers are illustrative. Related chapters: 07 Spotify Deep-Dive, 16 Experimentation, 18 Case: Uber One, 24 Pricing Strategy, 26 Spotify 2030 Plan.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VIII · Operating & Communication", id:"prioritization-portfolio", num:"34", title:"Prioritization: RICE, Cost of Delay and Where to Draw the Line", mins:22, tag:"Framework · Operating", html:`
+<p>Every S&amp;O team sits between a long list of requests and a short list of people. The job is to turn that into a ranked list, a funding line and a clear explanation for whoever lands below it. Interviewers test this with prompts such as "You have eight projects and capacity for four. What do you do?" They want a common unit, honest confidence levels, attention to the scarce resource, and a decision you can defend to an unhappy VP.</p>
+
+<h3>1 · Start with the level of the decision</h3>
+<table>
+<tr><th>Level</th><th>Question</th><th>Useful tool</th><th>Who decides</th></tr>
+<tr><td>Company portfolio</td><td>How much goes to the core versus new bets?</td><td>Allocation split, stage gates</td><td>CEO and executive team</td></tr>
+<tr><td>Business unit plan</td><td>Which initiatives get people this quarter?</td><td>Expected value per unit of capacity, cut line</td><td>GM, with S&amp;O and Finance</td></tr>
+<tr><td>Team roadmap</td><td>What order do we build in?</td><td>RICE, cost of delay</td><td>Product and ops leads</td></tr>
+<tr><td>My own week</td><td>What do I do first?</td><td>Impact versus effort</td><td>You, checked with your manager</td></tr>
+</table>
+<p>Do not mix levels. A scoring sheet will nearly always rank a small checkout fix above a new business, because the fix is cheap and certain. Set the split between core work and new bets first, then rank within each bucket.</p>
+
+<h3>2 · The toolkit</h3>
+<table>
+<tr><th>Method</th><th>How it works</th><th>Good for</th><th>Where it misleads</th></tr>
+<tr><td><b>Impact versus effort</b></td><td>Place items on a 2x2</td><td>A fast first pass with a group</td><td>Most items end up in "high impact"; no numbers to argue with</td></tr>
+<tr><td><b>MoSCoW</b></td><td>Must, should, could, won't have</td><td>Cutting the scope of one launch</td><td>Everything becomes a "must" unless musts are capped</td></tr>
+<tr><td><b>RICE</b></td><td>Reach x impact x confidence / effort</td><td>Comparing product ideas with different audiences</td><td>The impact score is a judgment; scores are not dollars</td></tr>
+<tr><td><b>Cost of delay</b></td><td>Value lost for each week of waiting</td><td>Sequencing work that will all get done</td><td>Needs a weekly value estimate for each item</td></tr>
+<tr><td><b>Expected value per scarce unit</b></td><td>Probability x contribution / units of the constraint</td><td>Funding decisions under a fixed capacity</td><td>Undervalues learning and dependencies unless you add them</td></tr>
+</table>
+
+<h3>3 · RICE, and what the score cannot tell you</h3>
+<p>RICE was published by Sean McBride at Intercom. Reach is people affected per period. Impact uses a fixed scale: 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal. Confidence is 100%, 80% or 50%. Effort is in person-months.</p>
+<div class="callout example"><span class="lbl">Worked example · four ideas for a delivery app (illustrative numbers)</span>
+<table>
+<tr><th>Idea</th><th>Reach per quarter (k)</th><th>Impact</th><th>Confidence</th><th>Effort (person-months)</th><th>RICE</th></tr>
+<tr><td>Automatic credit for late orders</td><td>250</td><td>1</td><td>100%</td><td>5</td><td><b>50</b></td></tr>
+<tr><td>Address correction at checkout</td><td>400</td><td>0.5</td><td>80%</td><td>4</td><td><b>40</b></td></tr>
+<tr><td>Merchant photo tool</td><td>150</td><td>2</td><td>80%</td><td>6</td><td><b>40</b></td></tr>
+<tr><td>New loyalty tier</td><td>1,200</td><td>1</td><td>50%</td><td>20</td><td><b>30</b></td></tr>
+</table>
+<p><b>Read it like an operator.</b> The late-order credit leads. The next two tie, so the score cannot separate them; use strategy, dependencies or team fit. The loyalty tier is last only because confidence is 50%. At 80% it would score 1,200 x 1 x 0.8 / 20 = 48 and move to second.</p>
+<p><b>Breakeven confidence.</b> To beat a score of 40, the loyalty tier needs 40 x 20 / 1,200 = 67% confidence. So the useful next step is a cheap test of the loyalty tier, not a debate about its score.</p>
+</div>
+<div class="callout warn"><span class="lbl">Watch out</span>Reach must mean the same thing on every row. Customers on one row and orders or merchants on another gives you a ranking of nothing. The photo tool above only belongs in the table if its reach counts the customers who see the photos.</div>
+
+<h3>4 · Cost of delay: when everything gets done, what goes first?</h3>
+<p>If one team will do both projects in sequence, ranking by total value gives the wrong order. Divide the weekly value by the duration. This is often called <b>CD3</b>, cost of delay divided by duration.</p>
+<table>
+<tr><th>Project (illustrative)</th><th>Value per week once live</th><th>Duration</th><th>CD3</th></tr>
+<tr><td>X · Dispatch rule change</td><td>$120k</td><td>6 weeks</td><td>20</td></tr>
+<tr><td>Y · Refund policy fix</td><td>$80k</td><td>2 weeks</td><td><b>40</b></td></tr>
+</table>
+<div class="diagwrap">
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <text x="10" y="38" fill="#e6edf3" font-weight="bold">X first</text>
+  <rect x="100" y="18" width="360" height="32" rx="6" fill="#1b232e" stroke="#58a6ff" stroke-width="1.5"/><text x="280" y="39" fill="#e6edf3" text-anchor="middle">X · 6 weeks</text>
+  <rect x="460" y="18" width="120" height="32" rx="6" fill="#1b232e" stroke="#f5a524" stroke-width="1.5"/><text x="520" y="39" fill="#e6edf3" text-anchor="middle">Y · 2 weeks</text>
+  <text x="100" y="74" fill="#93a1b3" font-size="12">X waits 6 weeks: $720k. Y waits 8 weeks: $640k. Total delay cost $1,360k</text>
+  <text x="10" y="126" fill="#e6edf3" font-weight="bold">Y first</text>
+  <rect x="100" y="106" width="120" height="32" rx="6" fill="#1b232e" stroke="#f5a524" stroke-width="1.5"/><text x="160" y="127" fill="#e6edf3" text-anchor="middle">Y · 2 weeks</text>
+  <rect x="220" y="106" width="360" height="32" rx="6" fill="#1b232e" stroke="#58a6ff" stroke-width="1.5"/><text x="400" y="127" fill="#e6edf3" text-anchor="middle">X · 6 weeks</text>
+  <text x="100" y="162" fill="#93a1b3" font-size="12">Y waits 2 weeks: $160k. X waits 8 weeks: $960k. Total delay cost $1,120k</text>
+  <line x1="100" y1="186" x2="580" y2="186" stroke="#93a1b3" stroke-width="1.2"/>
+  <g fill="#93a1b3" font-size="11" text-anchor="middle"><text x="100" y="204">week 0</text><text x="220" y="204">2</text><text x="460" y="204">6</text><text x="580" y="204">8</text></g>
+</svg>
+</div>
+<p>Doing the smaller project first saves $240k with the same team and the same eight weeks. Splitting the team across both is usually worse: if each gets half the people, Y takes about four weeks instead of two, and X still finishes in week 8.</p>
+
+<h3>5 · Make confidence mean something</h3>
+<p>Confidence is the easiest input to inflate. Tie each level to evidence, and publish the scale before anyone submits a request. The scale below is a suggested house rule, not an industry standard.</p>
+<table>
+<tr><th>Evidence behind the estimate</th><th>Confidence to allow</th></tr>
+<tr><td>Controlled test in the same market or a very similar one</td><td>80 to 90%</td></tr>
+<tr><td>Strong historical data or a comparable launch elsewhere</td><td>60 to 70%</td></tr>
+<tr><td>Customer research or a small pilot without a control</td><td>40 to 50%</td></tr>
+<tr><td>Opinion, competitor move or a single large customer asking</td><td>20 to 30%</td></tr>
+</table>
+<p>Then keep score. Each quarter, compare forecast to delivered value by sponsor. If a team delivers 60% of what it promises, apply that haircut to its next set of requests.</p>
+
+<h3>6 · Practice case: draw the line</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You run S&amp;O for grocery at a delivery marketplace. The product and ops team has 100 person-weeks next quarter. A worker-pay reporting change is legally required and takes 15. You have six other requests, below. Leadership likes order batching, and the CEO mentioned gift wrap. What do you fund, and what do you tell the people you turn down?"</div>
+<table>
+<tr><th>Request (illustrative)</th><th>Annual contribution if it works</th><th>Confidence</th><th>Person-weeks</th></tr>
+<tr><td>A · Better substitution flow</td><td>$6.0M</td><td>70%</td><td>30</td></tr>
+<tr><td>B · Self-serve merchant onboarding</td><td>$5.0M</td><td>80%</td><td>25</td></tr>
+<tr><td>C · Alcohol in two more states</td><td>$3.0M</td><td>60%</td><td>20</td></tr>
+<tr><td>D · Grocery order batching</td><td>$9.0M</td><td>40%</td><td>40</td></tr>
+<tr><td>E · Refund automation for bad orders</td><td>$2.4M</td><td>90%</td><td>12</td></tr>
+<tr><td>F · Gift wrap</td><td>$1.0M</td><td>50%</td><td>10</td></tr>
+</table>
+<p>Ask before you calculate: Are the contribution figures incremental? Can work be split between people? Does any item depend on another? Is there a date that cannot move? How much capacity did unplanned work take last quarter?</p>
+
+<details><summary>Show the model answer: ranking, cut line and message</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<p><b>Step 1 · Find the real capacity.</b> 100 less 15 for the legal requirement, less a 10 person-week buffer for unplanned work, leaves <b>75</b>. The legal item is not scored. It is a constraint, so it comes off the top.</p>
+<p><b>Step 2 · Rank by expected value per person-week.</b></p>
+<table>
+<tr><th>Rank</th><th>Request</th><th>Expected value</th><th>Person-weeks</th><th>Value per person-week</th><th>Running total</th><th>Decision</th></tr>
+<tr><td>1</td><td>E · Refund automation</td><td>$2.16M</td><td>12</td><td>$180k</td><td>12</td><td>Fund</td></tr>
+<tr><td>2</td><td>B · Merchant onboarding</td><td>$4.00M</td><td>25</td><td>$160k</td><td>37</td><td>Fund</td></tr>
+<tr><td>3</td><td>A · Substitution flow</td><td>$4.20M</td><td>30</td><td>$140k</td><td>67</td><td>Fund</td></tr>
+<tr><td colspan="7" style="text-align:center"><b>Cut line: 75 person-weeks available, 67 used, 8 spare</b></td></tr>
+<tr><td>4</td><td>C · Alcohol expansion</td><td>$1.80M</td><td>20</td><td>$90k</td><td>87</td><td>Next in line</td></tr>
+<tr><td>4</td><td>D · Order batching</td><td>$3.60M</td><td>40</td><td>$90k</td><td>n/a</td><td>Pilot only</td></tr>
+<tr><td>6</td><td>F · Gift wrap</td><td>$0.50M</td><td>10</td><td>$50k</td><td>n/a</td><td>Decline</td></tr>
+</table>
+<p>The funded set is worth <b>$10.36M</b> in expected annual contribution. Check it against the other combinations, because ranking by ratio can leave capacity unused. Swapping E for C fills all 75 person-weeks but is worth only $10.0M, so the ranked set stands.</p>
+<p><b>Step 3 · Use the spare 8 to buy information.</b> Batching has the largest upside and the weakest evidence. It matches the substitution flow at $140k per person-week once confidence reaches 140 x 40 / 9,000 = <b>62%</b>. Spend the 8 person-weeks on a pilot in two zones and agree now that 62% is the bar for full funding next quarter.</p>
+<p><b>Step 4 · Price the constraint.</b> Alcohol needs 20 more person-weeks. At an illustrative loaded cost of $5k each, that is $100k for $1.8M of expected annual contribution. Even after halving the benefit, it clears. Tell leadership that capacity is the limit, and give them the choice of adding it.</p>
+<p><b>Step 5 · Say it plainly.</b> "We recommend refund automation, merchant onboarding and the substitution flow, plus the required pay reporting. Together they are worth about $10.4M a year in expected contribution. Batching gets a two-zone pilot, with full funding next quarter if confidence passes 62%. Alcohol is next if we can add 20 person-weeks. We are not doing gift wrap: it returns about a third of what the lowest funded item does."</p>
+</div>
+</details>
+
+<h3>7 · Build it so others can check it</h3>
+<p>Keep one row per request, with inputs and formulas visible. This query (PostgreSQL style) produces the ranking and running total:</p>
+<pre><code>WITH scored AS (
+  SELECT request_id, sponsor, person_weeks,
+         contribution_usd * confidence AS expected_value,
+         contribution_usd * confidence / NULLIF(person_weeks, 0) AS value_per_pw
+  FROM requests
+  WHERE quarter = '2027Q1' AND is_mandatory = FALSE
+)
+SELECT *,
+       SUM(person_weeks) OVER (
+         ORDER BY value_per_pw DESC, request_id
+         ROWS UNBOUNDED PRECEDING) AS running_person_weeks
+FROM scored
+ORDER BY value_per_pw DESC, request_id;</code></pre>
+<p>Then flex the inputs. Cut every confidence by 10 points and add 25% to every effort. Items that stay above the line are safe to announce. Items that flip deserve the discussion time.</p>
+
+<h3>8 · Saying no without losing the relationship</h3>
+<table>
+<tr><th>Situation</th><th>Weak response</th><th>Stronger response</th></tr>
+<tr><td>A VP pushes a low-ranked item</td><td>"The model says no."</td><td>"It is ranked sixth. To fund it, we would drop part of onboarding. Is that the trade you want?"</td></tr>
+<tr><td>A sponsor disputes the estimate</td><td>Argue over the score</td><td>"What evidence would move confidence from 40% to 60%, and what is the cheapest way to get it?"</td></tr>
+<tr><td>An urgent request arrives mid-quarter</td><td>Add it quietly</td><td>Use the buffer first. Past that, name what stops.</td></tr>
+<tr><td>A project is late but "almost done"</td><td>Keep funding it because of money spent</td><td>Compare the remaining cost with the remaining value. Past spend is gone either way.</td></tr>
+</table>
+
+<h3>9 · How this shows up at the target companies</h3>
+<table>
+<tr><th>Company</th><th>What to prepare</th></tr>
+<tr><td>Google</td><td>In the mid-2000s Eric Schmidt described a 70-20-10 split of product investment: core, adjacent and unrelated new work. Treat it as history and a useful talking point, not proof of how budgets are set today.</td></tr>
+<tr><td>Spotify</td><td>In a 2016 talk, Henrik Kniberg described company "bets" framed as Data, Insight, Belief, Bet, stack-ranked, and shown as Now, Next, Later. Ask interviewers what is used now.</td></tr>
+<tr><td>DoorDash</td><td>Practice ranking markets and verticals on contribution, and separating one-time launch effort from continuing operations work.</td></tr>
+<tr><td>Uber</td><td>The scarce unit may be incentive dollars or city-team time, not engineers. Rank by the unit that runs out first.</td></tr>
+<tr><td>Datadog</td><td>Many products compete for the same sales attention. Practice ranking by expected ARR per rep-hour.</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Career bridge</span>You have already done this as a systems engineer: ranking defects by severity and occurrence, trading features against cost and timing, and holding a release gate. Say what was scarce, how you ranked, what you cut, and what happened next.</div>
+
+<h3>10 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Ranking by total value</td><td>Divide by the scarce resource.</td></tr>
+<tr><td>Scoring mandatory work</td><td>Take it off capacity first.</td></tr>
+<tr><td>Planning to 100% of capacity</td><td>Hold a buffer sized from last quarter's unplanned work.</td></tr>
+<tr><td>False precision, such as 41.3 beating 40.8</td><td>Treat close scores as ties and decide on strategy or sequence.</td></tr>
+<tr><td>Ignoring dependencies</td><td>Score linked items as one package.</td></tr>
+<tr><td>Never checking results</td><td>Compare promised and delivered value every quarter.</td></tr>
+</table>
+
+<div class="quiz" data-a="1">
+  <div class="q">One team will do two projects back to back. P is worth $90k a week and takes 9 weeks. Q is worth $50k a week and takes 2 weeks. Which goes first?</div>
+  <button class="opt">P, because it is worth more per week</button>
+  <button class="opt">Q, because its value per week of duration is higher</button>
+  <button class="opt">Either; the total is the same</button>
+  <button class="opt">Run both at once to be safe</button>
+  <div class="exp">CD3 is 90 / 9 = 10 for P and 50 / 2 = 25 for Q. Q first costs 2 x 50 + 11 x 90 = $1,090k of delay. P first costs 9 x 90 + 11 x 50 = $1,360k.</div>
+</div>
+
+<div class="quiz" data-a="2">
+  <div class="q">A project would add $8M a year if it works and needs 40 person-weeks. The lowest funded item earns $120k of expected value per person-week. What confidence does the project need to match it?</div>
+  <button class="opt">40%</button>
+  <button class="opt">50%</button>
+  <button class="opt">60%</button>
+  <button class="opt">80%</button>
+  <div class="exp">It needs 120 x 40 = $4,800k of expected value. Divided by $8,000k, that is 60%.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/" target="_blank">Intercom (RICE, Sean McBride)</a> · <a href="https://www.eweek.com/news/google-reveals-its-product-formula/" target="_blank">eWeek (Google 70-20-10)</a> · <a href="https://blog.crisp.se/2016/06/08/henrikkniberg/spotify-rhythm" target="_blank">Crisp (Spotify Rhythm talk, 2016)</a>. All case numbers are illustrative. Related chapters: 19 Executive Communication, 23 Operating Cadence, 28 Case: Drone Delivery, 30 Case: Google Cloud Capacity.</p>
 `});
 </script>
 <script id="boot-script">
