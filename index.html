@@ -481,6 +481,16 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-17 · run 33 · Datadog cannibalization case + Google TPUs in other clouds</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-datadog-flex-logs-cannibalization')">35 Case: Datadog's Cheaper Log Tier Is Eating Indexed Log Revenue. Problem or Defense?</a> (Part VII · Case Practice). It is the second Datadog case. It shows how three baselines give three opposite answers, builds a counterfactual by customer risk, finds the breakeven leave rate (about 19%), adds a difference-in-differences SQL query, a hidden model answer, a common-mistakes table and three quizzes. All case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 7 terms (cannibalization, recapture rate, self-selection bias, breakeven assumption, margin of recapture, log indexing, data under management).</li>
+  <li><b>News: Google TPUs in other clouds.</b> Oracle will offer Google eighth-generation TPUs (8t for training, 8i for inference) on Oracle Cloud Infrastructure starting in 2027. Crux AI, a Google and Blackstone joint venture with about $5B of initial Blackstone equity, plans 500 MW of TPU capacity in 2027. Google says selling chips this way has not slowed its own AI work. Chapter 10 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://cloud.google.com/blog/products/infrastructure/bringing-google-tpus-to-oracle-cloud-infrastructure" target="_blank">Google Cloud blog (Oracle)</a> · <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/blackstone-tpu-cloud/" target="_blank">Google blog (Blackstone)</a> · <a href="https://www.hpcwire.com/2026/05/22/google-and-blackstone-team-up-to-launch-tpu-venture/" target="_blank">HPCwire</a> · <a href="https://www.businesstoday.com.my/2026/12/02/google-says-selling-ai-chips-has-not-hampered-its-race-against-rivals/" target="_blank">Business Today (Dec 2)</a></div></li>
+  <li><b>News check:</b> nothing new beyond earlier entries for Datadog, Spotify (Dec 9 restructuring already logged), DoorDash or Uber. One outlet says the 2027 Wing drone expansion covers 50 communities in 10 metros, which does not match the seven metros logged earlier. Until a primary source confirms it, the handbook keeps the earlier figure.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.ad-hoc-news.de/boerse/news/corporate-news/doordash-stock-wing-expands-drone-delivery-partnership/70667278" target="_blank">Ad-hoc News</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-16 · run 32 · Prioritization chapter + Gemini agent</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('prioritization-portfolio')">34 Prioritization: RICE, Cost of Delay and Where to Draw the Line</a> (Part VIII · Operating &amp; Communication). It covers five ranking methods, a RICE example with a breakeven confidence, a cost-of-delay diagram, an evidence scale for confidence, a hidden-answer case that allocates 100 person-weeks, a SQL ranking query, ways to say no, and two quizzes. Case numbers are illustrative.</li>
@@ -1180,6 +1190,13 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Cannibalization","Revenue a new product or tier takes from an existing one sold by the same company, rather than from competitors or new demand."],
+["Recapture rate","The share of revenue lost on a premium product that the cheaper replacement wins back from the same customers."],
+["Self-selection bias","Distortion caused when the customers who choose an option differ from those who do not, for example because they were already cutting spend."],
+["Margin of recapture","Contribution margin on the cheaper tier versus the premium tier it replaces; a tier can win back revenue at a lower or higher margin."],
+["Breakeven assumption","The value of the most uncertain input at which a decision flips. It turns a debate into one testable question."],
+["Log indexing","Processing log data so it can be searched quickly; in observability pricing it usually costs much more than storing raw logs."],
+["Data under management","The total data a platform stores for a customer across all tiers. A leading indicator for future usage-based revenue."],
 ["RICE score","Reach times impact times confidence, divided by effort. A way to compare product ideas; the result is a relative score, not a dollar value."],
 ["Cost of delay","The value lost for each week or month that a project is not yet live."],
 ["CD3","Cost of delay divided by duration. When one team does projects in sequence, the highest CD3 goes first."],
@@ -2475,6 +2492,7 @@ Current quarterly Cloud revenue  = $30.7B</code></pre>
 <tr><td><b>Gemini and AI Mode in Search</b></td><td>Defends query share against AI assistants; queries in AI Mode are longer and more complex</td><td>Revenue per query in AI Mode vs classic Search; management cited lower AI Mode monetization in Q3</td></tr>
 <tr><td><b>Gemini Enterprise and agents</b></td><td>Next '26 (April) launched the Gemini Enterprise Agent Platform; an October Gemini at Work event added a general-purpose Gemini agent inside Workspace</td><td>Seat adoption, usage per seat, attach to Workspace and GCP contracts</td></tr>
 <tr><td><b>Consumer Gemini agent</b></td><td>Redesigned agent began rolling out Dec 14, 2026 in four countries; it runs errands across Gmail, Calendar and Drive, and in the US it can pay and call businesses. Free at launch, with a paid tier for heavy users planned</td><td>Compute cost per active user, repeat use, conversion to the paid tier, effect on Search ad queries</td></tr>
+<tr><td><b>TPUs outside Google Cloud</b></td><td>Google is placing its TPUs in other companies' data centers. Oracle will offer eighth-generation TPUs on its cloud starting in 2027, and Crux AI, a joint venture with Blackstone (about $5B of initial equity), plans 500 MW of TPU capacity in 2027. Google says placing TPUs in third-party facilities means it has to build fewer data centers ahead of demand</td><td>TPU revenue outside Google Cloud, Google Cloud capex per dollar of AI revenue, whether customers who rent TPUs elsewhere also buy Gemini and Google Cloud services</td></tr>
 <tr><td><b>TPUs (8th generation)</b></td><td>Custom silicon lowers cost per unit of compute and is sold to outside AI labs through Cloud</td><td>Delivery timing, power availability, utilization</td></tr>
 <tr><td><b>YouTube on TV and Shorts</b></td><td>Connected TV brings premium CPMs; Shorts competes for short-video time</td><td>Ad growth slowed to 9% in Q3; monetization gap between formats</td></tr>
 <tr><td><b>Waymo (Other Bets)</b></td><td>Robotaxi business; also partners with Uber in some cities</td><td>Cost per mile, city expansion pace, regulation</td></tr>
@@ -6248,6 +6266,171 @@ ORDER BY value_per_pw DESC, request_id;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/" target="_blank">Intercom (RICE, Sean McBride)</a> · <a href="https://www.eweek.com/news/google-reveals-its-product-formula/" target="_blank">eWeek (Google 70-20-10)</a> · <a href="https://blog.crisp.se/2016/06/08/henrikkniberg/spotify-rhythm" target="_blank">Crisp (Spotify Rhythm talk, 2016)</a>. All case numbers are illustrative. Related chapters: 19 Executive Communication, 23 Operating Cadence, 28 Case: Drone Delivery, 30 Case: Google Cloud Capacity.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-datadog-flex-logs-cannibalization", num:"35", title:"Case: Datadog's Cheaper Log Tier Is Eating Indexed Log Revenue. Problem or Defense?", mins:22, tag:"Case · Datadog · Cannibalization", html:`
+<p>Every company that sells a cheaper version of its own product hits this moment. A finance partner notices that revenue from the premium tier is falling, connects it to the new cheap tier, and asks whether the launch was a mistake. The weak answer compares before and after. The strong answer asks: <b>what would these customers have spent if the cheap tier did not exist?</b> This case trains that habit on a business you already know from chapter 14.</p>
+
+<h3>The real context</h3>
+<table>
+<tr><th>Fact</th><th>Why it matters here</th></tr>
+<tr><td>Datadog bills logs on usage: data ingested, plus data indexed for fast search and kept for a set time.</td><td>Indexing is the expensive, high-value part. That is where cost pressure shows up first.</td></tr>
+<tr><td>Datadog sells a lower-cost tier, Flex Logs, that separates cheap storage from the compute used to query it.</td><td>Customers can keep more logs for longer, but move data out of the indexed tier.</td></tr>
+<tr><td>Gross revenue retention is mid- to high-90s %, and the swing factor in NRR is optimization, not churn (chapter 14).</td><td>Customers usually cut spend rather than leave. A cheaper tier is an organized, on-platform way to cut.</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--muted)">Every number below is illustrative. It is not Datadog data.</p>
+
+<div class="callout"><span class="lbl">The prompt</span>You are on Datadog's S&amp;O team. The CFO's office says: <b>"Indexed log revenue in our top 400 accounts fell $100M year over year, and most of the drop is in accounts that adopted Flex. Is Flex cannibalizing us? Should we raise its price or stop pushing it?"</b></div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarifying questions</h3>
+<table>
+<tr><th>Question</th><th>Why it matters</th></tr>
+<tr><td>Is the drop in revenue, or in volume? Did unit prices change?</td><td>A discount program running at the same time would look identical in the revenue line.</td></tr>
+<tr><td>Which customers adopted Flex, and were they already under cost pressure?</td><td>If the accounts that adopted Flex were already about to cut spend, before-and-after blames Flex for a cut that would have happened anyway.</td></tr>
+<tr><td>What did cost-pressured customers do before Flex existed?</td><td>That history is your counterfactual.</td></tr>
+<tr><td>What happened to ingested volume and other products in the same accounts?</td><td>More data on the platform can feed security and analytics products later.</td></tr>
+<tr><td>What are gross margins by tier?</td><td>Revenue mix and profit mix can move in different directions.</td></tr>
+</table>
+
+<h3>2 · The data you get (illustrative)</h3>
+<table>
+<tr><th>Top 400 accounts, log revenue ($M)</th><th>Last year</th><th>This year</th><th>Change</th></tr>
+<tr><td>Flex adopters (160 accounts): indexed</td><td>200</td><td>100</td><td>-100</td></tr>
+<tr><td>Flex adopters: Flex storage and query</td><td>0</td><td>30</td><td>+30</td></tr>
+<tr><td>Flex adopters: ingest</td><td>50</td><td>70</td><td>+20</td></tr>
+<tr><td><b>Flex adopters: total</b></td><td><b>250</b></td><td><b>200</b></td><td><b>-50 (-20%)</b></td></tr>
+<tr><td>Non-adopters (240 accounts): total</td><td>250</td><td>265</td><td>+15 (+6%)</td></tr>
+<tr><td><b>All 400</b></td><td><b>500</b></td><td><b>465</b></td><td><b>-35 (-7%)</b></td></tr>
+</table>
+<table>
+<tr><th>More data you ask for (illustrative)</th><th>Value</th></tr>
+<tr><td>Share of adopter revenue in accounts flagged at risk (cost complaints, budget cuts, a competitor in the deal) before adoption</td><td>60% ($150M)</td></tr>
+<tr><td>What at-risk accounts did before Flex existed, by revenue</td><td>30% moved logs to another vendor; 50% cut indexed volume about 40% with filters; 20% stayed and grew 6%</td></tr>
+<tr><td>Accounts not at risk</td><td>Assumed to grow like non-adopters, +6%</td></tr>
+</table>
+
+<h3>3 · The model structure</h3>
+<pre><code>Cannibalization rate  = lost premium revenue that moved to the cheap tier / lost premium revenue
+Recapture on the move = cheap-tier revenue / lost premium revenue
+Net effect of Flex    = actual revenue with Flex - estimated revenue without Flex (the counterfactual)
+
+Counterfactual = not-at-risk revenue x 1.06
+               + at-risk revenue x (share that leaves x 0 + share that cuts x revenue kept + share that stays x 1.06)</code></pre>
+
+<details><summary>Show the worked solution (try it first)</summary>
+<div class="callout example"><span class="lbl">Worked example · part 1 · Three baselines, three answers</span>
+<p>Recapture on the move: Flex brought in $30M against $100M of lost indexed revenue, so 30%. On that view alone Flex looks bad. Now build the counterfactual for the $250M of adopter revenue.</p>
+<pre><code>Not at risk:  $100M x 1.06                                  = $106.0M
+At risk ($150M):
+  leaves   30% = $45M -> $0                                  =   $0.0M
+  cuts     50% = $75M (indexed 60, ingest 15) -> 60 x 0.6 + 15 =  $51.0M
+  stays    20% = $30M x 1.06                                 =  $31.8M
+Counterfactual (no Flex)                                     = $188.8M
+Actual with Flex                                             = $200.0M
+Net effect of Flex                                           = +$11.2M</code></pre>
+<table>
+<tr><th>Baseline used</th><th>Baseline ($M)</th><th>Measured effect of Flex</th></tr>
+<tr><td>Before vs after</td><td>250</td><td>-50</td></tr>
+<tr><td>"Adopters would have grown like non-adopters"</td><td>265</td><td>-65</td></tr>
+<tr><td>Counterfactual by risk</td><td>~189</td><td><b>+11</b></td></tr>
+</table>
+<p>The same data supports "Flex cost us $65M" and "Flex saved us $11M". The difference is entirely the baseline. The first two assume adopters were ordinary customers. They were not: 60% of their revenue was already at risk.</p>
+</div>
+
+<div class="diagwrap">
+<svg viewBox="0 0 520 190" width="100%" style="max-width:520px;font-family:inherit;font-size:12px">
+  <text x="10" y="18" fill="#c9d1d9">Adopter log revenue, $M (illustrative)</text>
+  <line x1="20" y1="150" x2="500" y2="150" stroke="#93a1b3"/>
+  <rect x="50" y="40" width="90" height="110" fill="#58a6ff"/>
+  <rect x="210" y="67" width="90" height="83" fill="#f85149"/>
+  <rect x="370" y="62" width="90" height="88" fill="#3fb950"/>
+  <g fill="#c9d1d9" text-anchor="middle">
+    <text x="95" y="34">250</text><text x="255" y="61">189</text><text x="415" y="56">200</text>
+    <text x="95" y="168">Last year</text><text x="255" y="168">This year, no Flex (est.)</text><text x="415" y="168">This year, actual</text>
+  </g>
+  <text x="260" y="185" fill="#93a1b3" text-anchor="middle" font-size="11">The right comparison is green vs red (+11), not green vs blue (-50).</text>
+</svg>
+</div>
+
+<div class="callout example"><span class="lbl">Worked example · part 2 · How sure are we? Find the breakeven</span>
+<p>The whole answer depends on one number: how many at-risk accounts would really have left. Each point of that rate moved from "cut" to "leave" is worth $1.5M x 51/75 = about $1.0M. So:</p>
+<pre><code>Net effect = 11.2 - (30% - leave rate) x 100 x 1.02
+Breakeven leave rate = 30% - 11.2 / 1.02 points = about 19%</code></pre>
+<p>If fewer than about one in five at-risk accounts would have moved their logs to another vendor, Flex is a net loss in year one. That turns an argument about opinions into one testable question. Check churn records, lost-deal notes and competitor win rates from before Flex existed.</p>
+</div>
+
+<div class="callout example"><span class="lbl">Worked example · part 3 · Where the real leak is</span>
+<p>Not-at-risk accounts held 40% of adopter revenue. If they moved indexed volume at the same rate, about $40M of the indexed decline came from customers who would have stayed anyway. That is true cannibalization, and it is the part to fix, without touching the at-risk accounts that Flex is protecting.</p>
+</div>
+
+<div class="callout tip"><span class="lbl">Model answer · the recommendation</span>
+<ol>
+<li><b>Do not stop pushing Flex, and do not raise its price across the board.</b> On our best estimate it is protecting revenue (+$11M) and keeping 40% more ingested data on the platform.</li>
+<li><b>Target it.</b> Let account teams lead with Flex in at-risk accounts, using a cost-pressure score; do not offer it first in healthy accounts.</li>
+<li><b>Price the query side.</b> Make heavy, frequent searches on Flex cost more, so customers who still need fast search keep that data indexed.</li>
+<li><b>Measure it properly.</b> Run a difference-in-differences on matched accounts (query below) and report "log data under management" next to log revenue.</li>
+<li><b>Use the extra data.</b> More stored logs is a natural lead-in for security products that run on logs. Track attach rates in adopter accounts.</li>
+</ol>
+</div>
+</details>
+
+<h3>4 · Measure it with matched cohorts</h3>
+<pre><code>-- Difference-in-differences: adopters vs matched non-adopters with the same risk band and size
+WITH base AS (
+  SELECT a.account_id, a.risk_band, a.size_band, a.adopted_flex,
+         SUM(CASE WHEN r.period = 'pre'  THEN r.log_revenue END) AS rev_pre,
+         SUM(CASE WHEN r.period = 'post' THEN r.log_revenue END) AS rev_post
+  FROM accounts a
+  JOIN log_revenue r ON r.account_id = a.account_id
+  GROUP BY 1, 2, 3, 4
+)
+SELECT risk_band, size_band,
+       AVG(CASE WHEN adopted_flex THEN rev_post / rev_pre END)
+     - AVG(CASE WHEN NOT adopted_flex THEN rev_post / rev_pre END) AS did_effect
+FROM base
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre>
+<p>Read the result by risk band. A positive effect in the high-risk band and a negative one in the low-risk band is the pattern this case predicts. Then the action is targeting, not a price change.</p>
+
+<h3>Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Using before-and-after as the measure of impact</td><td>Build a counterfactual from what similar customers did without the option</td></tr>
+<tr><td>Comparing adopters with all non-adopters</td><td>Adopters select themselves; match on risk and size first</td></tr>
+<tr><td>Looking only at the premium line</td><td>Look at total account revenue, data volume and other products</td></tr>
+<tr><td>Recommending a price rise on the cheap tier</td><td>That pushes at-risk customers off the platform; price the feature heavy users value (fast queries)</td></tr>
+<tr><td>Giving one number with no range</td><td>Name the assumption that decides the answer and its breakeven</td></tr>
+</table>
+
+<div class="quiz" data-a="1">
+  <div class="q">Premium revenue fell $100M and the cheap tier earned $30M from the same customers. What is the recapture rate?</div>
+  <button class="opt">70%</button>
+  <button class="opt">30%</button>
+  <button class="opt">43%</button>
+  <button class="opt">130%</button>
+  <div class="exp">$30M recaptured / $100M lost = 30%. It says nothing yet about whether the launch helped; that needs a counterfactual.</div>
+</div>
+
+<div class="quiz" data-a="2">
+  <div class="q">Which comparison gives the most credible estimate of what the cheap tier did?</div>
+  <button class="opt">Adopters this year vs adopters last year</button>
+  <button class="opt">Adopters vs all non-adopters</button>
+  <button class="opt">Adopters vs non-adopters with the same risk band and size, before and after</button>
+  <button class="opt">Total company log revenue vs the plan</button>
+  <div class="exp">Matching on risk and size, then comparing the change over time, removes most of the self-selection and the shared trend.</div>
+</div>
+
+<div class="quiz" data-a="0">
+  <div class="q">In the worked example, the breakeven leave rate is about 19%. Historical data shows 25% of at-risk accounts left before Flex existed. What follows?</div>
+  <button class="opt">Flex is likely net positive, by roughly $6M</button>
+  <button class="opt">Flex is likely net negative</button>
+  <button class="opt">Flex has no effect</button>
+  <button class="opt">You cannot say anything without new data</button>
+  <div class="exp">11.2 - (30 - 25) x 1.02 = about +$6M. Above the breakeven, the protection outweighs the cannibalization.</div>
+</div>
 `});
 </script>
 <script id="boot-script">
