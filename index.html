@@ -481,6 +481,20 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-19 · run 35 · Grocery delivery race deep-dive + Google FTC settlement</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('grocery-delivery-race')">37 The Grocery Delivery Race: DoorDash, Instacart, Uber and What the Merger Filing Reveals</a> (Part VI · Company Deep-Dives). It covers what each company has and has not disclosed, a growth claim that does not reconcile, the bid history, Instacart management projections, HHI under two market definitions with SQL, a hidden-answer case on the Uber response, and three quizzes. Case numbers and market shares are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (HHI, market definition, run rate, found rate, dark store, reverse termination fee, outside date, ticking fee).</li>
+  <li><b>News: DoorDash merger filing.</b> DoorDash filed its preliminary Form S-4 on Dec 14. Its first bid for Instacart was $57 a share on Sep 28, and the signed price is $65. DoorDash would owe $1.25B if antitrust blocks the deal; Instacart would owe $650M in certain cases. The filing names Canada, Israel, Kuwait and the UAE among the antitrust reviews. DoorDash holders with about 53.8% of the votes approved the share issue on Dec 11. Chapter 11 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000114036126048031/ny20084575x1_s4.htm" target="_blank">DoorDash Form S-4</a></div></li>
+  <li><b>News: Google and the FTC.</b> On Dec 16 a proposed $1B settlement was announced over claims that Google opened Gemini to children under 13 without parental permission. It is described as the largest children&#39;s privacy (COPPA) settlement so far. These are allegations, and a judge must still approve the deal. Google also said schools and parents will be able to choose Search without AI features in the coming months. Chapter 10 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/" target="_blank">Fortune</a> · <a href="https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/" target="_blank">BleepingComputer</a></div></li>
+  <li><b>Backfill: Uber grocery.</b> On the Nov 4 call the CEO put grocery and retail at a $15B run rate, growing 40%. Chapter 12 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/uber-uber-q3-2026-earnings-call-transcript/" target="_blank">Uber Q3 2026 call transcript</a></div></li>
+  <li><b>News check:</b> no public report of a Second Request in the Instacart review was found. MLex reports that the waiting period expires on Dec 21. Nothing new was found for Datadog or Spotify.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.mlex.com/mlex/mergers-acquisitions/articles/2566993/doordash-instacart-filed-hsr-paperwork-nov-19-waiting-period-expires-dec-21" target="_blank">MLex</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-18 · run 34 · Launch playbooks chapter + Uber robotaxi downgrades</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('launch-ops-playbooks')">36 Launch and Ops Playbooks: From Zero to One to Scale</a> (Part VIII · Operating &amp; Communication). It covers how the job changes by stage, what a playbook contains, a launch lifecycle diagram, a rollout-speed example where the bottleneck moves, SQL that compares launches by age, a hidden-answer case (six launches done, twenty requested), runbook triggers, exit tests and three quizzes. Case numbers are illustrative.</li>
@@ -1202,6 +1216,14 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["HHI (Herfindahl-Hirschman Index)","A measure of market concentration: the sum of each firm's squared percentage share. A merger raises it by 2 x share A x share B."],
+["Market definition","The choice of which products and areas count as one market. It often decides the outcome of an antitrust review."],
+["Run rate","A recent period scaled up to a full year. Check which period was used and what is included before comparing it with an annual total."],
+["Found rate","Share of ordered grocery items the shopper finds and delivers as requested, without a refund or substitute."],
+["Dark store","A small warehouse closed to walk-in customers and used only to pack delivery orders. It has high fixed cost, so it needs volume."],
+["Reverse termination fee","A fee the buyer owes the seller if a deal fails for stated reasons, such as regulators blocking it."],
+["Outside date","The deadline in a merger agreement after which either side may be able to walk away if the deal has not closed."],
+["Ticking fee","Extra payment to the seller that builds up the longer a deal takes to close."],
 ["Launch playbook","A versioned guide for repeating a launch: market selection, entry conditions, tasks by week, targets, runbooks and handoff criteria."],
 ["Zero-to-one","The stage of proving that a new product or market works at all, before repeating or scaling it."],
 ["Runbook","Written instructions that link a trigger, such as a metric crossing a limit, to an action, an owner and an escalation rule."],
@@ -2512,6 +2534,7 @@ Current quarterly Cloud revenue  = $30.7B</code></pre>
 <tr><td><b>Gemini and AI Mode in Search</b></td><td>Defends query share against AI assistants; queries in AI Mode are longer and more complex</td><td>Revenue per query in AI Mode vs classic Search; management cited lower AI Mode monetization in Q3</td></tr>
 <tr><td><b>Gemini Enterprise and agents</b></td><td>Next '26 (April) launched the Gemini Enterprise Agent Platform; an October Gemini at Work event added a general-purpose Gemini agent inside Workspace</td><td>Seat adoption, usage per seat, attach to Workspace and GCP contracts</td></tr>
 <tr><td><b>Consumer Gemini agent</b></td><td>Redesigned agent began rolling out Dec 14, 2026 in four countries; it runs errands across Gmail, Calendar and Drive, and in the US it can pay and call businesses. Free at launch, with a paid tier for heavy users planned</td><td>Compute cost per active user, repeat use, conversion to the paid tier, effect on Search ad queries</td></tr>
+<tr><td><b>Child safety and AI controls</b></td><td>Proposed $1B FTC settlement (Dec 16, 2026) over claims that Gemini was opened to children under 13 without parental permission; needs court approval. Schools and parents are due to get a Search option without AI features</td><td>Share of school and child accounts turning AI off, launch review time, compliance cost</td></tr>
 <tr><td><b>TPUs outside Google Cloud</b></td><td>Google is placing its TPUs in other companies' data centers. Oracle will offer eighth-generation TPUs on its cloud starting in 2027, and Crux AI, a joint venture with Blackstone (about $5B of initial equity), plans 500 MW of TPU capacity in 2027. Google says placing TPUs in third-party facilities means it has to build fewer data centers ahead of demand</td><td>TPU revenue outside Google Cloud, Google Cloud capex per dollar of AI revenue, whether customers who rent TPUs elsewhere also buy Gemini and Google Cloud services</td></tr>
 <tr><td><b>TPUs (8th generation)</b></td><td>Custom silicon lowers cost per unit of compute and is sold to outside AI labs through Cloud</td><td>Delivery timing, power availability, utilization</td></tr>
 <tr><td><b>YouTube on TV and Shorts</b></td><td>Connected TV brings premium CPMs; Shorts competes for short-video time</td><td>Ad growth slowed to 9% in Q3; monetization gap between formats</td></tr>
@@ -2597,7 +2620,7 @@ chapter({part:"Part VII · Case Practice", id:"case-doordash-instacart", num:"11
 <tr><td>Financing</td><td>Cash on hand plus debt; JPMorgan committed a 364-day bridge loan of up to $13.0B; no financing condition</td></tr>
 <tr><td>Timing</td><td>Close expected late 2027 or 1H 2028, subject to HSR, Instacart holder approval, and approvals including Canada and Israel</td></tr>
 <tr><td>Brand</td><td>Instacart brand and app remain; companies operate independently until close</td></tr>
-<tr><td>Antitrust status (Dec 15, 2026)</td><td>HSR paperwork filed Nov 19; waiting period reported to expire Dec 21 (MLex). Reuters reported that the Justice Department will review the deal. Four senators asked it to scrutinize the deal and say whether it will issue a Second Request, which would extend the wait. None had been reported as of this date.</td></tr>
+<tr><td>Antitrust status (Dec 19, 2026)</td><td>HSR paperwork filed Nov 19; waiting period reported to expire Dec 21 (MLex). Reuters reported that the Justice Department will review the deal. Four senators asked it to scrutinize the deal and say whether it will issue a Second Request, which would extend the wait. None had been reported as of this date. The Dec 14 Form S-4 shows DoorDash would owe $1.25B if antitrust blocks the deal. Bid history and projections are in <a onclick="show('grocery-delivery-race')">chapter 37</a>.</td></tr>
 </table>
 <p style="font-size:12.5px;color:var(--muted)">Sources: Instacart Q3 2026 release and 10-Q, DoorDash Q3 2026 release, TechCrunch and Supermarket News deal coverage. Links in the Changelog entry for 2026-11-23.</p>
 
@@ -2816,7 +2839,7 @@ Cash and short-term investments: $10.1B</code></pre>
 <tr><th>Bet</th><th>What Uber is doing</th><th>Metric S&amp;O watches</th><th>Key risk</th></tr>
 <tr><td><b>Autonomous vehicles</b></td><td>Platform for AV partners (Waymo, Zoox in Las Vegas, Pony.ai, Nvidia, Lucid and Nuro and others). CEO: about 700 fully driverless vehicles on Uber by end of 2026, over 2,000 in 2027. Dec 2026: Motional went driverless on Uber in Las Vegas, Nevada approved up to 1,000 vehicles, and Rivian unveiled the D2 robotaxi for 2028. Economics in <a onclick="show('uber-av-economics')">chapter 32</a>.</td><td>Utilization per AV (trips per vehicle per day), cost per mile vs human driver, share of AV trips in launch cities</td><td>Partners go direct (own app) and Uber becomes only a demand channel with a thinner take</td></tr>
 <tr><td><b>Uber One</b></td><td>Cross-product membership (about 55M members per recent disclosures), free delivery and ride discounts</td><td>Member frequency, multi-product rate, retention vs non-members, net cost of benefits</td><td>Benefits subsidize trips members would have taken anyway</td></tr>
-<tr><td><b>Delivery beyond restaurants</b></td><td>Grocery and retail, plus ads on Uber Eats</td><td>Grocery GB share, ads revenue as % of Delivery GB, basket size</td><td>Competition with DoorDash (which is buying Instacart) and Amazon</td></tr>
+<tr><td><b>Delivery beyond restaurants</b></td><td>Grocery and retail at a $15B run rate, growing 40% (CEO, Nov 4, 2026 call), plus ads on Uber Eats. See <a onclick="show('grocery-delivery-race')">chapter 37</a>.</td><td>Grocery GB share, ads revenue as % of Delivery GB, basket size</td><td>Competition with DoorDash (which is buying Instacart) and Amazon</td></tr>
 <tr><td><b>Delivery M&amp;A</b></td><td>Agreed (Jul 16, 2026) to buy Delivery Hero at EUR 41.50 per share in cash (about $14.8B; boards back it; close expected 2H 2027, subject to regulators). Agreed (Oct 2026) to buy U.S. workplace catering platform ezCater for about $2.3B cash (over $2.5B trailing gross bookings). Both pending as of Dec 2026. Holders of about 87.13% of Delivery Hero shares had accepted the offer when the final acceptance period ended (announced Nov 27).</td><td>Integration synergies, international Delivery GB mix, catering basket size and B2B frequency</td><td>Antitrust remedies, integration cost, debt load from the bridge financing</td></tr>
 <tr><td><b>Supply growth</b></td><td>Shifting incentives from rider discounts to driver pay after Q3 international undersupply. Dec 10, 2026: launched Charge with Uber, in-app EV charging for drivers with partner discounts, first in California and France</td><td>Supply hours, unfulfilled requests, cost per incremental hour</td><td>Incentive spend erodes the margin gains above</td></tr>
 <tr><td><b>Freight</b></td><td>Digital freight brokerage, now loss-narrowing</td><td>GB per load, gross margin per load, breakeven timing</td><td>Freight cycle; small relative to the core</td></tr>
@@ -6643,6 +6666,208 @@ ORDER BY 2, 1, 3;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://palle.substack.com/p/how-uber-ensured-global-dominance-ac3" target="_blank">Interview with a former Uber launcher</a> · <a href="https://superfood.substack.com/p/part-i-lessons-from-taking-uber-global" target="_blank">Lessons from taking Uber global (Greenlight process)</a> · <a href="https://secure.businesswire.com/news/home/20260224973889/en/DoorDash-to-Wind-Down-Deliveroo-and-Wolt-Operations-in-Four-Countries" target="_blank">DoorDash press release (four-country exit)</a> · <a href="https://finance.yahoo.com/news/doordash-exits-4-markets-including-172815648.html" target="_blank">Yahoo Finance</a>. All case numbers are illustrative. Related chapters: 13 Marketplace Dynamics, 23 Operating Cadence, 28 Case: Drone Delivery, 30 Case: Google Cloud Capacity, 34 Prioritization.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VI · Company Deep-Dives", id:"grocery-delivery-race", num:"37", title:"The Grocery Delivery Race: DoorDash, Instacart, Uber and What the Merger Filing Reveals", mins:24, tag:"Company · DoorDash · Uber · Grocery", html:`
+<p>Grocery is where DoorDash and Uber now compete hardest, and it is the reason DoorDash agreed to pay about $17B for Instacart. On Dec 14, 2026 DoorDash filed its preliminary merger document (Form S-4) with the SEC. It shows the bids, the fees if the deal fails, and Instacart management's own forecast. This chapter uses it to teach a skill: turning a public filing into an operator's view. For the synergy model, see <a onclick="show('case-doordash-instacart')">chapter 11</a>.</p>
+
+<h3>1 · Who is in the race</h3>
+<table>
+<tr><th>Company</th><th>What it has said</th><th>What it has not said</th></tr>
+<tr><td><b>Instacart</b></td><td>Q3 2026 GTV $10.53B (+15%) on 91.4M orders (+10%). Ads and other revenue $331M, or 3.1% of GTV.</td><td>Profit by retailer or by city</td></tr>
+<tr><td><b>DoorDash</b></td><td>U.S. grocery and retail GOV grew more than twice as fast as U.S. restaurants in Q3. The CFO said new verticals should reach positive gross profit by year end.</td><td>Grocery GOV in dollars, or grocery profit on its own</td></tr>
+<tr><td><b>Uber</b></td><td>Grocery and retail at a $15B run rate, growing 40% (CEO, Nov 4 call). Costco is expanding nationwide on Uber.</td><td>Grocery profit, basket size, order frequency</td></tr>
+<tr><td><b>Amazon</b></td><td>Free same-day delivery of fresh groceries for Prime members on orders over $25. Its Prime partnership with Uber Eats covers restaurants only.</td><td>Not compared here; no like-for-like figure was found</td></tr>
+</table>
+<p>The third column matters in an interview. "Breakeven on gross profit" is not the same as profitable, because it leaves out costs below gross profit, such as marketing and product teams. DoorDash's figure also covers all new verticals, not grocery alone.</p>
+
+<h3>2 · Check the growth claim before you use it</h3>
+<div class="callout example"><span class="lbl">Worked example · is Uber grocery growing 40% or 25%?</span>
+<pre><code>Stated now:                  $15B run rate, +40%
+Implied a year ago:          15 / 1.40 = $10.7B
+Reported for Q3 2025 call:   about $12B run rate
+Growth from 12 to 15:        15 / 12 - 1 = 25%</code></pre>
+<p>Both figures were reported from Uber calls, yet they do not fit together. Possible reasons include rounding, a run rate taken from a single strong month, a change in what counts as grocery and retail, or currency. The public record does not settle it. A good operator writes down the gap, uses a range, and asks for the definition.</p>
+<p><b>Why it matters:</b> Instacart's Q3 annualizes to 10.53 x 4 = $42.1B, about 2.8 times Uber's figure. Assume Instacart keeps growing 15% and see when Uber would catch up:</p>
+<pre><code>Years = ln(42.1 / 15) / ln((1 + Uber growth) / 1.15)</code></pre>
+<table>
+<tr><th>Uber growth</th><th>Years to match Instacart</th></tr>
+<tr><td>40%</td><td><b>About 5</b></td></tr>
+<tr><td>30%</td><td><b>About 8</b></td></tr>
+<tr><td>25%</td><td><b>About 12</b></td></tr>
+</table>
+<p>The answer moves from 5 years to 12 depending on one unclear number. Holding growth constant for that long is unrealistic, so treat this as a test of sensitivity, not a forecast.</p></div>
+
+<h3>3 · How the pieces compete</h3>
+<div class="diagwrap">
+<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <g fill="#1b232e" stroke-width="1.5">
+    <rect x="20" y="30" width="210" height="76" rx="8" stroke="#58a6ff"/>
+    <rect x="275" y="30" width="210" height="76" rx="8" stroke="#58a6ff"/>
+    <rect x="530" y="30" width="210" height="76" rx="8" stroke="#58a6ff"/>
+    <rect x="147" y="180" width="210" height="76" rx="8" stroke="#3ecf8e"/>
+    <rect x="402" y="180" width="210" height="76" rx="8" stroke="#f5a524"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="125" y="58" fill="#e6edf3" font-weight="bold">Pick in the store</text>
+    <text x="125" y="78" fill="#93a1b3" font-size="11">wide selection, little capital</text>
+    <text x="125" y="94" fill="#93a1b3" font-size="11">risk: item not on the shelf</text>
+    <text x="380" y="58" fill="#e6edf3" font-weight="bold">Own small warehouse</text>
+    <text x="380" y="78" fill="#93a1b3" font-size="11">fast and accurate</text>
+    <text x="380" y="94" fill="#93a1b3" font-size="11">risk: fixed cost needs volume</text>
+    <text x="635" y="58" fill="#e6edf3" font-weight="bold">Power the grocer</text>
+    <text x="635" y="78" fill="#93a1b3" font-size="11">software and delivery behind</text>
+    <text x="635" y="94" fill="#93a1b3" font-size="11">the store brand</text>
+    <text x="252" y="208" fill="#e6edf3" font-weight="bold">Order density</text>
+    <text x="252" y="228" fill="#93a1b3" font-size="11">more orders per hour and zone</text>
+    <text x="252" y="244" fill="#93a1b3" font-size="11">lowers delivery cost</text>
+    <text x="507" y="208" fill="#e6edf3" font-weight="bold">Brand advertising</text>
+    <text x="507" y="228" fill="#93a1b3" font-size="11">food brands pay for placement</text>
+    <text x="507" y="244" fill="#93a1b3" font-size="11">high margin, needs volume</text>
+  </g>
+  <g stroke="#93a1b3" stroke-width="1.5"><line x1="125" y1="106" x2="225" y2="180"/><line x1="380" y1="106" x2="275" y2="180"/><line x1="635" y1="106" x2="340" y2="180"/><line x1="357" y1="218" x2="402" y2="218"/></g>
+</svg>
+</div>
+<p>Most players mix these models. DoorDash runs its own DashMart warehouses and picks in partner stores. On the Q3 call its CEO put DashMart accuracy near perfect, against a low-90s percentage for third-party stores, and called DashMart a fixed-cost business. Uber said it will be selective about dark stores and otherwise work through grocers. Instacart brings store picking, grocer software and advertising. DoorDash's board cites all three as reasons for the deal.</p>
+
+<h3>4 · What the merger filing shows</h3>
+<table>
+<tr><th>2026 date</th><th>Who moved</th><th>Price per share</th><th>Fee DoorDash pays if regulators block it</th></tr>
+<tr><td>Sep 28</td><td>DoorDash</td><td>$57.00</td><td>$850M</td></tr>
+<tr><td>Oct 12</td><td>DoorDash</td><td>$60.50</td><td>$900M</td></tr>
+<tr><td>Oct 14</td><td>Instacart</td><td>$67.00, half in stock</td><td></td></tr>
+<tr><td>Oct 15</td><td>DoorDash</td><td>$63.00</td><td>$1.0B</td></tr>
+<tr><td>Oct 15</td><td>Instacart</td><td>$66.00, 10% stock</td><td>$1.25B, plus a 6% ticking fee</td></tr>
+<tr><td>Oct 16</td><td>DoorDash, "best and final"</td><td>$65.00, stock capped at 25%</td><td>$1.25B in the signed deal</td></tr>
+</table>
+<p>Three things to notice:</p>
+<ul>
+  <li><b>Price and risk were traded together.</b> The price rose 14% from the first bid, and the regulatory fee rose 47%. For a seller facing a long review, the fee is part of the price.</li>
+  <li><b>No rival bid arrived.</b> Another company, called Party A in the filing, declined on Oct 13. News that Instacart was exploring a sale broke on Oct 23, and no other proposal came before signing.</li>
+  <li><b>The fees show who carries which risk.</b> Instacart would owe $650M in certain cases. DoorDash would owe $1.25B if antitrust is what stops the deal. That is about 7% of the $17B price.</li>
+</ul>
+<p>DoorDash holders with about 53.8% of the votes approved the share issue by written consent on Dec 11. Instacart holders still have to vote. Closing is expected at the end of 2027 or in the first half of 2028.</p>
+
+<h3>5 · Read the forecast like an operator</h3>
+<p>The filing prints projections prepared by Instacart management. Dollars are in millions, and the last three rows are calculated here.</p>
+<table>
+<tr><th></th><th>2027E</th><th>2028E</th><th>2029E</th><th>2030E</th><th>2031E</th></tr>
+<tr><td>GTV</td><td>47,008</td><td>52,104</td><td>57,416</td><td>62,981</td><td>68,771</td></tr>
+<tr><td>Revenue</td><td>4,834</td><td>5,398</td><td>5,986</td><td>6,604</td><td>7,245</td></tr>
+<tr><td>Adjusted EBITDA</td><td>1,518</td><td>1,750</td><td>2,016</td><td>2,292</td><td>2,582</td></tr>
+<tr><td><b>GTV growth</b></td><td></td><td>10.8%</td><td>10.2%</td><td>9.7%</td><td>9.2%</td></tr>
+<tr><td><b>Revenue / GTV</b></td><td>10.3%</td><td>10.4%</td><td>10.4%</td><td>10.5%</td><td>10.5%</td></tr>
+<tr><td><b>Adjusted EBITDA / GTV</b></td><td>3.2%</td><td>3.4%</td><td>3.5%</td><td>3.6%</td><td>3.8%</td></tr>
+</table>
+<div class="callout example"><span class="lbl">Worked example · what has to be true</span>
+<pre><code>GTV growth per year, 2027 to 2031       (68,771 / 47,008)^(1/4) - 1 = 10.0%
+EBITDA growth per year                   (2,582 / 1,518)^(1/4) - 1  = 14.2%
+Margin on each added GTV dollar          (2,582 - 1,518) / (68,771 - 47,008) = 4.9%
+Synergy target vs 2027 EBITDA            500 / 1,518 = 33%
+Price vs 2027 EBITDA                     17,000 / 1,518 = 11.2x (equity value)</code></pre>
+<p><b>Read:</b> management expects growth to slow from the recent 15% to about 10%, while the share of GTV it keeps barely moves. So most profit growth must come from lower cost per order and from spreading fixed costs. The plan does not need a higher take rate, which makes it easier to believe. It does need each added dollar of GTV to earn 4.9%, against 3.2% on average today.</p>
+<p><b>Limits:</b> the forecast is unaudited and was shared with the board, its banker and (through 2029) the buyer. Check the filing notes on whether deal effects are included. Adjusted EBITDA leaves out stock compensation. A seller has reasons to show a strong plan, so compare it with past results before you rely on it.</p></div>
+
+<h3>6 · The antitrust question is a data question</h3>
+<p>Regulators first ask what the market is. One common measure of concentration is <b>HHI</b>: square each firm's percentage share and add them up. A merger raises HHI by 2 x share A x share B. The 2023 U.S. merger guidelines presume harm when HHI ends above 1,800 and rises by more than 100.</p>
+<table>
+<tr><th>Market definition (illustrative shares)</th><th>DoorDash</th><th>Instacart</th><th>HHI increase</th></tr>
+<tr><td>Third-party grocery delivery apps in one metro</td><td>25%</td><td>45%</td><td>2 x 25 x 45 = <b>2,250</b></td></tr>
+<tr><td>All online grocery, including retailers' own pickup and delivery</td><td>5%</td><td>9%</td><td>2 x 5 x 9 = <b>90</b></td></tr>
+</table>
+<p>The same two companies cross the line in one definition and not in the other. That is why the evidence on customer switching matters so much: when an app raises fees, do shoppers move to another app, or to the store's own pickup? To find where overlap is highest, start with a metro view (PostgreSQL style):</p>
+<pre><code>WITH metro AS (
+  SELECT metro_id, company,
+         SUM(gtv_usd) AS gtv
+  FROM third_party_market_estimates
+  WHERE order_month &gt;= DATE '2026-07-01'
+    AND order_month &lt;  DATE '2026-10-01'
+  GROUP BY metro_id, company
+), shares AS (
+  SELECT metro_id, company,
+         100.0 * gtv / SUM(gtv) OVER (PARTITION BY metro_id) AS share_pct
+  FROM metro
+)
+SELECT a.metro_id,
+       a.share_pct AS doordash_share,
+       b.share_pct AS instacart_share,
+       2 * a.share_pct * b.share_pct AS hhi_increase
+FROM shares a
+JOIN shares b ON b.metro_id = a.metro_id
+WHERE a.company = 'DoorDash' AND b.company = 'Instacart'
+ORDER BY hhi_increase DESC;</code></pre>
+<p>The table name says third-party estimates on purpose. Before closing, the two companies are still competitors, so staff cannot simply pool their internal data. Lawyers decide what can be shared and with whom.</p>
+
+<h3>7 · Practice case: Uber's response</h3>
+<div class="callout"><span class="lbl">Prompt · Try it first</span>"You run strategy for Uber grocery. DoorDash and Instacart may be one company in about a year. You can fund one project first in your pilot metros. Which one?"</div>
+<p>Illustrative facts: the pilot metros handle 2.0M grocery orders a month at $1.50 contribution per order, so $3.0M a month.</p>
+<table>
+<tr><th>Option</th><th>Expected effect</th><th>Cost</th></tr>
+<tr><td><b>A · Cut fees</b></td><td>Orders +25%</td><td>$2.00 per order, on every order</td></tr>
+<tr><td><b>B · Sign a regional grocer</b></td><td>300k orders a month, 30% of them moved from other stores on Uber</td><td>$2.4M one time, plus $100k a month</td></tr>
+<tr><td><b>C · Fix missing items</b></td><td>Found rate from 90% to 94%; orders +6%; refunds fall $0.35 per order</td><td>$3.0M one time, plus $0.20 per order</td></tr>
+</table>
+<details><summary>Show the model answer: fix quality first, then add the grocer</summary>
+<div class="callout example"><span class="lbl">Worked solution (illustrative numbers)</span>
+<table>
+<tr><th>Option</th><th>Monthly calculation</th><th>Change per month</th><th>Payback</th></tr>
+<tr><td>A</td><td>2.5M x (1.50 - 2.00) = -$1.25M</td><td><b>-$4.25M</b></td><td>Never</td></tr>
+<tr><td>B</td><td>300k x 70% x 1.50 - $100k</td><td><b>+$215k</b></td><td>2.4M / 215k = <b>11.2 months</b></td></tr>
+<tr><td>C</td><td>2.12M x (1.50 - 0.20 + 0.35) = $3.50M</td><td><b>+$498k</b></td><td>3.0M / 498k = <b>6.0 months</b></td></tr>
+</table>
+<p><b>Why A fails:</b> the cut is larger than the contribution, so every order loses money and no volume can fix it. Even a $0.50 cut needs 3.0M / $1.00 = 3.0M orders, a 50% lift, to break even.</p>
+<p><b>Recommend:</b> "Start with C. It pays back in about six months, and it improves every later grocer launch, because a new store brings little if shoppers do not get what they ordered. Start talks with two or three regional grocers now, since retailers may want a second delivery partner while the merger is under review. Avoid a broad fee cut. The number I trust least is the 6% order lift from better quality, so I would test it in matched metros for eight weeks first. At a 2% lift, C adds about $366k a month and pays back in 8.2 months, so the decision holds."</p>
+<p><b>What would change my mind:</b> if the grocer offers exclusivity or a deadline, B could go first, because the chance to sign may not come back.</p>
+</div></details>
+
+<h3>8 · Interview angles</h3>
+<p>These are practice prompts, not reports of current projects.</p>
+<table>
+<tr><th>Company</th><th>Prompt</th><th>What a strong answer includes</th></tr>
+<tr><td>DoorDash</td><td>Where should the next ten DashMarts go?</td><td>Orders per day needed to cover fixed cost, and overlap with partner grocers</td></tr>
+<tr><td>Uber</td><td>Grocery is growing faster than restaurants. Is that good?</td><td>Contribution per order, new customers vs existing, effect on ride frequency</td></tr>
+<tr><td>Either</td><td>A large grocer threatens to leave after the merger. What now?</td><td>Orders at risk, how many customers would follow the store, what to offer</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Career bridge</span>Found rate is a yield problem. The steps match work on a semiconductor line: split the loss by cause (out of stock, wrong location, poor substitute), find the few stores and items behind most of it, fix the process, then confirm with a control group.</div>
+
+<h3>9 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Comparing a run rate with a reported annual total</td><td>Put both on the same period and definition first.</td></tr>
+<tr><td>Saying grocery is bad because margins are thin</td><td>Look at dollars per order. Baskets are larger, and ads add to them.</td></tr>
+<tr><td>Treating management projections as facts</td><td>Say who made them, when and why.</td></tr>
+<tr><td>Saying the deal is done</td><td>It is signed. Instacart holders and regulators still have to act.</td></tr>
+</table>
+
+<div class="quiz" data-a="2">
+  <div class="q">A business has a $20B run rate, up 25%. Last year the company stated a $17B run rate for it. What should you say?</div>
+  <button class="opt">Growth is 25%, as stated</button>
+  <button class="opt">Growth is 18%, and the company is wrong</button>
+  <button class="opt">The figures imply about 18%, so I would check the definitions and use a range</button>
+  <button class="opt">Run rates should never be used</button>
+  <div class="exp">20 / 17 - 1 = 17.6%, while 20 / 1.25 = 16.0 rather than 17. The gap may come from rounding or a changed definition, so ask before you conclude.</div>
+</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">Two merging firms hold 20% and 10% of a market. By how much does HHI rise?</div>
+  <button class="opt">200</button>
+  <button class="opt">400</button>
+  <button class="opt">500</button>
+  <button class="opt">900</button>
+  <div class="exp">2 x 20 x 10 = 400. The combined share squared is 900, but 500 of that (400 + 100) was already counted before the merger.</div>
+</div>
+
+<div class="quiz" data-a="3">
+  <div class="q">Orders earn $1.20 contribution each. You cut fees by $0.40 on all orders. What lift in orders breaks even?</div>
+  <button class="opt">20%</button>
+  <button class="opt">33%</button>
+  <button class="opt">40%</button>
+  <button class="opt">50%</button>
+  <div class="exp">Contribution falls to $0.80. You need 1.20 / 0.80 = 1.5 times the orders, a 50% lift.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000114036126048031/ny20084575x1_s4.htm" target="_blank">DoorDash preliminary Form S-4 (Dec 14, 2026)</a> · <a href="https://investors.instacart.com/News/news-releases/news-details/2026/Instacart-Announces-Third-Quarter-2026-Financial-Results/default.aspx" target="_blank">Instacart Q3 2026 release</a> · <a href="https://ir.doordash.com/news/news-details/2026/DoorDash-Releases-Third-Quarter-2026-Financial-Results/default.aspx" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/doordash-dash-q3-2026-earnings-012759663.html" target="_blank">DoorDash Q3 2026 call</a> · <a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/uber-uber-q3-2026-earnings-call-transcript/" target="_blank">Uber Q3 2026 call</a> · <a href="https://www.tikr.com/blog/doordash-is-buying-instacarts-37-billion-of-orders-ubers-grocery-business-runs-at-about-15-billion" target="_blank">TIKR (Uber Q3 2025 run rate)</a> · <a href="https://press.aboutamazon.com/2026/11/amazon-launches-partnership-with-uber-eats-featuring-0-delivery-fee-for-prime-members" target="_blank">Amazon release</a> · <a href="https://help.uber.com/en/ubereats/restaurants/article/amazon-partnership-faq?nodeId=54236f35-db1e-487e-afba-2f32fca5b1c0" target="_blank">Uber partnership FAQ</a>. Market shares and all case numbers are illustrative. Related chapters: 04 DoorDash, 11 Case: Instacart, 12 Uber, 13 Marketplace Dynamics.</p>
 `});
 </script>
 <script id="boot-script">
