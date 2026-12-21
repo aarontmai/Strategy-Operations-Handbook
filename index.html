@@ -481,6 +481,15 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-20 · run 36 · Uber Eats small-basket case + DoorDash deal pressure</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('case-uber-eats-small-baskets')">38 Case: Uber Eats Small Baskets Lose Money. Should Uber Set a Minimum Order?</a> (Part VII · Case Practice). It covers contribution by basket band, the hidden acquisition cost in loss-making orders, four options compared (a minimum, a higher fee, batching, and batching with a fee for tenured users), a chart, SQL by band and tenure, common mistakes and three quizzes. All case numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 7 terms (basket size, small-order fee, minimum basket, batching, variable contribution, fully loaded cost, frequency loss).</li>
+  <li><b>News: DoorDash and Instacart.</b> On Dec 4 Senator Cory Booker and other Democratic senators sent a letter to the DOJ. It argues that the combined company would account for more than 77% of consumer spending on delivery apps. The DOJ, not the FTC, is reviewing the deal. The HSR waiting period is reported to end on Dec 21. No public report of a Second Request was found as of today.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://www.supermarketnews.com/mergers-acquisitions/senators-question-doordash-instacart-merger" target="_blank">Supermarket News</a> · <a href="https://news.bloomberglaw.com/antitrust/justice-department-to-review-doordash-instacart-deal" target="_blank">Bloomberg Law</a></div></li>
+  <li><b>News check:</b> nothing new after Dec 16 was found for Datadog, Spotify, Google or Uber. Earlier items (Spotify restructuring, Uber downgrades, Rivian and Tesla robotaxi news) are already in past entries.</li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-19 · run 35 · Grocery delivery race deep-dive + Google FTC settlement</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('grocery-delivery-race')">37 The Grocery Delivery Race: DoorDash, Instacart, Uber and What the Merger Filing Reveals</a> (Part VI · Company Deep-Dives). It covers what each company has and has not disclosed, a growth claim that does not reconcile, the bid history, Instacart management projections, HHI under two market definitions with SQL, a hidden-answer case on the Uber response, and three quizzes. Case numbers and market shares are illustrative.</li>
@@ -1216,6 +1225,13 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Basket size","The value of goods in one delivery order, before fees and tips. Courier cost barely changes with it, so small baskets carry the thinnest margin."],
+["Small-order fee","A fee charged on orders below a basket threshold to recover delivery cost on low-value orders."],
+["Minimum basket","A rule that blocks checkout below a set order value. Simple, but it turns away new users and low-value orders that lead to larger ones."],
+["Batching (stacking)","Giving one courier two or more orders on the same route. It cuts courier cost per order but can slow delivery."],
+["Variable contribution","Revenue minus only the costs that disappear when the order disappears. It is the right basis for deciding whether to drop a segment."],
+["Fully loaded cost","Variable cost plus a share of fixed overhead. Useful for pricing over time, but misleading when deciding whether to cut a segment."],
+["Frequency loss","The drop in a user's other orders after a bad experience, such as being blocked at checkout. It usually takes weeks to show."],
 ["HHI (Herfindahl-Hirschman Index)","A measure of market concentration: the sum of each firm's squared percentage share. A merger raises it by 2 x share A x share B."],
 ["Market definition","The choice of which products and areas count as one market. It often decides the outcome of an antitrust review."],
 ["Run rate","A recent period scaled up to a full year. Check which period was used and what is included before comparing it with an annual total."],
@@ -6868,6 +6884,188 @@ ORDER BY hhi_increase DESC;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000114036126048031/ny20084575x1_s4.htm" target="_blank">DoorDash preliminary Form S-4 (Dec 14, 2026)</a> · <a href="https://investors.instacart.com/News/news-releases/news-details/2026/Instacart-Announces-Third-Quarter-2026-Financial-Results/default.aspx" target="_blank">Instacart Q3 2026 release</a> · <a href="https://ir.doordash.com/news/news-details/2026/DoorDash-Releases-Third-Quarter-2026-Financial-Results/default.aspx" target="_blank">DoorDash Q3 2026 release</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/doordash-dash-q3-2026-earnings-012759663.html" target="_blank">DoorDash Q3 2026 call</a> · <a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/uber-uber-q3-2026-earnings-call-transcript/" target="_blank">Uber Q3 2026 call</a> · <a href="https://www.tikr.com/blog/doordash-is-buying-instacarts-37-billion-of-orders-ubers-grocery-business-runs-at-about-15-billion" target="_blank">TIKR (Uber Q3 2025 run rate)</a> · <a href="https://press.aboutamazon.com/2026/11/amazon-launches-partnership-with-uber-eats-featuring-0-delivery-fee-for-prime-members" target="_blank">Amazon release</a> · <a href="https://help.uber.com/en/ubereats/restaurants/article/amazon-partnership-faq?nodeId=54236f35-db1e-487e-afba-2f32fca5b1c0" target="_blank">Uber partnership FAQ</a>. Market shares and all case numbers are illustrative. Related chapters: 04 DoorDash, 11 Case: Instacart, 12 Uber, 13 Marketplace Dynamics.</p>
+`});
+</script>
+<script>
+chapter({part:"Part VII · Case Practice", id:"case-uber-eats-small-baskets", num:"38", title:"Case: Uber Eats Small Baskets Lose Money. Should Uber Set a Minimum Order?", mins:22, tag:"Case · Uber · Contribution Margin", html:`
+<p>Every delivery marketplace has a band of orders that loses money on every delivery: the $9 coffee, the single burrito. Finance sees the loss in the contribution margin report and proposes the obvious fix: ban them. Sometimes that is right. More often the loss is buying something the report does not show, such as a new customer or the next big order. This case trains you to separate <b>the loss you can see</b> from <b>the value you would give up</b>, and to look for fixes that change the cost of the order instead of blocking it.</p>
+
+<h3>The real context</h3>
+<table>
+<tr><th>Fact</th><th>Why it matters here</th></tr>
+<tr><td>Uber earns a take rate on Delivery gross bookings, plus ads and Uber One membership fees. Delivery margin is about half of Mobility margin (chapter 12).</td><td>Delivery has less room for loss-making orders than rides do.</td></tr>
+<tr><td>Courier pay is mostly fixed per trip (time and distance), not tied to basket size.</td><td>A $10 basket costs nearly as much to deliver as a $40 one, so small orders are where the loss sits.</td></tr>
+<tr><td>Delivery apps commonly charge a small-order fee below a basket threshold, and memberships like Uber One waive delivery fees only above a minimum basket.</td><td>The levers are already in the product. The question is how hard to pull them.</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--muted)">Every number below is illustrative. It is not Uber data.</p>
+
+<div class="callout"><span class="lbl">The prompt</span>You are on the Uber Eats S&amp;O team for a large U.S. metro. The regional finance lead says: <b>"Orders under $15 lose $1.25 each, about $250K a week in this metro alone. I want a $15 minimum basket from next month. Do you agree?"</b></div>
+
+${TOOLS.caseTimer()}
+
+<h3>1 · Clarifying questions</h3>
+<table>
+<tr><th>Question</th><th>Why it matters</th></tr>
+<tr><td>What costs are in the $1.25? Variable only, or allocated overhead too?</td><td>Removing an order only saves its variable costs. Allocated costs stay.</td></tr>
+<tr><td>Who places small orders: new users, members, people who also order big baskets?</td><td>If small orders are how people start, a ban is an acquisition cut.</td></tr>
+<tr><td>What happens to a blocked order: topped up, moved to a rival, or skipped?</td><td>Only the skipped and lost share is real lost volume.</td></tr>
+<tr><td>Can small orders be batched (stacked) with another order on the same route?</td><td>Batching cuts the biggest cost line without touching the customer.</td></tr>
+<tr><td>Do we have test data from a city that already has a minimum or a higher fee?</td><td>A test beats any assumption about how customers react.</td></tr>
+</table>
+
+<h3>2 · The data you get (illustrative)</h3>
+<table>
+<tr><th>Per order, weekly, one metro</th><th>Under $15</th><th>$15 to $30</th><th>Over $30</th></tr>
+<tr><td>Orders per week</td><td>200K (20%)</td><td>450K (45%)</td><td>350K (35%)</td></tr>
+<tr><td>Average basket</td><td>$11</td><td>$22</td><td>$45</td></tr>
+<tr><td>Commission (20% of basket)</td><td>$2.20</td><td>$4.40</td><td>$9.00</td></tr>
+<tr><td>Consumer fees (delivery, service, small-order)</td><td>$4.50</td><td>$4.60</td><td>$5.00</td></tr>
+<tr><td><b>Revenue per order</b></td><td><b>$6.70</b></td><td><b>$9.00</b></td><td><b>$14.00</b></td></tr>
+<tr><td>Courier pay</td><td>$6.50</td><td>$6.80</td><td>$7.40</td></tr>
+<tr><td>Payments, refunds, support</td><td>$0.75</td><td>$1.10</td><td>$1.80</td></tr>
+<tr><td>Promotions</td><td>$0.70</td><td>$0.40</td><td>$0.30</td></tr>
+<tr><td><b>Contribution per order</b></td><td><b>-$1.25</b></td><td><b>+$0.70</b></td><td><b>+$4.50</b></td></tr>
+<tr><td><b>Weekly contribution</b></td><td><b>-$250K</b></td><td><b>+$315K</b></td><td><b>+$1,575K</b></td></tr>
+</table>
+<table>
+<tr><th>More data you ask for (illustrative)</th><th>Value</th></tr>
+<tr><td>Costs in the table</td><td>All variable; no overhead allocated</td></tr>
+<tr><td>Test city with a $15 minimum: what blocked small orders did</td><td>45% topped up to about $16.50 (contribution +$0.10 each); 55% were lost</td></tr>
+<tr><td>Other orders from users who were blocked</td><td>Fell 4% over the next 8 weeks. Before the test, these users placed 300K orders a week of $15 or more, at an average contribution of $2.36.</td></tr>
+<tr><td>New users (first 30 days)</td><td>60K of the 200K small orders. About 20K people a week place a small first order.</td></tr>
+<tr><td>6-month contribution of a retained new user</td><td>$18</td></tr>
+<tr><td>Batching pilot</td><td>50% of small orders can be stacked with another order, saving $2.00 of courier pay each; slower delivery costs about $0.05 per small order in lost conversion</td></tr>
+<tr><td>Raising the small-order fee by $1</td><td>Small order volume falls 15%</td></tr>
+</table>
+
+<h3>3 · The model structure</h3>
+<pre><code>Net weekly impact of a policy =
+    change in small-order contribution (orders kept x new contribution - baseline)
+  + top-up orders x their contribution
+  - lost other orders x average contribution          (frequency loss)
+  - lost new users x 6-month contribution             (acquisition loss)
+
+Average contribution of a $15+ order = (0.70 x 450K + 4.50 x 350K) / 800K = $2.36</code></pre>
+
+<details><summary>Show the worked solution (try it first)</summary>
+<div class="callout example"><span class="lbl">Worked example · Four options, one table</span>
+<p><b>Option A: $15 minimum.</b></p>
+<pre><code>Stop losing on small orders:          +250.0K
+Top-ups: 90K x 0.10                   +  9.0K
+Frequency loss: 300K x 4% x 2.36      - 28.3K
+Lost new users: 20K x 55% x 18        -198.0K
+Net                                   + 32.7K a week</code></pre>
+<p>The $250K headline shrinks to about $33K because most of the small-order loss was paying to acquire customers.</p>
+<p><b>Option B: raise the small-order fee by $1 for everyone.</b></p>
+<pre><code>Small orders kept: 170K x (-1.25 + 1.00) = -42.5K vs -250K   +207.5K
+Frequency loss scales with lost volume: 28.3 x 15/55          -  7.7K
+New users lost: 20K x 15% x 18                                - 54.0K
+Net                                                           +145.8K a week</code></pre>
+<p><b>Option C: batch small orders.</b> Half of the orders save $2.00, so the average saving is $1.00, less $0.05 for slower delivery. Per-order contribution goes from -$1.25 to -$0.30. Weekly: 200K x 0.95 = <b>+$190K</b>, and no customer is turned away.</p>
+<p><b>Option D: batching plus a $1 fee only for tenured users</b> (new users are exempt for 30 days).</p>
+<pre><code>Tenured small orders: 140K, fall 15% to 119K
+  119K x (-0.30 + 1.00)                  = +83.3K
+New-user small orders: 60K x -0.30      = -18.0K
+Small-order contribution: +65.3K vs -250K    +315.3K
+Frequency loss: 28.3 x (21K / 110K)          -  5.4K
+New users lost                                  0
+Net                                          +309.9K a week</code></pre>
+<table>
+<tr><th>Option</th><th>Net per week</th><th>Customers turned away</th></tr>
+<tr><td>A · $15 minimum</td><td>+$33K</td><td>110K orders</td></tr>
+<tr><td>B · +$1 fee, everyone</td><td>+$146K</td><td>30K orders</td></tr>
+<tr><td>C · Batching</td><td>+$190K</td><td>None</td></tr>
+<tr><td><b>D · Batching + fee for tenured users</b></td><td><b>+$310K</b></td><td>21K orders</td></tr>
+</table>
+<p><b>Recommendation:</b> "Do not set a minimum. Most of the small-order loss is the cost of acquiring new customers, so a ban saves about $33K a week, not $250K. Batch small orders and add $1 to the small-order fee for users past their first 30 days: about $310K a week, nearly ten times the ban. Run it in two metros against a holdout for 8 weeks. Guardrails: new-user 30-day retention, delivery time on stacked orders, courier earnings per hour, and orders per user among small-basket customers."</p>
+</div>
+</details>
+
+<div class="diagwrap">
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <text x="20" y="24" fill="#e6edf3" font-weight="bold">Net weekly contribution impact by option (illustrative, $K)</text>
+  <g fill="#93a1b3" font-size="12">
+    <text x="20" y="62">A · $15 minimum</text>
+    <text x="20" y="102">B · +$1 fee, everyone</text>
+    <text x="20" y="142">C · Batching</text>
+    <text x="20" y="182">D · Batching + tenured fee</text>
+  </g>
+  <rect x="220" y="46" width="46" height="24" rx="3" fill="#f5a524"/>
+  <rect x="220" y="86" width="204" height="24" rx="3" fill="#58a6ff"/>
+  <rect x="220" y="126" width="266" height="24" rx="3" fill="#58a6ff"/>
+  <rect x="220" y="166" width="434" height="24" rx="3" fill="#3ecf8e"/>
+  <g fill="#e6edf3" font-size="12">
+    <text x="274" y="63">+33</text>
+    <text x="432" y="103">+146</text>
+    <text x="494" y="143">+190</text>
+    <text x="662" y="183">+310</text>
+  </g>
+  <line x1="220" y1="38" x2="220" y2="200" stroke="#93a1b3" stroke-width="1"/>
+</svg>
+</div>
+
+<h3>4 · The query you would run first</h3>
+<pre><code>-- Contribution by basket band and user tenure, last 8 weeks
+SELECT
+  CASE WHEN o.basket_usd &lt; 15 THEN 'under_15'
+       WHEN o.basket_usd &lt;= 30 THEN '15_to_30'
+       ELSE 'over_30' END                         AS band,
+  CASE WHEN o.order_ts &lt; u.first_order_ts + INTERVAL '30 days'
+       THEN 'new' ELSE 'tenured' END              AS tenure,
+  COUNT(*)                                        AS orders,
+  AVG(o.commission + o.consumer_fees)             AS revenue_per_order,
+  AVG(o.courier_pay + o.payment_cost
+      + o.refund_cost + o.promo_cost)             AS variable_cost_per_order,
+  AVG(o.is_batched::int)                          AS batched_share
+FROM orders o
+JOIN users u ON u.user_id = o.user_id
+WHERE o.metro_id = :metro
+  AND o.order_ts &gt;= CURRENT_DATE - INTERVAL '56 days'
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre>
+
+<h3>5 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Treating the loss on small orders as the savings from a ban</td><td>Subtract what the ban costs: top-up gains, lost frequency and lost new users</td></tr>
+<tr><td>Counting allocated overhead in per-order contribution</td><td>Use only costs that disappear with the order</td></tr>
+<tr><td>Looking only at price levers</td><td>Ask about cost levers first: batching, courier routing, pickup</td></tr>
+<tr><td>One policy for all users</td><td>Segment: new users, members, tenured non-members behave differently</td></tr>
+<tr><td>Ignoring the courier side</td><td>Batching changes courier earnings per hour; track it as a guardrail</td></tr>
+<tr><td>Measuring for one week</td><td>Frequency and retention effects show up over 4 to 8 weeks; keep a holdout</td></tr>
+</table>
+
+<div class="callout tip"><span class="lbl">Interview tip</span>When a case says "this segment loses money," ask two questions before cutting it: "What do these customers do next?" and "Can we change the cost instead of the price?" Most interviewers are looking for exactly these two moves.</div>
+
+<h3>Quick check</h3>
+<div class="quiz" data-a="2">
+  <div class="q">A ban removes 200K orders a week that each lose $1.25. 45% of them top up and 55% are lost. Before counting any other effects, what is the gross saving?</div>
+  <button class="opt">$110K</button>
+  <button class="opt">$137.5K</button>
+  <button class="opt">$250K, plus whatever the top-ups earn</button>
+  <button class="opt">$0</button>
+  <div class="exp">Every small order stops losing $1.25 either way, because it is gone or it has become a larger order. So $250K, plus top-up contribution. The costs of the ban come after this: lost frequency and lost new users.</div>
+</div>
+
+<div class="quiz" data-a="1">
+  <div class="q">20K new users a week place a small first order. A ban loses 55% of them, and each is worth $18 over 6 months. What is the weekly acquisition loss?</div>
+  <button class="opt">$99K</button>
+  <button class="opt">$198K</button>
+  <button class="opt">$360K</button>
+  <button class="opt">$11K</button>
+  <div class="exp">20K x 55% = 11K users; 11K x $18 = $198K a week. That one line erases most of the $250K headline saving.</div>
+</div>
+
+<div class="quiz" data-a="0">
+  <div class="q">Half of small orders can be stacked, saving $2.00 of courier pay each. What is the average saving per small order?</div>
+  <button class="opt">$1.00</button>
+  <button class="opt">$2.00</button>
+  <button class="opt">$0.50</button>
+  <button class="opt">$4.00</button>
+  <div class="exp">50% x $2.00 = $1.00 per small order on average, before the small cost of slower delivery.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">All metro, basket, fee, cost and behavior numbers are illustrative teaching examples, not Uber data. Related chapters: 03 Unit Economics, 12 Uber Deep-Dive, 13 Marketplace Dynamics, 16 Experimentation, 18 Case: Uber One, 24 Pricing Strategy.</p>
 `});
 </script>
 <script id="boot-script">
