@@ -481,6 +481,16 @@ chapter({part:"Front matter", id:"intro", num:"00", title:"How to use this handb
 chapter({part:"Front matter", id:"changelog", num:"00b", title:"Updates & Changelog", mins:3, tag:"Auto-maintained", tool:true, html:`
 <p>This handbook is maintained by a daily agent that researches news at Datadog, Spotify, Google, DoorDash and Uber, adds chapters, and freshens numbers. Newest entries first. Each entry lists sources.</p>
 
+<div class="callout hy"><span class="lbl">2026-12-21 · run 37 · Capacity planning chapter + Uber Eats wins Olive Garden</span>
+<ul>
+  <li><b>New chapter:</b> <a onclick="show('capacity-planning')">39 Capacity Planning: Turning a Demand Forecast into People, Queues and Hiring Dates</a> (Part II · Analytics &amp; Metrics). It covers the core staffing equation, a utilization and wait-time chart, a support staffing example using Erlang C, a lever ladder, SQL for occupancy by hour, a hidden-answer sales hiring case and three quizzes. All staffing and sales numbers are illustrative.</li>
+  <li><b>Glossary:</b> added 8 terms (occupancy, shrinkage, average handle time, service level, Erlang C, pooling, ramp time, AE-year).</li>
+  <li><b>News: Uber and Darden.</b> On Dec 18 Darden made Uber Eats the exclusive on-demand delivery marketplace for its participating brands. Olive Garden goes first, with a phased rollout from early 2027 that should finish in the spring. Uber Direct stays the delivery provider for orders placed on Darden&#39;s own app and website. Chapter 12 was updated.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Sources: <a href="https://qz.com/darden-olive-garden-uber-eats-exclusive-deal-121826" target="_blank">Quartz</a> · <a href="https://www.pymnts.com/earnings/2026/olive-garden-parent-expands-uber-partnership-as-sales-rise-6percent/" target="_blank">PYMNTS</a></div></li>
+  <li><b>News check:</b> the first antitrust waiting period for DoorDash and Instacart is reported to end tonight, Dec 21. No public report of a Second Request, or of the period ending without one, was found at the time of this run. Nothing new on earnings, pricing or strategy was found for Datadog, Spotify or Google.
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Source: <a href="https://www.mlex.com/mlex/mergers-acquisitions/articles/2566993/doordash-instacart-filed-hsr-paperwork-nov-19-waiting-period-expires-dec-21" target="_blank">MLex</a></div></li>
+</ul></div>
+
 <div class="callout hy"><span class="lbl">2026-12-20 · run 36 · Uber Eats small-basket case + DoorDash deal pressure</span>
 <ul>
   <li><b>New chapter:</b> <a onclick="show('case-uber-eats-small-baskets')">38 Case: Uber Eats Small Baskets Lose Money. Should Uber Set a Minimum Order?</a> (Part VII · Case Practice). It covers contribution by basket band, the hidden acquisition cost in loss-making orders, four options compared (a minimum, a higher fee, batching, and batching with a fee for tenured users), a chart, SQL by band and tenure, common mistakes and three quizzes. All case numbers are illustrative.</li>
@@ -1225,6 +1235,14 @@ ${TOOLS.unitEconomics()}
 
 <script id="glossary-script">
 var GLOSS = [
+["Occupancy","Share of available working time spent on actual work. Wait times climb steeply as it nears 100%."],
+["Shrinkage","Paid time when staff are not available for work, such as breaks, training and leave. Divide by one minus shrinkage to get scheduled headcount."],
+["Average handle time (AHT)","Average time to complete one contact or task, including follow-up work. Volume times AHT gives workload."],
+["Service level","Share of requests answered within a target time, such as 80% within 30 seconds."],
+["Erlang C","A queue formula that estimates wait times from volume, handle time and number of agents. It assumes nobody hangs up."],
+["Pooling","Serving several demand streams from one shared team. Bursts average out, so the same service needs fewer people."],
+["Ramp time","Time from start date until a new hire or asset is fully productive."],
+["AE-year","One fully ramped account executive selling for a full year; the unit used to compare sales capacity with a bookings target."],
 ["Basket size","The value of goods in one delivery order, before fees and tips. Courier cost barely changes with it, so small baskets carry the thinnest margin."],
 ["Small-order fee","A fee charged on orders below a basket threshold to recover delivery cost on low-value orders."],
 ["Minimum basket","A rule that blocks checkout below a set order value. Simple, but it turns away new users and low-value orders that lead to larger ones."],
@@ -2777,6 +2795,8 @@ ${TOOLS.caseTimer()}
 <script>
 chapter({part:"Part VI · Company Deep-Dives", id:"uber-deep-dive", num:"12", title:"Uber Deep-Dive: Mobility, Delivery, Freight and the Autonomous Bet", mins:22, tag:"Company · Uber", html:`
 <p>Uber is the clearest example in this handbook of a <b>multi-product marketplace platform</b>: one app, one identity, one payments stack and one pool of earners, serving rides, food and grocery, and freight. For an S&amp;O operator, Uber is a laboratory for marketplace balance, incentive efficiency, cross-sell through membership, and a strategic bet (autonomous vehicles) that could reshape its cost structure. This chapter is built on Uber Q3 2026 results (quarter ended Sept 30, 2026, reported Nov 4, 2026). Pair it with <a onclick="show('case-uber-driver-supply')">08 Case: Uber Driver Supply Shortage at Peak</a> and <a onclick="show('driver-trees-north-star')">06 Driver Trees</a>.</p>
+
+<div class="callout warn"><span class="lbl">UPDATE · DEC 18, 2026 · DARDEN PICKS UBER EATS</span>Darden made Uber Eats the exclusive on-demand delivery marketplace for its participating brands, starting with Olive Garden in early 2027. It is Darden&#39;s first company-wide deal with a third-party marketplace. Uber Direct keeps delivering orders placed on Darden&#39;s own app and website; the Darden CFO said in September that those orders were about 4.8% of sales in its fiscal first quarter. <b>Read it like an operator:</b> white-label delivery came first (2024) and the marketplace listing followed, so Uber Direct can act as a way in to large chains. The number to ask for is <b>incremental</b> orders: how many come from new guests, and how many move from Olive Garden dining rooms or its own app? Sources are in the Changelog entry for 2026-12-21.</div>
 
 <h3>1 · The business model in one picture</h3>
 <div class="diagwrap">
@@ -7066,6 +7086,202 @@ ORDER BY 1, 2;</code></pre>
 </div>
 
 <p style="font-size:12.5px;color:var(--muted)">All metro, basket, fee, cost and behavior numbers are illustrative teaching examples, not Uber data. Related chapters: 03 Unit Economics, 12 Uber Deep-Dive, 13 Marketplace Dynamics, 16 Experimentation, 18 Case: Uber One, 24 Pricing Strategy.</p>
+`});
+</script>
+<script>
+chapter({part:"Part II · Analytics & Metrics", id:"capacity-planning", num:"39", title:"Capacity Planning: Turning a Demand Forecast into People, Queues and Hiring Dates", mins:22, tag:"Analytics · Operations", html:`
+<p>A forecast says how much work is coming. A capacity plan says <b>whether you can do that work, how long customers will wait, and when you must act</b>. S&amp;O teams build these plans for support agents, couriers, onboarding specialists and sales reps. The arithmetic is short, but two effects surprise people: queues get much worse near full utilization, and new capacity arrives later than the hiring date. If you have sized CPU load on a vehicle controller, the first effect will feel familiar.</p>
+
+<h3>1 · The core equation</h3>
+<pre><code>Workload (hours)   = volume x time per unit
+People working     = workload / occupancy target
+People on schedule = people working / (1 - shrinkage)
+People to hire     = people on schedule - current staff + expected attrition,
+                     adjusted for ramp time</code></pre>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Typical mistake</th></tr>
+<tr><td><b>Occupancy</b></td><td>Share of working time spent on actual work</td><td>Planning at 100%, which leaves no room for uneven arrivals</td></tr>
+<tr><td><b>Shrinkage</b></td><td>Paid time when people are not available: breaks, training, leave</td><td>Leaving it out, so the plan is short from day one</td></tr>
+<tr><td><b>Ramp time</b></td><td>Months until a new hire is fully productive</td><td>Counting a hire as full capacity on the start date</td></tr>
+<tr><td><b>Lead time</b></td><td>Time from decision to usable capacity: approve, recruit, train</td><td>Reacting when the shortage is already visible</td></tr>
+</table>
+
+<h3>2 · What the capacity unit looks like at the five companies</h3>
+<table>
+<tr><th>Company</th><th>Example demand</th><th>Example capacity unit</th><th>What limits speed</th></tr>
+<tr><td>DoorDash</td><td>Orders per hour by zone</td><td>Dasher active hours</td><td>Incentives work in hours; new Dashers take longer</td></tr>
+<tr><td>Uber</td><td>Trip requests by zone and hour</td><td>Driver online hours, robotaxi vehicle hours</td><td>Vehicles and depots are slow; driver hours are flexible</td></tr>
+<tr><td>Google Cloud</td><td>Compute demand by workload</td><td>Accelerators, power, data center space</td><td>Construction and chip supply (chapter 30)</td></tr>
+<tr><td>Datadog</td><td>New ARR target</td><td>Ramped account executives</td><td>Recruiting plus ramp</td></tr>
+<tr><td>Spotify</td><td>Ad campaigns booked</td><td>Sales and campaign operations staff</td><td>Training and tooling</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--muted)">These are teaching examples of how to define the unit, not descriptions of internal planning models.</p>
+
+<h3>3 · Why 95% busy is not efficient</h3>
+<p>Work does not arrive evenly. When a team is nearly full, a small burst has nowhere to go, so a line forms and clears slowly. In the simplest queue model (one server, random arrivals), average wait equals the service time multiplied by u / (1 - u), where u is utilization.</p>
+<div class="diagwrap">
+<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <text x="20" y="22" fill="#e6edf3" font-size="13" font-weight="bold">Average wait, as a multiple of service time, by utilization (one server)</text>
+  <line x1="60" y1="235" x2="730" y2="235" stroke="#93a1b3"/>
+  <g fill="#58a6ff">
+    <rect x="90" y="225" width="70" height="10"/>
+    <rect x="220" y="205" width="70" height="30"/>
+    <rect x="350" y="195" width="70" height="40"/>
+  </g>
+  <rect x="480" y="145" width="70" height="90" fill="#f5a524"/>
+  <rect x="610" y="45" width="70" height="190" fill="#f5a524"/>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="125" y="218">1x</text>
+    <text x="255" y="198">3x</text>
+    <text x="385" y="188">4x</text>
+    <text x="515" y="138">9x</text>
+    <text x="645" y="38">19x</text>
+  </g>
+  <g fill="#93a1b3" text-anchor="middle">
+    <text x="125" y="254">50%</text>
+    <text x="255" y="254">75%</text>
+    <text x="385" y="254">80%</text>
+    <text x="515" y="254">90%</text>
+    <text x="645" y="254">95%</text>
+  </g>
+</svg>
+</div>
+<p>Moving from 80% to 95% busy raises output per person by about 19%, and wait time by nearly five times. Bigger teams can run at higher occupancy because bursts average out across more people, but the curve has the same shape.</p>
+
+<h3>4 · Worked example: staffing one support hour</h3>
+<div class="callout example"><span class="lbl">Worked example · 24 hours of work needs 29 people (illustrative)</span>
+<p>A delivery company gets 240 merchant calls in its busiest hour. Each takes 6 minutes. Shrinkage is 30%. The service goal is to answer 80% of calls within 30 seconds. Finance says: "That is 24 hours of work, so staff 24 agents."</p>
+<p>At 24 agents, occupancy is 100% and the line never stops growing. The <b>Erlang C</b> formula, the standard queue model for call centers, gives the answer for larger teams:</p>
+<table>
+<tr><th>Agents on calls</th><th>Occupancy</th><th>Average wait</th><th>Answered in 30 sec</th><th>Agents to schedule</th></tr>
+<tr><td>25</td><td>96%</td><td>280 sec</td><td>28%</td><td>36</td></tr>
+<tr><td>27</td><td>89%</td><td>54 sec</td><td>65%</td><td>39</td></tr>
+<tr><td><b>29</b></td><td><b>83%</b></td><td><b>17 sec</b></td><td><b>84%</b></td><td><b>42</b></td></tr>
+<tr><td>31</td><td>77%</td><td>6 sec</td><td>93%</td><td>45</td></tr>
+</table>
+<p>Four agents above 25 cut the average wait from almost five minutes to 17 seconds. The next two save only 11 seconds. <b>Find the bend in the curve and staff there.</b></p>
+<p><b>Now compare levers before asking for headcount:</b></p>
+<table>
+<tr><th>Lever</th><th>Agents on calls to meet the goal</th><th>Agents to schedule</th></tr>
+<tr><td>Base case</td><td>29</td><td>42</td></tr>
+<tr><td>Self-service removes 10% of calls</td><td>26</td><td>38</td></tr>
+<tr><td>Better tools cut calls from 6 to 5 minutes</td><td>24</td><td>35</td></tr>
+<tr><td>Split into two equal specialist teams, no sharing</td><td>32 (16 + 16)</td><td>46</td></tr>
+</table>
+<p>The last row is the cost of losing <b>pooling</b>. Splitting one queue into two adds 4 scheduled agents for the same work. Specialist teams need to earn that back through shorter calls or better outcomes.</p>
+</div>
+<div class="callout warn"><span class="lbl">Know the model limits</span>Erlang C assumes that nobody hangs up and that arrivals are steady within the hour. Real callers abandon, so it tends to overstate waits when a team is overloaded. Use it to size a plan, then compare it with actual wait times.</div>
+
+<h3>5 · The lever ladder: match the fix to the gap</h3>
+<table>
+<tr><th>Lever</th><th>Speed</th><th>Use when</th><th>Watch</th></tr>
+<tr><td>Remove demand (fix the cause, self-service)</td><td>Weeks to months</td><td>Many contacts share one root cause</td><td>Customers who gave up are not a success</td></tr>
+<tr><td>Shift demand (scheduling, callbacks, off-peak pricing)</td><td>Days to weeks</td><td>The peak is short</td><td>Conversion at peak</td></tr>
+<tr><td>Work faster (tools, simpler process)</td><td>Weeks to months</td><td>Time per unit varies widely between people</td><td>Repeat contacts and quality</td></tr>
+<tr><td>Flex (overtime, outsourcing, incentives)</td><td>Hours to weeks</td><td>The gap is temporary</td><td>Cost per unit, burnout</td></tr>
+<tr><td>Add permanent capacity</td><td>Months</td><td>The gap persists in the low-demand case too</td><td>Idle capacity if demand falls</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Set a trigger, not a feeling</span>Write the decision rule into the operating cadence: "If forecast occupancy is above 88% for any week inside our 12-week hiring lead time, open the roles now." The trigger must look ahead by at least the lead time, or it fires too late.</div>
+
+<h3>6 · The query: find the hours that break</h3>
+<p>Daily averages hide peaks. Build the workload by hour, then compare it with staffed time.</p>
+<pre><code>-- Workload vs staffed hours by weekday and hour, last 8 weeks
+WITH work AS (
+  SELECT DATE_TRUNC('hour', created_at)  AS hr,
+         COUNT(*)                        AS contacts,
+         SUM(handle_seconds) / 3600.0    AS work_hours
+  FROM contacts
+  WHERE created_at &gt;= CURRENT_DATE - INTERVAL '56 days'
+  GROUP BY 1
+),
+staff AS (
+  SELECT hr, SUM(available_hours) AS staffed_hours
+  FROM agent_hours          -- one row per agent per hour, breaks removed
+  WHERE hr &gt;= CURRENT_DATE - INTERVAL '56 days'
+  GROUP BY 1
+)
+SELECT EXTRACT(DOW  FROM s.hr) AS weekday,
+       EXTRACT(HOUR FROM s.hr) AS hour_of_day,
+       AVG(COALESCE(w.contacts, 0))                          AS avg_contacts,
+       SUM(COALESCE(w.work_hours, 0))
+         / NULLIF(SUM(s.staffed_hours), 0)                   AS occupancy
+FROM staff s
+LEFT JOIN work w ON w.hr = s.hr
+GROUP BY 1, 2
+ORDER BY occupancy DESC;</code></pre>
+<p>Both sides are grouped to one row per hour before the join, which avoids the fan-out problem in <a onclick="show('sql-excel-for-operators')">chapter 31</a>. Contacts that were never answered do not appear in handle time, so check abandoned volume separately.</p>
+
+<h3>7 · Practice case: can sales hiring close the gap?</h3>
+<div class="callout"><span class="lbl">The prompt (illustrative)</span>A usage-based software company, similar in type to Datadog, needs <b>$120M</b> of new ARR next year. On January 1 it has 100 fully ramped account executives (AEs). Quota is $1.2M each, and AEs typically reach 75% of it. Attrition is 20% a year, spread evenly. A new AE sells nothing for 6 months, then performs at the full rate. Recruiting can deliver at most 55 AEs by January 1. The sales leader asks: <b>"How many do we hire, and is the target real?"</b> Ignore attrition among new hires.</div>
+<p>Try it first. Work in <b>AE-years</b>: one ramped AE selling for a full year.</p>
+<details><summary>Show the worked solution</summary>
+<div class="callout example"><span class="lbl">Worked solution</span>
+<pre><code>Output per AE-year    = 1.2M x 75%              = 0.9M
+Existing team average = 100 less half of 20     = 90 AE-years
+Existing team output  = 90 x 0.9M               = 81M
+Gap                   = 120M - 81M              = 39M = 43.3 AE-years
+AE-years per Jan 1 hire, 6-month ramp           = 0.50
+Hires needed on Jan 1 = 43.3 / 0.50             = 87</code></pre>
+<p>Recruiting can deliver 55, so hiring alone fails. Start date matters just as much:</p>
+<table>
+<tr><th>All hires start</th><th>Productive time this year</th><th>Hires needed</th></tr>
+<tr><td>October 1, prior year</td><td>9 months</td><td>58</td></tr>
+<tr><td>January 1</td><td>6 months</td><td>87</td></tr>
+<tr><td>April 1</td><td>3 months</td><td>174</td></tr>
+</table>
+<p>Now test the other levers for a January 1 start:</p>
+<table>
+<tr><th>Lever</th><th>Hires needed</th><th>New ARR with 55 hires</th></tr>
+<tr><td>No change</td><td>87</td><td>$105.8M</td></tr>
+<tr><td>Cut ramp from 6 to 4 months</td><td>65</td><td>$114.0M</td></tr>
+<tr><td>Raise attainment from 75% to 80%</td><td>70</td><td>$112.8M</td></tr>
+<tr><td><b>Both</b></td><td><b>53</b></td><td><b>$121.6M</b></td></tr>
+</table>
+<p><b>Recommendation:</b> "Hire 55 for January 1. That supports about $106M on current performance, not $120M. The target only works if ramp falls to 4 months and attainment rises to 80%, and neither is proven. Commit to $106M, treat $114M as the target with a funded ramp program, and hold $120M as a stretch. Check time to first deal in March. If ramp is not improving by then, reset the plan, because AEs hired in April add only 3 months of selling this year."</p>
+<p><b>What a strong candidate adds:</b> usage-based companies also grow through existing customers, so ask how much of the $120M could come from expansion. Also ask whether there is enough pipeline for 55 more AEs. If leads are the constraint, more AEs will lower attainment.</p>
+</div>
+</details>
+
+<h3>8 · Common mistakes</h3>
+<table>
+<tr><th>Mistake</th><th>Better</th></tr>
+<tr><td>Staffing to the daily average</td><td>Plan by hour or by week, wherever the peak occurs</td></tr>
+<tr><td>Using utilization as the only goal</td><td>Pair it with a wait-time or quality measure</td></tr>
+<tr><td>Planning on one forecast</td><td>Show low, base and high demand; hire permanently for the low case and flex above it</td></tr>
+<tr><td>Forgetting attrition</td><td>Separate replacement hires from growth hires</td></tr>
+<tr><td>Adding capacity away from the constraint</td><td>Find the slowest step first; extra capacity anywhere else sits idle</td></tr>
+</table>
+<div class="callout tip"><span class="lbl">Your engineering edge</span>In an interview, connect this to work you know: "On a vehicle network we never plan a bus at full load, because message delay climbs sharply near the limit. I plan teams the same way: set the acceptable delay first, then work out the load we can carry."</div>
+
+<h3>Quick check</h3>
+<div class="quiz" data-a="1">
+  <div class="q">A team has 40 hours of work in an hour, an 80% occupancy target and 20% shrinkage. How many people should be scheduled?</div>
+  <button class="opt">50</button>
+  <button class="opt">63</button>
+  <button class="opt">56</button>
+  <button class="opt">40</button>
+  <div class="exp">40 / 0.80 = 50 people working. 50 / (1 - 0.20) = 62.5, so schedule 63.</div>
+</div>
+
+<div class="quiz" data-a="3">
+  <div class="q">A leader wants to raise support occupancy from 83% to 96% to save money. What is the best reply?</div>
+  <button class="opt">Agree, because idle time is waste</button>
+  <button class="opt">Agree, if agents accept it</button>
+  <button class="opt">Refuse, because occupancy should never change</button>
+  <button class="opt">Show the wait time at each staffing level, then offer levers that cut the workload instead</button>
+  <div class="exp">In the worked example, 96% occupancy pushed the average wait from 17 seconds to 280. Fewer or shorter calls save staff without that cost.</div>
+</div>
+
+<div class="quiz" data-a="2">
+  <div class="q">Hiring takes 3 months and ramp takes 3 months. Demand passes capacity on September 1. When must you open the roles?</div>
+  <button class="opt">September 1</button>
+  <button class="opt">June 1</button>
+  <button class="opt">March 1</button>
+  <button class="opt">August 1</button>
+  <div class="exp">Total lead time is 6 months, so the decision is due on March 1. In June, only the ramp period would still fit.</div>
+</div>
+
+<p style="font-size:12.5px;color:var(--muted)">All staffing, sales and call numbers are illustrative. Wait times use the standard Erlang C formula. Related chapters: 08 Case: Uber Driver Supply, 09 SaaS Metrics, 21 Forecasting, 23 Operating Cadence, 30 Case: Google Cloud Capacity, 31 SQL for Operators.</p>
 `});
 </script>
 <script id="boot-script">
